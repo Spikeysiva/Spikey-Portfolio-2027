@@ -451,11 +451,11 @@
       if(!orbit.isConnected)return;
       var p=portrait.getBoundingClientRect(),s=stage.getBoundingClientRect();
       if(p.width<1||p.height<1)return;
-      cx=p.left-s.left+p.width/2;cy=p.top-s.top+p.height*.64;
+      cx=p.left-s.left+p.width/2;cy=p.top-s.top+p.height*.57;
       var mobile=stage.clientWidth<650;
-      rx=Math.max(30,Math.min(p.width*(mobile?.68:.72),stage.clientWidth/2-(mobile?21:32)));
-      ry=p.height*.205;
-      orbit.style.setProperty("--tool-size",Math.max(28,Math.min(58,p.width*.115))+"px");
+      rx=Math.max(30,Math.min(p.width*(mobile?.68:.62),stage.clientWidth/2-(mobile?21:32)));
+      ry=p.height*.18;
+      orbit.style.setProperty("--tool-size",Math.max(28,Math.min(50,p.width*.10))+"px");
       render();start();
     }
     function render(){

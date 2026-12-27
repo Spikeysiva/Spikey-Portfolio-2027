@@ -3,9 +3,7 @@ import { resolve, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
-const directory = process.argv[2] || "public";
-if (!["public", "dist"].includes(directory)) throw new Error("Unknown output directory: " + directory);
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", directory);
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../public");
 const html = await readFile(resolve(root, "index.html"), "utf8");
 const localFiles = new Set(["index.html", "favicon.ico", "work/portrait-cut/01.webp", "work/portrait/t/02.webp"]);
 for (const match of html.matchAll(/(?:src|href)="(\/[^"#?\s]+)(?:\?[^"]*)?"/g)) {
@@ -18,4 +16,4 @@ for (const rel of localFiles) {
   if (!(await stat(path)).isFile()) throw new Error("Missing resource: " + rel);
   if (rel.endsWith(".js")) execFileSync(process.execPath, ["--check", path], { stdio: "inherit" });
 }
-console.log("Verified " + localFiles.size + " frontend resources in " + directory + ".");
+console.log("Verified " + localFiles.size + " frontend resources. Deploy the public directory.");

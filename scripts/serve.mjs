@@ -20,4 +20,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
   }
-}).listen(port, "127.0.0.1", () => console.log("Spikey portfolio: http://localhost:" + port));
+}).listen(port, "0.0.0.0", () => console.log("Spikey portfolio: http://0.0.0.0:" + port));

@@ -634,6 +634,16 @@
       if(!h||h.closest(".sp-original-title,.sp-legacy-tools,[hidden]")||h.getClientRects().length===0)return null;
       return h;
     }
+    function candidateAt(el,x,y) {
+      var h=candidate(el);
+      // The Journey road is an aria-hidden SVG above the typography. Look
+      // through that decoration without changing its existing pointer behavior.
+      if(!h&&el instanceof Element&&el.closest("svg[aria-hidden=true]")&&document.elementsFromPoint){
+        var stack=document.elementsFromPoint(x,y);
+        for(var i=0;i<stack.length;i++){h=candidate(stack[i]);if(h)break;}
+      }
+      return h;
+    }
     function registerHeadings(){
       document.querySelectorAll("main h2,main h3,main h4").forEach(function(h){if(!h.hasAttribute("tabindex")&&!h.closest(".sp-original-title"))h.tabIndex=0;});
     }
@@ -690,8 +700,8 @@
       var r=g.rect,cs=g.style,raw=parseFloat(cs.fontSize)||30,letter=g.ch;
       if(cs.textTransform==="uppercase")letter=letter.toLocaleUpperCase();
       else if(cs.textTransform==="lowercase")letter=letter.toLocaleLowerCase();
-      var asc=raw*.8,des=raw*.2;
-      if(probe){try{probe.font=cs.fontStyle+" "+cs.fontWeight+" "+raw+"px "+cs.fontFamily;var m=probe.measureText(letter);asc=m.fontBoundingBoxAscent||asc;des=m.fontBoundingBoxDescent||des;}catch(_){}}
+      var asc=raw*.8,des=raw*.2,inkAsc=asc,inkDes=0,inkLeft=0,inkRight=r.width;
+      if(probe){try{probe.font=cs.fontStyle+" "+cs.fontWeight+" "+raw+"px "+cs.fontFamily;var m=probe.measureText(letter);asc=m.fontBoundingBoxAscent||asc;des=m.fontBoundingBoxDescent||des;inkAsc=m.actualBoundingBoxAscent||inkAsc;inkDes=m.actualBoundingBoxDescent||0;inkLeft=m.actualBoundingBoxLeft||0;inkRight=m.actualBoundingBoxRight||inkRight;}catch(_){}}
       var factor=Math.max(.5,Math.min(2.2,r.height/(asc+des)));
       var size=raw*factor,pad=Math.max(5,size*.035),w=r.width+2*pad,h=r.height+2*pad;
       vector.setAttribute("viewBox","0 0 "+w+" "+h);
@@ -699,11 +709,13 @@
       outline.textContent=letter;outline.setAttribute("x",pad);outline.setAttribute("y",pad+asc*factor);
       outline.setAttribute("font-family",cs.fontFamily);outline.setAttribute("font-size",size);outline.setAttribute("font-weight",cs.fontWeight);outline.setAttribute("font-style",cs.fontStyle);
       outline.setAttribute("stroke","currentColor");outline.setAttribute("stroke-width",Math.max(.8,size*.010));outline.setAttribute("stroke-dasharray",Math.max(1.6,size*.022)+" "+Math.max(1.2,size*.016));
-      frame.setAttribute("x",pad-.5);frame.setAttribute("y",pad-.5);frame.setAttribute("width",r.width+1);frame.setAttribute("height",r.height+1);
+      var fx=pad-inkLeft*factor-2,fy=pad+(asc-inkAsc)*factor-2;
+      var fw=(inkLeft+inkRight)*factor+4,fh=(inkAsc+inkDes)*factor+4;
+      frame.setAttribute("x",fx);frame.setAttribute("y",fy);frame.setAttribute("width",fw);frame.setAttribute("height",fh);
       var handle=Math.max(3,Math.min(6,size*.045));
-      [[pad,pad],[pad+r.width,pad],[pad,pad+r.height],[pad+r.width,pad+r.height]].forEach(function(pt,i){handles[i].setAttribute("x",pt[0]-handle/2);handles[i].setAttribute("y",pt[1]-handle/2);handles[i].setAttribute("width",handle);handles[i].setAttribute("height",handle);});
-      measure.textContent=size>=30?Math.round(r.width)+" × "+Math.round(r.height):"";
-      measure.setAttribute("x",pad+2);measure.setAttribute("y",Math.max(8,pad-3));
+      [[fx,fy],[fx+fw,fy],[fx,fy+fh],[fx+fw,fy+fh]].forEach(function(pt,i){handles[i].setAttribute("x",pt[0]-handle/2);handles[i].setAttribute("y",pt[1]-handle/2);handles[i].setAttribute("width",handle);handles[i].setAttribute("height",handle);});
+      measure.textContent=size>=30?Math.round(fw-4)+" × "+Math.round(fh-4):"";
+      measure.setAttribute("x",fx+2);measure.setAttribute("y",fy-6);
       vector.classList.add("is-on");
       // Show the artboard dimensions above, without affecting the original heading.
     }
@@ -737,7 +749,7 @@
     }
     function onMove(event){
       if(event.pointerType==="touch")return;
-      var h=candidate(event.target);
+      var h=candidateAt(event.target,event.clientX,event.clientY);
       if(!h){if(target)clear();return;}
       if(h.querySelector(".is-grabbed")){restore();vector.classList.remove("is-on");return;}
       lastPoint={h:h,x:event.clientX,y:event.clientY};
@@ -756,7 +768,7 @@
     }
     document.addEventListener("pointermove",onMove,{passive:true});
     document.addEventListener("pointerdown",function(e){
-      var h=candidate(e.target);pressInfo=h?{h:h,x:e.clientX,y:e.clientY}:null;
+      var h=candidateAt(e.target,e.clientX,e.clientY);pressInfo=h?{h:h,x:e.clientX,y:e.clientY}:null;
       if(h&&h.classList.contains("sp-type-canvas")){restore();vector.classList.remove("is-on");}
     },{passive:true});
     document.addEventListener("pointerup",function(e){

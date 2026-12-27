@@ -346,6 +346,10 @@
 /* Hero portrait: replaces the static Tools panel with a depth-sorted orbit. */
 #top .sp-legacy-tools,#top div[class~="w-[220px]"]:has(ul li) {display:none!important}
 #top .sp-orbit-portrait {z-index:1}
+/* Move the whole portrait stage down, keeping the badge orbit and labels aligned.
+   The old decorative rings are hidden without touching the software badges. */
+#top div[class~="-mt-[9vw]"] {padding-top:clamp(14px,2.1vw,28px)}
+#top div[class~="w-[min(84vw,600px)]"][aria-hidden="true"] {display:none!important}
 /* The availability/status card remains interactive without the opaque white panel. */
 #top div[class~="w-[290px]"] div[class~="rounded-[18px]"] {
   background:transparent!important;
@@ -394,6 +398,7 @@ html.spikey-dark .sp-tool-badge {border-color:#ffffff75}
 .sp-type-letter:hover:not(span),.sp-type-letter:focus-visible,.sp-type-letter.is-grabbed {z-index:5}
 .sp-type-letter:hover:not(span)::after,.sp-type-letter:focus-visible::after,.sp-type-letter.is-grabbed::after {opacity:1}
 .sp-type-letter.is-grabbed {cursor:grabbing}
+.sp-type-canvas .sp-type-letter {-webkit-text-fill-color:currentColor!important}
 .sp-type-letter.is-grabbed::before {content:"";width:7px;height:7px;background:#d40201;border:1px solid white;position:absolute;top:-.055em;left:-.015em;pointer-events:none;z-index:2}
 @media(max-width:600px){.sp-type-tools{gap:9px 8px;margin:8px 0 12px}.sp-type-hint{display:none}.sp-type-field input{width:78px}.sp-tool-name{font-size:9px;padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){.sp-tool-badge,.sp-type-letter,.sp-type-letter::after,.sp-type-swatch{transition:none}}

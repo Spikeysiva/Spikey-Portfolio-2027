@@ -396,17 +396,17 @@
 
   // HERO: an interactive, depth-sorted software orbit around the existing portrait.
   var HERO_TOOLS = [
-    ["Premiere Pro","Pr","#322039","#f2d6ff"],
-    ["Illustrator","Ai","#382a19","#ffc37b"],
-    ["CorelDRAW",'<svg viewBox="0 0 24 24"><path d="M12 2c-5 0-8 4-8 8 0 5 3.3 8.5 8 12 4.7-3.5 8-7 8-12 0-4-3-8-8-8Zm0 3c2.6 2.5 3 7.8 0 13-3-5.2-2.6-10.5 0-13Z" fill="currentColor" fill-rule="evenodd"/></svg>',"#16382b","#e6f6d9"],
-    ["DaVinci Resolve",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.7" r="2.7"/><circle cx="8.2" cy="14.3" r="2.7"/><circle cx="15.8" cy="14.3" r="2.7"/></svg>',"#34383d","#f5f4f0"],
-    ["GitHub",'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.49.09.67-.21.67-.47v-1.8c-2.73.6-3.3-1.15-3.3-1.15-.45-1.13-1.09-1.43-1.09-1.43-.89-.61.07-.6.07-.6.98.07 1.5 1.01 1.5 1.01.88 1.49 2.29 1.06 2.85.81.09-.63.34-1.06.62-1.3-2.18-.25-4.46-1.09-4.46-4.85 0-1.07.38-1.95 1.01-2.64-.1-.25-.44-1.25.1-2.6 0 0 .83-.26 2.7 1.01a9.4 9.4 0 0 1 4.92 0c1.88-1.27 2.71-1.01 2.71-1.01.54 1.35.2 2.35.1 2.6.63.69 1.01 1.57 1.01 2.64 0 3.77-2.29 4.6-4.48 4.84.35.31.67.9.67 1.82v2.64c0 .26.18.57.68.47A9.8 9.8 0 0 0 12 2.2Z"/></svg>',"#303333","#f4f4f1"],
-    ["Docker",'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12h16c.5-1.3 1.4-2.2 2.4-2.8l.6 1.9 2 .4c-1 2-2 2.5-3.7 2.5-1.5 4.2-5.1 6-9.5 6C5.3 20 2 17 2 12Z"/><path d="M5 8h3v3H5zm4 0h3v3H9zm4 0h3v3h-3zm0-4h3v3h-3zM1 8h3v3H1z"/></svg>',"#123149","#cff5ff"],
-    ["Vercel",'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4 22 21H2Z"/></svg>',"#171717","#fafafa"],
-    ["React",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><ellipse cx="12" cy="12" rx="10.5" ry="4.4"/><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>',"#132d3e","#bcefff"],
-    ["Photoshop","Ps","#10274a","#bce3ff"],
-    ["After Effects","Ae","#281a4a","#e4d6ff"],
-    ["Lightroom","Lr","#102c3d","#c9efff"]
+    ["Premiere Pro","Pr","#00005b","#9999ff"],
+    ["Illustrator","Ai","#330000","#ff9a00"],
+    ["CorelDRAW",'<svg viewBox="0 0 24 24"><path d="M12 2c-5 0-8 4-8 8 0 5 3.3 8.5 8 12 4.7-3.5 8-7 8-12 0-4-3-8-8-8Zm0 3c2.6 2.5 3 7.8 0 13-3-5.2-2.6-10.5 0-13Z" fill="currentColor" fill-rule="evenodd"/></svg>',"#093b19","#72e88a"],
+    ["DaVinci Resolve",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#252a31" stroke="#8b929e" stroke-width=".8"/><path d="M12 10.5C9 10.5 7 8.6 8.2 5.8c1.1-2.5 6.5-2.5 7.6 0 1.2 2.8-.8 4.7-3.8 4.7Z" fill="#21a7df"/><path d="M10.7 12c1.5 2.6.8 5.4-2.2 5.8-2.7.4-5.4-4.3-3.8-6.5 1.8-2.5 4.5-1.9 6 .7Z" fill="#ef4444"/><path d="M13.3 12c-1.5 2.6-.8 5.4 2.2 5.8 2.7.4 5.4-4.3 3.8-6.5-1.8-2.5-4.5-1.9-6 .7Z" fill="#f9cc37"/></svg>',"#181b20","#ffffff"],
+    ["GitHub",'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.49.09.67-.21.67-.47v-1.8c-2.73.6-3.3-1.15-3.3-1.15-.45-1.13-1.09-1.43-1.09-1.43-.89-.61.07-.6.07-.6.98.07 1.5 1.01 1.5 1.01.88 1.49 2.29 1.06 2.85.81.09-.63.34-1.06.62-1.3-2.18-.25-4.46-1.09-4.46-4.85 0-1.07.38-1.95 1.01-2.64-.1-.25-.44-1.25.1-2.6 0 0 .83-.26 2.7 1.01a9.4 9.4 0 0 1 4.92 0c1.88-1.27 2.71-1.01 2.71-1.01.54 1.35.2 2.35.1 2.6.63.69 1.01 1.57 1.01 2.64 0 3.77-2.29 4.6-4.48 4.84.35.31.67.9.67 1.82v2.64c0 .26.18.57.68.47A9.8 9.8 0 0 0 12 2.2Z"/></svg>',"#181717","#ffffff"],
+    ["Docker",'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12h16c.5-1.3 1.4-2.2 2.4-2.8l.6 1.9 2 .4c-1 2-2 2.5-3.7 2.5-1.5 4.2-5.1 6-9.5 6C5.3 20 2 17 2 12Z"/><path d="M5 8h3v3H5zm4 0h3v3H9zm4 0h3v3h-3zm0-4h3v3h-3zM1 8h3v3H1z"/></svg>',"#0b1b32","#2496ed"],
+    ["Vercel",'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4 22 21H2Z"/></svg>',"#000000","#ffffff"],
+    ["React",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><ellipse cx="12" cy="12" rx="10.5" ry="4.4"/><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>',"#20232a","#61dafb"],
+    ["Photoshop","Ps","#001e36","#31a8ff"],
+    ["After Effects","Ae","#00005b","#9999ff"],
+    ["Lightroom","Lr","#001e36","#31a8ff"]
   ];
 
   function mountToolOrbit() {
@@ -470,7 +470,8 @@
         var scale=.72+depth*.34;
         button.style.left=x+"px";button.style.top=y+"px";
         button.style.transform="translate(-50%,-50%) scale("+scale.toFixed(3)+")";
-        button.style.opacity=(.54+depth*.46).toFixed(3);
+        // Keep brand colours fully opaque; scale and layering communicate depth.
+        button.style.opacity="1";
         button.style.zIndex=depth>.46?"4":"0";
       });
     }
@@ -743,7 +744,7 @@
       var b=bounds(glyphs);placeCursors(b);
       // Vertical text retains its original styling; horizontal text receives
       // a dashed vector outline on the exact letter under the pointer.
-      if(closest.style.writingMode==="horizontal-tb"&&!h.querySelector(".is-grabbed"))displayGlyph(closest);
+      if(!h.classList.contains("sp-type-canvas")&&closest.style.writingMode==="horizontal-tb"&&!h.querySelector(".is-grabbed"))displayGlyph(closest);
       else{restore();vector.classList.remove("is-on");}
       return b;
     }

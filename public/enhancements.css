@@ -9,7 +9,7 @@
   position: fixed;
   left: 18px;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate(-10px, -50%);
   z-index: 45;
   display: none;
   flex-direction: column;
@@ -17,6 +17,16 @@
   gap: 11px;
   user-select: none;
   -webkit-user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .24s ease, transform .24s ease, visibility .24s;
+}
+
+.sp-social-rail.is-visible {
+  transform: translate(0, -50%);
+  opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -147,7 +157,11 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: #faf8f4;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
   border-top: 1px solid rgba(14, 14, 13, 0.12);
   border-bottom: 1px solid rgba(14, 14, 13, 0.12);
   padding: 14px 0;
@@ -173,12 +187,11 @@
   align-items: center;
   width: max-content;
   will-change: transform;
-  animation: sp-marquee-scroll var(--sp-marquee-duration, 40s) linear infinite;
 }
 
-.sp-services-marquee:hover .sp-services-marquee__track {
-  animation-play-state: paused;
-}
+.sp-services-marquee.is-dragging {cursor: grabbing}
+.sp-services-marquee:focus-visible {outline: 2px solid #d40201; outline-offset: -2px}
+.sp-services-marquee__item:hover {color:#d40201}
 
 .sp-services-marquee__group {
   display: flex;
@@ -239,15 +252,6 @@
   width: 100%;
   height: 100%;
   display: block;
-}
-
-@keyframes sp-marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(calc(0px - var(--sp-marquee-distance, 1800px)), 0, 0);
-  }
 }
 
 /* ---- 3. Right Fixed Smiley Scroll Progress Rail ---- */
@@ -326,16 +330,15 @@
   border-radius: inherit;
 }
 .sp-scroll-rail:focus-visible {outline: 2px solid #d40201;outline-offset: 5px;border-radius: 12px}
-.spikey-dark .sp-services-marquee {background: #161614;border-color: #ffffff24}
+.spikey-dark .sp-services-marquee {background: transparent;border-color: #ffffff24}
 .spikey-dark .sp-services-marquee__item--bold {color: #f5f4f0}
 .spikey-dark .sp-services-marquee__item--muted {color: #b8b6ae}
 .spikey-dark .sp-social-rail__label {color: #ff4d4d}
 
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-  .sp-services-marquee__track {
-    animation: none;
-  }
-  .sp-services-marquee {overflow-x: auto;mask-image:none;-webkit-mask-image:none;}
+  .sp-services-marquee__track {transform:none!important}
+  .sp-social-rail {transition:none}
+  .sp-services-marquee {overflow-x: auto;mask-image:none;-webkit-mask-image:none;cursor:auto;touch-action:pan-x pan-y}
   .sp-services-marquee__group[aria-hidden="true"] {display: none;}
 }

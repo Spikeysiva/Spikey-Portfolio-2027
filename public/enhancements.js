@@ -137,6 +137,38 @@
     aside.appendChild(line);
     aside.appendChild(list);
     document.body.appendChild(aside);
+
+    // This rail belongs only to the landing hero and the final footer,
+    // rather than floating over the Journey and work sections.
+    var scheduled = false;
+    var lastVisible = null;
+    function updateVisibility() {
+      scheduled = false;
+      if (!aside.isConnected) return;
+      var vh = window.innerHeight;
+      var hero = document.getElementById("top");
+      var footer = document.querySelector("footer");
+      var heroRect = hero ? hero.getBoundingClientRect() : null;
+      var footerRect = footer ? footer.getBoundingClientRect() : null;
+      var onLanding = heroRect && heroRect.top < vh * .5 && heroRect.bottom > vh * .45;
+      var onFooter = footerRect && footerRect.top < vh - 20 && footerRect.bottom > 20;
+      var visible = window.matchMedia("(min-width: 1024px)").matches && !!(onLanding || onFooter);
+      if (visible !== lastVisible) {
+        aside.classList.toggle("is-visible", visible);
+        aside.setAttribute("aria-hidden", String(!visible));
+        aside.inert = !visible;
+        lastVisible = visible;
+      }
+    }
+    function scheduleVisibility() {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(updateVisibility);
+    }
+    window.addEventListener("scroll", scheduleVisibility, { passive: true });
+    window.addEventListener("resize", scheduleVisibility, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(scheduleVisibility).observe(document.documentElement);
+    updateVisibility();
   }
 
   function buildMarqueeGroup(isHiddenDuplicate) {
@@ -170,42 +202,119 @@
 
   function mountServicesMarquee() {
     var existing = document.getElementById("sp-services-marquee");
-    var hero = document.getElementById("top");
-    if (!hero || !hero.parentNode) return;
-    if (existing) return;
+    var journey = document.getElementById("journey");
+    if (!journey || !journey.parentNode) return;
+    if (existing) {
+      if (existing.nextElementSibling !== journey) journey.parentNode.insertBefore(existing, journey);
+      return;
+    }
 
     var section = document.createElement("div");
     section.id = "sp-services-marquee";
     section.className = "sp-services-marquee";
     section.setAttribute("role", "region");
-    section.setAttribute("aria-label", "Services offered");
+    section.setAttribute("aria-label", "Services offered. Hover or focus to pause, drag or use arrow keys to browse.");
+    section.title = "Drag to browse • hover to pause";
+    section.tabIndex = 0;
 
     var track = document.createElement("div");
     track.className = "sp-services-marquee__track";
     var primaryGroup = buildMarqueeGroup(false);
     track.appendChild(primaryGroup);
     track.appendChild(buildMarqueeGroup(true));
-
     section.appendChild(track);
+    journey.parentNode.insertBefore(section, journey);
 
-    if (hero.nextSibling) {
-      hero.parentNode.insertBefore(section, hero.nextSibling);
-    } else {
-      hero.parentNode.appendChild(section);
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var cycle = 0, offset = 0, frame = 0, lastTime = 0;
+    var hovered = false, focused = false, dragging = false, visible = true;
+    var startX = 0, startOffset = 0, activePointer = null;
+    function wrap(value) { return cycle > 0 ? ((value % cycle) + cycle) % cycle : 0; }
+    function render() {
+      track.style.transform = reduced.matches ? "none" : "translate3d(" + (-offset) + "px,0,0)";
+    }
+    function running() {
+      return section.isConnected && cycle > 0 && visible && !hovered && !focused && !dragging && !reduced.matches;
+    }
+    function start() {
+      if (!frame && running()) { lastTime = 0; frame = window.requestAnimationFrame(tick); }
+    }
+    function tick(now) {
+      frame = 0;
+      if (!running()) { lastTime = 0; return; }
+      var dt = lastTime ? Math.min(now - lastTime, 64) : 0;
+      lastTime = now;
+      offset = wrap(offset + dt * .044);
+      render();
+      frame = window.requestAnimationFrame(tick);
     }
 
-    // Move exactly one complete service cycle each time. Repeat the group
-    // enough times to fill even an ultra-wide screen with no empty gap.
+    // Always fill the available width; the motion repeats one complete set.
     function sizeMarquee() {
       if (!section.isConnected) return;
-      var groupWidth = primaryGroup.getBoundingClientRect().width;
-      if (groupWidth < 1) return;
-      var required = Math.max(2, Math.ceil(section.clientWidth / groupWidth) + 1);
+      var width = primaryGroup.getBoundingClientRect().width;
+      if (width < 1) return;
+      cycle = width;
+      offset = wrap(offset);
+      var required = Math.max(2, Math.ceil(section.clientWidth / cycle) + 1);
       while (track.children.length < required) track.appendChild(buildMarqueeGroup(true));
       while (track.children.length > required) track.lastElementChild.remove();
-      track.style.setProperty("--sp-marquee-distance", groupWidth + "px");
-      track.style.setProperty("--sp-marquee-duration", (groupWidth / 44).toFixed(2) + "s");
+      render(); start();
     }
+
+    section.addEventListener("pointerenter", function (event) {
+      if (event.pointerType !== "touch") hovered = true;
+    });
+    section.addEventListener("pointerleave", function () { hovered = false; start(); });
+    section.addEventListener("focusin", function () { focused = section.matches(":focus-visible"); if (!focused) start(); });
+    section.addEventListener("focusout", function () { focused = false; start(); });
+    section.addEventListener("pointerdown", function (event) {
+      if (reduced.matches || event.button !== 0 || dragging) return;
+      focused = false; dragging = true; activePointer = event.pointerId;
+      startX = event.clientX; startOffset = offset;
+      section.classList.add("is-dragging");
+      try { section.setPointerCapture(event.pointerId); } catch (_) {}
+    });
+    section.addEventListener("pointermove", function (event) {
+      if (!dragging || event.pointerId !== activePointer) return;
+      offset = wrap(startOffset - (event.clientX - startX));
+      render();
+    });
+    function stopDrag(event) {
+      if (event.pointerId !== activePointer) return;
+      dragging = false; activePointer = null;
+      section.classList.remove("is-dragging");
+      start();
+    }
+    section.addEventListener("pointerup", stopDrag);
+    section.addEventListener("pointercancel", stopDrag);
+    section.addEventListener("lostpointercapture", stopDrag);
+    section.addEventListener("keydown", function (event) {
+      var delta = event.key === "ArrowRight" ? 120 : event.key === "ArrowLeft" ? -120 : 0;
+      if (!delta && event.key !== "Home" && event.key !== "End") return;
+      event.preventDefault();
+      focused = true;
+      if (reduced.matches) {
+        if (event.key === "Home") section.scrollLeft = 0;
+        else if (event.key === "End") section.scrollLeft = section.scrollWidth;
+        else section.scrollLeft += delta;
+      } else {
+        offset = event.key === "Home" ? 0 : event.key === "End" ? wrap(cycle - 160) : wrap(offset + delta);
+        render();
+      }
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) start();
+      }).observe(section);
+    }
+    function motionChanged() {
+      if (reduced.matches) { offset = 0; render(); }
+      else { section.scrollLeft = 0; sizeMarquee(); start(); }
+    }
+    if (reduced.addEventListener) reduced.addEventListener("change", motionChanged);
+    else if (reduced.addListener) reduced.addListener(motionChanged);
     sizeMarquee();
     window.addEventListener("resize", sizeMarquee, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeMarquee);

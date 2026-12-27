@@ -1,11 +1,39 @@
-<div align="center">
+# spikey — Graphic Design Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This is a deployable static frontend export. It includes the original compiled website's HTML, JavaScript, CSS, fonts, images, and animations, with the visible name and icon changed to **spikey** and the supplied black-and-white portrait placed in the hero and its profile thumbnail.
 
-  <h1>Built with AI Studio</h2>
+## Deploy with GitHub and Vercel
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Extract the ZIP archive. Open the extracted folder containing `package.json`, `vercel.json`, `scripts/` and `public/`.
+2. Create an empty GitHub repository and upload all of these files and folders, or push via Git. Do not upload the ZIP as a single file.
+3. In Vercel, select **Add New → Project**, import the GitHub repository, and choose **Other** as the framework preset.
+4. Use the repository root as the root directory. The included `vercel.json` configures the build command (`npm run build`) and output directory (`public`).
+5. Deploy. Vercel will serve the finished static frontend and its local assets.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+No required environment variables or external dependencies are needed for the static frontend.
 
-</div>
+## Preview on your computer
+
+Install Node.js if it isn't installed. In the extracted folder:
+
+```sh
+npm run dev
+```
+
+Open http://localhost:3000. Use `npm run build` to verify the local frontend resources.
+
+## Files
+
+- `public/index.html`: pre-rendered page and Next.js browser hydration payload.
+- `public/_next/static/`: original compiled JS/CSS and fonts.
+- `public/work/` and `public/journey/`: complete downloaded artwork and thumbnails.
+- `public/work/portrait-cut/01.webp`: updated, alpha-transparent main portrait.
+- `public/favicon.ico`: new S icon.
+- `asset-manifest.csv`: list of deployed files, sizes and SHA-256 checksums.
+- `scripts/`: static verification and local preview utilities.
+
+## Important notes
+
+This is the public, compiled Next.js frontend, not the developer's original editable React/TypeScript project. Preserve the public asset paths. The original contact email, existing professional history, external links and original reference URL in metadata have been retained because no replacements were supplied. The portrait background was removed using an image edit; the site uses resized WebP derivatives. Other project artwork is unchanged. The desktop hero and key interactions were browser-tested. Mobile layout was not separately tested.
+
+Use only the artwork, data and design material you have permission to publish.

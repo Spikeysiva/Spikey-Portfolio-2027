@@ -37,3 +37,7 @@ Open http://localhost:3000. Use `npm run build` to generate and verify the Verce
 This is the public, compiled Next.js frontend, not the developer's original editable React/TypeScript project. Preserve the public asset paths. The original contact email, existing professional history, external links and original reference URL in metadata have been retained because no replacements were supplied. The portrait background was removed using an image edit; the site uses resized WebP derivatives. Other project artwork is unchanged. The desktop hero and key interactions were browser-tested. Mobile layout was not separately tested.
 
 Use only the artwork, data and design material you have permission to publish.
+
+## Spikey feature bundle
+
+The original selected-feature React/TypeScript files are preserved in `src/`, and the bundle instructions in `FEATURES.md`. Because this repository contains a compiled Next.js export rather than editable React source, `public/features/` implements the same feature designs and supplied sound utility in browser-native JavaScript and CSS without new dependencies. The Vercel build mounts the feature layer after the original page loads. The dark-mode and sound controls, Journey and flowing work ribbons, red print showcase, and print image dialogs reuse the existing artwork.

@@ -44,6 +44,13 @@ async function walk(dir) {
   }
 }
 await walk(output);
+// Add the independently mounted feature layer to the deployment HTML only.
+// The original HTML and React Flight payload remain unchanged.
+const entry = join(output, "index.html");
+const entryHtml = await readFile(entry, "utf8");
+const featureTags = '<link rel="stylesheet" href="/features/portfolio.css"><script type="module" src="/features/portfolio.js"></script>';
+if (!entryHtml.includes("</head>")) throw new Error("Missing HTML head");
+await writeFile(entry, entryHtml.replace("</head>", featureTags + "</head>"), "utf8");
 if (!(await stat(join(output, "index.html"))).isFile()) throw new Error("Missing generated home page");
 for (const path of [join(output, "_next/static/immutable"), join(output, "_vercel/immutable")]) {
   if (await stat(path).then(() => true, () => false)) throw new Error(`Reserved deployment directory: ${path}`);

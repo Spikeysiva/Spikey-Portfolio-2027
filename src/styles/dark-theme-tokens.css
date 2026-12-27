@@ -1,0 +1,56 @@
+/* Drop these tokens into your global CSS (Tailwind CSS v4) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --paper: #ffffff;
+    --paper-2: #f4f4f2;
+    --paper-3: #efefed;
+    --ink: #0e0e0d;
+    --ink-2: #5b5a55;
+    --ink-3: #76746d;
+    --signal: #d40201;
+    --line: rgba(14, 14, 13, 0.14);
+    --line-strong: rgba(14, 14, 13, 0.24);
+    --accent-primary: #d40201;
+    --accent-on-primary: #ffffff;
+    --accent-secondary: #0e0e0d;
+    --accent-highlight: #f9c74e;
+    --accent-soft: #f4f4f2;
+    color-scheme: light;
+  }
+
+  .dark {
+    --paper: #0e0e0d;
+    --paper-2: #161614;
+    --paper-3: #1c1c19;
+    --ink: #f5f4f0;
+    --ink-2: #b8b6ae;
+    --ink-3: #8e8c84;
+    --signal: #e52e2d;
+    --line: rgba(245, 244, 240, 0.14);
+    --line-strong: rgba(245, 244, 240, 0.28);
+    --accent-soft: #1a1a17;
+    color-scheme: dark;
+  }
+}
+
+/* Used by the mobile horizontal marquee ribbon in JourneyRibbon.tsx */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow {
+    animation: none !important;
+  }
+}

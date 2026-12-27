@@ -1,0 +1,113 @@
+/* Feature adapters: scoped classes avoid colliding with the original Next CSS. */
+:root {
+  --spikey-paper:#fff;--spikey-ink:#0e0e0d;--spikey-signal:#d40201;
+  --spikey-highlight:#f9c74e;--spikey-line:#0e0e0d24;
+}
+html.spikey-dark {
+  color-scheme:dark;--spikey-paper:#0e0e0d;--spikey-ink:#f5f4f0;
+  --spikey-signal:#e52e2d;--spikey-line:#f5f4f024;
+  --color-paper:#0e0e0d;--color-paper-2:#161614;
+  --color-ink:#f5f4f0;--color-ink-2:#b8b6ae;--color-ink-3:#8e8c84;
+  --color-signal:#e52e2d;--line:#f5f4f024;
+}
+html.spikey-dark body {background-color:#0e0e0d;color:#f5f4f0}
+html.spikey-dark #top {background-image:radial-gradient(ellipse 60% 55% at 50% 62%,rgba(55,55,52,.7),transparent)!important}
+html.spikey-dark #clients,html.spikey-dark #thank-you {background:#161614!important}
+html.spikey-dark #thank-you h2 {color:#f5f4f0!important}
+html.spikey-dark nav>div {background:#0e0e0de8!important;border-color:#ffffff29!important;backdrop-filter:blur(14px)}
+html.spikey-dark nav a {color:#f5f4f0}
+
+/* Celestial switch, bouncy press state, sound control. */
+.spikey-controls {position:fixed;right:clamp(12px,2.8vw,38px);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;align-items:center;gap:8px;padding:7px;border:1px solid var(--spikey-line);border-radius:999px;background:var(--spikey-paper);box-shadow:0 8px 26px #0003;color:var(--spikey-ink)}
+.spikey-controls button {cursor:pointer;flex-shrink:0;outline:none}
+.spikey-controls button:focus-visible {outline:2px solid var(--spikey-signal);outline-offset:4px}
+.spikey-theme {box-sizing:border-box;position:relative;display:flex;align-items:center;width:72px;height:36px;border:2px solid #111215;border-radius:999px;overflow:hidden;background:#a9e6ff;box-shadow:2px 2px 0 #111215;transition:background .3s,border-color .3s;touch-action:manipulation}
+.spikey-theme[aria-checked=true] {background:#121629;border-color:#ffffff4d;box-shadow:2px 2px 0 #f9c74e}
+.spikey-stars,.spikey-cloud {position:absolute;width:28px;height:20px;top:6px;transition:opacity .28s,transform .28s;pointer-events:none}
+.spikey-stars {left:6px;opacity:0;transform:translateY(4px) scale(.7)}
+.spikey-cloud {right:5px;opacity:1}
+.spikey-theme[aria-checked=true] .spikey-stars {opacity:1;transform:none}
+.spikey-theme[aria-checked=true] .spikey-cloud {opacity:0;transform:translateY(-4px) scale(.7)}
+.spikey-knob {position:absolute;left:4px;width:28px;height:28px;border:1.8px solid #111215;box-sizing:border-box;border-radius:999px;background:#d40201;display:grid;place-items:center;box-shadow:0 2px 6px #11121547;transition:transform .38s cubic-bezier(.22,1.55,.4,1),width .18s,background .3s;pointer-events:none;z-index:1}
+.spikey-theme[aria-checked=true] .spikey-knob {transform:translateX(32px);background:#f9c74e}
+.spikey-theme:active .spikey-knob {width:35px}
+.spikey-theme[aria-checked=true]:active .spikey-knob {transform:translateX(25px)}
+.spikey-knob svg {position:absolute;width:17px;height:17px;transition:opacity .26s,transform .44s cubic-bezier(.22,1,.36,1)}
+.spikey-moon {opacity:0;transform:rotate(-120deg)}
+.spikey-theme[aria-checked=true] .spikey-sun {opacity:0;transform:rotate(180deg)}
+.spikey-theme[aria-checked=true] .spikey-moon {opacity:1;transform:rotate(0)}
+.spikey-sound {border-radius:50%;height:36px;width:36px;display:grid;place-items:center;border:1px solid var(--spikey-line);background:var(--spikey-paper);color:var(--spikey-ink);transition:color .2s,background .2s}
+.spikey-sound:hover {background:var(--spikey-signal);color:white}
+.spikey-sound svg {height:20px;width:20px}
+.spikey-sound[aria-pressed=true] .spikey-mute,.spikey-sound[aria-pressed=false] .spikey-waves {display:none}
+
+/* Background-free Journey type ribbon. Its mask and leading bead follow scrolling. */
+.spikey-journey-ribbon {position:absolute;left:50%;transform:translateX(-50%);width:min(1200px,100%);aspect-ratio:1200/1380;pointer-events:none;z-index:1;overflow:hidden;color:var(--spikey-ink);opacity:.65}
+.spikey-journey-ribbon svg {width:100%;height:100%;display:block;font-family:var(--font-display,system-ui,sans-serif)}
+.spikey-journey-marquee {display:none;position:absolute;left:0;width:100%;padding:8px 0;border-block:1px solid var(--spikey-line);background:var(--spikey-paper);color:var(--spikey-ink);overflow:hidden;pointer-events:none;z-index:2}
+.spikey-marquee-track {display:flex;width:max-content;animation:spikey-marquee 26s linear infinite;font-family:var(--font-display,system-ui,sans-serif);font-size:12px;font-weight:800;letter-spacing:.14em}
+.spikey-marquee-run {display:flex;align-items:center;gap:18px;padding-right:18px;white-space:nowrap}
+.spikey-marquee-star {color:var(--spikey-signal)}
+@keyframes spikey-marquee {to{transform:translateX(-50%)}}
+@media (max-width:1023px),(orientation:portrait) {.spikey-journey-ribbon{display:none}.spikey-journey-marquee{display:block}}
+
+/* Looping figure-eight thread behind the selected-work introduction. */
+.spikey-flow-enabled {isolation:isolate;overflow:hidden}
+.spikey-flow-enabled>.spikey-flow {position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.27;overflow:hidden}
+.spikey-flow svg {display:block;width:100%;height:100%;min-height:100%;font-family:var(--font-display,system-ui,sans-serif)}
+html.spikey-dark .spikey-flow {opacity:.34!important}
+
+/* Red Pillar Print Lab — original images and captions, alternate rail direction. */
+#print.spikey-print-ready > :not(.spikey-print-host) {display:none!important}
+.spikey-print-host {background:#050505;color:#fff;isolation:isolate;width:100%;overflow:hidden;font-family:var(--font-sans,system-ui,sans-serif)}
+.spikey-print-header {min-height:65svh;display:flex;justify-content:space-between;align-items:flex-end;gap:48px;padding:clamp(80px,10vw,150px) max(24px,calc((100% - 1224px)/2));border-block:1px solid #ffffff1a;box-sizing:border-box;background:#050505}
+.spikey-print-kicker {color:#ff0808;font:800 13px/1.3 var(--font-display,system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
+.spikey-print-title {margin:0;color:#50504e;font:800 clamp(3.1rem,11vw,9.2rem)/.82 var(--font-display,system-ui,sans-serif);letter-spacing:-.04em;text-transform:uppercase}
+.spikey-print-title span {display:block;color:#fff}
+.spikey-print-description {max-width:300px;display:flex;flex-direction:column;align-items:flex-end;gap:20px;text-align:right;color:#ffffffb3;font-size:13.5px;line-height:1.6}
+.spikey-header-pillar {display:block;width:46px;height:110px;background:#ff0808}
+.spikey-print-row {display:flex;align-items:stretch;min-height:460px;border-bottom:1px solid #ffffff14;background:#050505}
+.spikey-print-row-alt {background:#0b0b0a}
+.spikey-print-card {min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(30px,5vw,72px) clamp(12px,4vw,48px)}
+.spikey-print-inspect {display:block;position:relative;width:100%;max-width:780px;aspect-ratio:16/10;overflow:hidden;cursor:pointer;border:1px solid #ffffff20;border-radius:16px;background:#141412;box-shadow:0 22px 52px #0008;text-align:left;transition:border .3s}
+.spikey-print-inspect:hover,.spikey-print-inspect:focus-visible {border-color:#ff0808;outline:2px solid #ff0808;outline-offset:3px}
+.spikey-print-inspect img {width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.spikey-print-inspect:hover img {transform:scale(1.03)}
+.spikey-print-cta {position:absolute;right:16px;bottom:16px;background:#ff0808;color:#fff;border-radius:999px;padding:8px 16px;box-shadow:0 8px 20px #0007;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;transition:color .3s,background .3s}
+.spikey-print-inspect:hover .spikey-print-cta {color:#050505;background:white}
+.spikey-print-caption {margin:16px 0 0;color:#8e8e8a;text-align:center;font-size:10.5px;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;font-family:var(--font-mono-ui,monospace)}
+.spikey-print-spine {flex:0 0 78px;display:flex;flex-direction:column;align-items:center;padding-top:56px;background:#050505;border-inline:1px solid #ffffff14;overflow:hidden}
+.spikey-spine-kicker {font:800 11px/1 var(--font-display,system-ui,sans-serif);letter-spacing:.06em;color:#ff0808;white-space:nowrap}
+.spikey-spine-label {writing-mode:vertical-rl;font:800 42px/1 var(--font-display,system-ui,sans-serif);letter-spacing:-.04em;color:#50504e;text-transform:uppercase;margin:12px 0;white-space:nowrap;transition:color .3s}
+.spikey-print-row:hover .spikey-spine-label {color:white}
+.spikey-spine-pillar {flex:1;min-height:72px;width:46px;background:#ff0808;transform-origin:top center;transition:transform .7s .12s cubic-bezier(.22,1,.36,1)}
+.spikey-reveal .spikey-print-card,.spikey-reveal .spikey-print-header {opacity:.35;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.22,1,.36,1)}
+.spikey-reveal .spikey-spine-pillar {transform:scaleY(0)}
+.spikey-revealed .spikey-print-card,.spikey-revealed .spikey-print-header {opacity:1;transform:translateY(0)}
+.spikey-revealed .spikey-spine-pillar {transform:scaleY(1)}
+/* Native accessible dialog shows all images from each original print group. */
+.spikey-print-dialog {border:1px solid #ffffff29;background:#0e0e0d;color:#f5f4f0;padding:0;border-radius:18px;max-width:min(94vw,1050px);width:100%;max-height:92vh;box-shadow:0 20px 70px #0009;margin:auto;z-index:5000;overflow:auto}
+.spikey-print-dialog::backdrop {background:#000c;backdrop-filter:blur(8px)}
+.spikey-dialog-inner {display:grid;gap:12px;padding:18px}
+.spikey-dialog-bar,.spikey-dialog-footer {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.spikey-dialog-bar h3 {font:800 24px/1 var(--font-display,system-ui,sans-serif);margin:0}
+.spikey-print-dialog button {border:1px solid #ffffff30;border-radius:999px;background:#1d1d1d;color:white;padding:8px 14px;cursor:pointer;font-size:12px}
+.spikey-print-dialog button:hover:not(:disabled),.spikey-print-dialog button:focus-visible {background:#d40201;outline:1px solid white}
+.spikey-print-dialog button:disabled {opacity:.3;cursor:default}
+.spikey-dialog-image {width:100%;height:min(68vh,700px);object-fit:contain;background:#050505;border-radius:8px}
+.spikey-dialog-footer span {font-size:12px;color:#b8b6ae}
+@media(max-width:720px){
+.spikey-controls{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:5px;gap:6px}
+.spikey-theme{width:64px;height:32px}.spikey-knob{height:24px;width:24px}.spikey-theme[aria-checked=true] .spikey-knob{transform:translateX(28px)}.spikey-theme:active .spikey-knob{width:30px}.spikey-theme[aria-checked=true]:active .spikey-knob{transform:translateX(22px)}
+.spikey-stars,.spikey-cloud{top:4px}.spikey-sound{width:32px;height:32px}
+.spikey-print-header{min-height:0;flex-direction:column;align-items:flex-start;gap:24px;padding:80px 20px}
+.spikey-print-description{text-align:left;align-items:flex-start}.spikey-header-pillar{width:34px;height:72px}
+.spikey-print-row{min-height:300px}.spikey-print-card{padding:28px 10px}
+.spikey-print-spine{flex-basis:56px;padding-top:40px}.spikey-spine-label{font-size:28px;margin:8px 0}.spikey-spine-kicker{font-size:9px}
+.spikey-spine-pillar{width:32px}.spikey-print-cta{right:8px;bottom:8px;font-size:10px;padding:6px 10px}
+.spikey-print-inspect{border-radius:10px}.spikey-print-caption{font-size:9px;letter-spacing:.08em}.spikey-dialog-inner{padding:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .spikey-controls *,.spikey-print-host *,.spikey-marquee-track{animation:none!important;transition:none!important}
+  .spikey-reveal .spikey-print-card,.spikey-reveal .spikey-print-header{opacity:1;transform:none}.spikey-reveal .spikey-spine-pillar{transform:none}
+}

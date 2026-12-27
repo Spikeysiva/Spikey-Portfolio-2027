@@ -446,7 +446,9 @@
         if(selected)selected.setAttribute("aria-pressed","true");
       });
     });
+    // Match the reference ellipse: its major axis rises 16 degrees to the right.
     var cx=0,cy=0,rx=0,ry=0;
+    var orbitTilt=-16*Math.PI/180, tiltCos=Math.cos(orbitTilt), tiltSin=Math.sin(orbitTilt);
     function measure() {
       if(!orbit.isConnected)return;
       var p=portrait.getBoundingClientRect(),s=stage.getBoundingClientRect();
@@ -454,7 +456,7 @@
       cx=p.left-s.left+p.width/2;cy=p.top-s.top+p.height*.57;
       var mobile=stage.clientWidth<650;
       rx=Math.max(30,Math.min(p.width*(mobile?.68:.62),stage.clientWidth/2-(mobile?21:32)));
-      ry=p.height*.18;
+      ry=rx*.324;
       orbit.style.setProperty("--tool-size",Math.max(28,Math.min(50,p.width*.10))+"px");
       render();start();
     }
@@ -462,7 +464,9 @@
       buttons.forEach(function(button,i){
         var a=phase+2*Math.PI*i/buttons.length;
         var depth=(Math.sin(a)+1)/2;
-        var x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+        var ellipseX=rx*Math.cos(a),ellipseY=ry*Math.sin(a);
+        var x=cx+ellipseX*tiltCos-ellipseY*tiltSin;
+        var y=cy+ellipseX*tiltSin+ellipseY*tiltCos;
         var scale=.72+depth*.34;
         button.style.left=x+"px";button.style.top=y+"px";
         button.style.transform="translate(-50%,-50%) scale("+scale.toFixed(3)+")";

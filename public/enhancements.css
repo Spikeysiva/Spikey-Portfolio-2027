@@ -346,6 +346,15 @@
 /* Hero portrait: replaces the static Tools panel with a depth-sorted orbit. */
 #top .sp-legacy-tools,#top div[class~="w-[220px]"]:has(ul li) {display:none!important}
 #top .sp-orbit-portrait {z-index:1}
+/* The availability/status card remains interactive without the opaque white panel. */
+#top div[class~="w-[290px]"] div[class~="rounded-[18px]"] {
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border-color:var(--spikey-line,var(--line,#0e0e0d24))!important;
+}
+
 .sp-tool-orbit {position:absolute;inset:0;pointer-events:none}
 .sp-tool-badge {
   pointer-events:auto;position:absolute;display:grid;place-items:center;

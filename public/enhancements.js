@@ -78,9 +78,9 @@
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function () {});
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
     }
-    return Promise.resolve();
+    return Promise.resolve(false);
   }
 
   function mountSocialRail() {
@@ -117,9 +117,9 @@
 
       var resetTimer = null;
       btn.addEventListener("click", function () {
-        copyText(social.handle).then(function () {
-          li.classList.add("is-copied");
-          tooltip.textContent = "Copied " + social.handle;
+        copyText(social.handle).then(function (copied) {
+          li.classList.toggle("is-copied", copied);
+          tooltip.textContent = copied ? "Copied " + social.handle : social.handle;
           if (resetTimer) window.clearTimeout(resetTimer);
           resetTimer = window.setTimeout(function () {
             li.classList.remove("is-copied");
@@ -182,7 +182,8 @@
 
     var track = document.createElement("div");
     track.className = "sp-services-marquee__track";
-    track.appendChild(buildMarqueeGroup(false));
+    var primaryGroup = buildMarqueeGroup(false);
+    track.appendChild(primaryGroup);
     track.appendChild(buildMarqueeGroup(true));
 
     section.appendChild(track);
@@ -192,6 +193,22 @@
     } else {
       hero.parentNode.appendChild(section);
     }
+
+    // Move exactly one complete service cycle each time. Repeat the group
+    // enough times to fill even an ultra-wide screen with no empty gap.
+    function sizeMarquee() {
+      if (!section.isConnected) return;
+      var groupWidth = primaryGroup.getBoundingClientRect().width;
+      if (groupWidth < 1) return;
+      var required = Math.max(2, Math.ceil(section.clientWidth / groupWidth) + 1);
+      while (track.children.length < required) track.appendChild(buildMarqueeGroup(true));
+      while (track.children.length > required) track.lastElementChild.remove();
+      track.style.setProperty("--sp-marquee-distance", groupWidth + "px");
+      track.style.setProperty("--sp-marquee-duration", (groupWidth / 44).toFixed(2) + "s");
+    }
+    sizeMarquee();
+    window.addEventListener("resize", sizeMarquee, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeMarquee);
   }
 
   function mountScrollRail() {
@@ -199,7 +216,9 @@
 
     var rail = document.createElement("div");
     rail.className = "sp-scroll-rail";
-    rail.setAttribute("role", "progressbar");
+    rail.setAttribute("role", "slider");
+    rail.tabIndex = 0;
+    rail.setAttribute("aria-orientation", "vertical");
     rail.setAttribute("aria-label", "Page scroll progress");
     rail.setAttribute("aria-valuemin", "0");
     rail.setAttribute("aria-valuemax", "100");
@@ -224,7 +243,9 @@
       var ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       var pct = Math.round(ratio * 100);
       thumb.style.top = ratio * 100 + "%";
+      track.style.setProperty("--sp-scroll-progress", ratio * 100 + "%");
       rail.setAttribute("aria-valuenow", String(pct));
+      rail.setAttribute("aria-valuetext", pct + "% of page");
       ticking = false;
     }
 
@@ -238,41 +259,53 @@
     rail.addEventListener("click", function (event) {
       var rect = rail.getBoundingClientRect();
       var ratio = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+      scrollToRatio(ratio);
+    });
+
+    function scrollToRatio(ratio) {
       var doc = document.documentElement;
-      var target = ratio * Math.max(0, doc.scrollHeight - window.innerHeight);
-      window.scrollTo({ top: target, behavior: "smooth" });
+      var target = Math.min(1, Math.max(0, ratio)) * Math.max(0, doc.scrollHeight - window.innerHeight);
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" });
+    }
+    rail.addEventListener("keydown", function (event) {
+      var ratio = Number(rail.getAttribute("aria-valuenow") || 0) / 100;
+      var offsets = { ArrowDown: .05, ArrowUp: -.05, PageDown: .15, PageUp: -.15 };
+      if (event.key === "Home") ratio = 0;
+      else if (event.key === "End") ratio = 1;
+      else if (event.key in offsets) ratio += offsets[event.key];
+      else return;
+      event.preventDefault();
+      scrollToRatio(ratio);
     });
 
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(requestUpdate).observe(document.documentElement);
     update();
   }
 
   function init() {
-    mountSocialRail();
-    mountScrollRail();
-
-    // Wait briefly so Next.js finishes hydrating <main> without any mismatch
-    window.setTimeout(function () {
+    function mountAll() {
+      mountSocialRail();
+      mountScrollRail();
       mountServicesMarquee();
-      var main = document.querySelector("main");
-      if (main && "MutationObserver" in window) {
-        var obs = new MutationObserver(function () {
-          if (!document.getElementById("sp-services-marquee")) {
-            mountServicesMarquee();
-          }
-        });
-        obs.observe(main, { childList: true });
-        window.setTimeout(function () {
-          obs.disconnect();
-        }, 4000);
+    }
+    // Mount after the original compiled React page has hydrated. If hydration
+    // replaces a generated element, restore only the missing enhancement.
+    window.setTimeout(function () {
+      mountAll();
+      if ("MutationObserver" in window) {
+        var observer = new MutationObserver(mountAll);
+        observer.observe(document.body, { childList: true });
+        var main = document.querySelector("main");
+        if (main) observer.observe(main, { childList: true });
+        window.setTimeout(function () { observer.disconnect(); }, 12000);
       }
-    }, 120);
+    }, 900);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  if (document.readyState === "complete") init();
+  else window.addEventListener("load", init, { once: true });
+
 })();

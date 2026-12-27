@@ -6,6 +6,6 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
-    "build": "node scripts/verify-static.mjs"
+    "build": "node scripts/verify-static.mjs && node scripts/build-vercel.mjs && node scripts/verify-static.mjs dist"
   }
 }

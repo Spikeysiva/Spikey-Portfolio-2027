@@ -4,18 +4,12 @@ import { isSoundEnabled, setSoundEnabled, playClick, playHover, playFlip, playTo
 // The original React source is preserved under src/. These independent
 // additions mount after the pre-rendered Next.js page has hydrated.
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-const svgNS = 'http://www.w3.org/2000/svg';
 const readSetting = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
 const writeSetting = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 const el = (tag, cls, text) => {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
   if (text != null) node.textContent = text;
-  return node;
-};
-const svgEl = (tag, attrs={}) => {
-  const node = document.createElementNS(svgNS, tag);
-  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
   return node;
 };
 const root = document.documentElement;
@@ -57,114 +51,6 @@ function mountControls() {
     const target=event.target instanceof Element?event.target.closest('button,a[href],[role=button]'):null;
     if(target && !(event.relatedTarget instanceof Node && target.contains(event.relatedTarget))) playHover();
   },{passive:true});
-}
-
-const ribbonPath='M 1064,0 L 1064,34 C 1064,125 935,155 810,205 C 675,260 725,385 845,350 C 945,320 900,220 775,265 C 590,330 420,435 270,555 C 145,655 205,795 335,755 C 435,725 395,615 290,660 C 165,715 185,885 340,965 C 520,1055 725,1105 885,1205 C 975,1260 1015,1325 1040,1375';
-const ribbonTextPath='M 1040,1375 C 1015,1325 975,1260 885,1205 C 725,1105 520,1055 340,965 C 185,885 165,715 290,660 C 395,615 435,725 335,755 C 205,795 145,655 270,555 C 420,435 590,330 775,265 C 900,220 945,320 845,350 C 725,385 675,260 810,205 C 935,155 1064,125 1064,34 L 1064,0';
-const segments=['SPIKEY STUDIO','FREELANCING','BRAND IDENTITY','PACKAGING','VISUAL CAMPAIGNS','PRINT DIRECTION','2D MOTION','DESIGN THAT CLICKS'];
-function mountJourney() {
-  const journey=document.getElementById('journey');
-  if(!journey)return;
-  const host=el('div','spikey-journey-ribbon'); host.setAttribute('aria-hidden','true');
-  const svg=svgEl('svg',{viewBox:'0 0 1200 1380',preserveAspectRatio:'xMidYMin meet'});
-  const defs=svgEl('defs');
-  const measure=svgEl('path',{id:'spikey-journey-measure',d:ribbonPath,fill:'none'});
-  const textCurve=svgEl('path',{id:'spikey-journey-text',d:ribbonTextPath,fill:'none'});
-  const mask=svgEl('mask',{id:'spikey-journey-mask',maskUnits:'userSpaceOnUse',x:0,y:0,width:1200,height:1380});
-  mask.append(svgEl('rect',{width:1200,height:1380,fill:'#000'}));
-  const reveal=svgEl('path',{d:ribbonPath,fill:'none',stroke:'#fff','stroke-width':56,'stroke-linecap':'butt'});
-  mask.append(reveal);
-  // Protect every visible Journey title, milestone card and illustration,
-  // including transparent text areas. These exclusion rectangles follow the
-  // original responsive layout rather than sitting on top of its content.
-  const safeMask=svgEl('mask',{id:'spikey-journey-safe',maskUnits:'userSpaceOnUse',x:0,y:0,width:1200,height:1380});
-  safeMask.append(svgEl('rect',{width:1200,height:1380,fill:'#fff'}));
-  const exclusionGroup=svgEl('g',{fill:'#000'});safeMask.append(exclusionGroup);
-  defs.append(measure,textCurve,mask,safeMask);svg.append(defs);
-  const safeLayer=svgEl('g',{mask:'url(#spikey-journey-safe)'});svg.append(safeLayer);
-  safeLayer.append(svgEl('path',{d:ribbonPath,fill:'none',stroke:'currentColor','stroke-opacity':'.16','stroke-width':1,'stroke-dasharray':'4 8'}));
-  const group=svgEl('g',{mask:'url(#spikey-journey-mask)'});
-  const text=svgEl('text',{fill:'currentColor','font-size':20,'font-weight':800,'letter-spacing':2.4,'dominant-baseline':'central'});
-  const textPath=svgEl('textPath',{href:'#spikey-journey-text',startOffset:'-50%'});
-  for(let i=0;i<4;i++)for(const label of segments){textPath.append(document.createTextNode(label+'   '));const star=svgEl('tspan',{fill:'#d40201'});star.textContent='✦';textPath.append(star,document.createTextNode('   '));}
-  if(!reduced.matches)textPath.append(svgEl('animate',{attributeName:'startOffset',from:'-50%',to:'0%',dur:'36s',repeatCount:'indefinite'}));
-  else textPath.setAttribute('startOffset','0%');
-  text.append(textPath);group.append(text);safeLayer.append(group);
-  const marker=svgEl('g');marker.append(svgEl('circle',{r:18,fill:'#d40201','fill-opacity':'.18'}),svgEl('circle',{r:7.5,fill:'#d40201',stroke:'white','stroke-width':2.5}));safeLayer.append(marker);
-  host.append(svg); journey.append(host);
-  const marquee=el('div','spikey-journey-marquee');marquee.setAttribute('aria-hidden','true');
-  const track=el('div','spikey-marquee-track');
-  for(let i=0;i<2;i++){const run=el('span','spikey-marquee-run');for(const label of [...segments,...segments]){run.append(el('span','',label),el('span','spikey-marquee-star','✦'));}track.append(run);}
-  marquee.append(track);journey.append(marquee);
-  let length=0, frame=0;
-  const layout=()=>{
-    const visible=[...journey.querySelectorAll('h2')].find(h=>h.getBoundingClientRect().width>0&&h.getBoundingClientRect().height>0);
-    if(visible){const rect=visible.getBoundingClientRect(), base=journey.getBoundingClientRect();const offset=Math.max(0,rect.bottom-base.top);host.style.top=offset+'px';}
-    try{length=measure.getTotalLength();reveal.setAttribute('stroke-dasharray',String(length));}catch{}
-  };
-  const render=()=>{
-    frame=0;
-    if(!length) layout();
-    if(!length)return;
-    const rect=host.getBoundingClientRect();
-    if(rect.width<1||rect.height<1)return;
-    const desktop=[...journey.children].find(node=>node.classList.contains('portrait:hidden'));
-    const stage=desktop?.querySelector('.absolute.inset-0');
-    const obstacles=stage?[...stage.children].flatMap(node=>node.tagName==='H2'?[node]:[...node.children].filter(child=>child.classList.contains('absolute'))):[];
-    const sx=1200/rect.width,sy=1380/rect.height;
-    const exclusions=[];
-    for(const obstacle of obstacles){
-      const box=obstacle.getBoundingClientRect();
-      if(box.width<1||box.height<1)continue;
-      const pad=18;
-      if(box.right+pad<rect.left||box.left-pad>rect.right||box.bottom+pad<rect.top||box.top-pad>rect.bottom)continue;
-      exclusions.push(svgEl('rect',{x:(box.left-pad-rect.left)*sx,y:(box.top-pad-rect.top)*sy,width:(box.width+pad*2)*sx,height:(box.height+pad*2)*sy,rx:10}));
-    }
-    exclusionGroup.replaceChildren(...exclusions);
-    const progress=reduced.matches?1:Math.max(0,Math.min(1,(innerHeight*.82-rect.top)/(rect.height+innerHeight*.2)));
-    reveal.setAttribute('stroke-dashoffset',String(length*(1-progress)));
-    const point=measure.getPointAtLength(length*progress);
-    marker.setAttribute('transform',`translate(${point.x} ${point.y})`);
-  };
-  const schedule=()=>{if(!frame)frame=requestAnimationFrame(render);};
-  layout();schedule();addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{layout();schedule();},{passive:true});
-  if(document.fonts?.ready)document.fonts.ready.then(()=>{layout();schedule();});
-  reduced.addEventListener('change',schedule);
-}
-
-// A self-contained red ribbon strip: the figure-eight remains decorative,
-// while both text paths move left-to-right and keep their labels upright.
-const curve='M 25 132 C 135 54 252 53 362 132 C 454 198 519 212 590 132 C 656 58 741 48 792 100 C 852 162 780 220 707 182 C 635 144 602 57 528 60 C 457 63 441 143 509 181 C 582 224 689 199 810 132 C 936 62 1065 58 1175 132';
-const leftLabelPath='M 25 132 C 135 54 252 53 362 132';
-const rightLabelPath='M 810 132 C 936 62 1065 58 1175 132';
-function mountCurve() {
-  const target=document.getElementById('capsitech');if(!target)return;
-  const host=el('div','spikey-flow');host.setAttribute('aria-hidden','true');
-  const svg=svgEl('svg',{viewBox:'0 0 1200 260',preserveAspectRatio:'xMidYMid meet'});
-  const defs=svgEl('defs');
-  defs.append(svgEl('path',{id:'spikey-flow-left',d:leftLabelPath}),svgEl('path',{id:'spikey-flow-right',d:rightLabelPath}));svg.append(defs);
-  svg.append(svgEl('path',{d:curve,fill:'none',stroke:'#111215','stroke-opacity':'.25','stroke-width':46,'stroke-linecap':'round','stroke-linejoin':'round'}),svgEl('path',{d:curve,fill:'none',stroke:'#d40201','stroke-width':38,'stroke-linecap':'round','stroke-linejoin':'round'}));
-  const labels=[['spikey-flow-left','SELECTED WORKS ✦ BRAND IDENTITY'],['spikey-flow-right','PACKAGING ✦ 2D MOTION']];
-  const paths=labels.map(([id,label])=>{
-    const text=svgEl('text',{fill:'#fff','font-size':15.5,'font-weight':800,'letter-spacing':'1','dominant-baseline':'central','text-anchor':'middle'});
-    const tp=svgEl('textPath',{href:'#'+id,startOffset:'50%'});
-    tp.textContent=label;text.append(tp);svg.append(text);return tp;
-  });
-  host.append(svg);target.classList.add('spikey-flow-enabled');target.prepend(host);
-  let visible=true,phase=0,lastTime=0,lastY=scrollY,lastScroll=performance.now(),velocity=0;
-  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{rootMargin:'100px'}).observe(target);
-  addEventListener('scroll',()=>{const now=performance.now();velocity=(scrollY-lastY)/Math.max(1,now-lastScroll)*1000;lastY=scrollY;lastScroll=now;},{passive:true});
-  function tick(time){
-    const dt=lastTime?Math.min(40,time-lastTime):16;lastTime=time;
-    velocity*=.94;
-    if(visible&&!reduced.matches){
-      phase+=dt*.0005;
-      const offset=50+Math.sin(phase)*2.5+Math.max(-2.5,Math.min(2.5,velocity/400));
-      for(const tp of paths)tp.setAttribute('startOffset',offset.toFixed(2)+'%');
-    }else if(reduced.matches)for(const tp of paths)tp.setAttribute('startOffset','50%');
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
 }
 
 const printItems=[
@@ -218,7 +104,7 @@ function mount(){
   if(document.querySelector('.spikey-controls'))return;
   // Keep each enhancement independent so the original site remains functional
   // if a browser does not support an optional enhancement.
-  for(const fn of [mountControls,mountJourney,mountCurve,mountPrint])try{fn();}catch(error){console.warn('Spikey feature:',fn.name,error);}
+  for(const fn of [mountControls,mountPrint])try{fn();}catch(error){console.warn('Spikey feature:',fn.name,error);}
 }
 const start=()=>setTimeout(mount,800);
 if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});

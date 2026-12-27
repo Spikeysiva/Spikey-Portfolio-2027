@@ -38,6 +38,6 @@ This is the public, compiled Next.js frontend, not the developer's original edit
 
 Use only the artwork, data and design material you have permission to publish.
 
-## Spikey feature and ribbon updates
+## Spikey feature updates
 
-The supplied component sources are in `src/`, with the original bundle instructions in `FEATURES.md`. The compiled site uses the browser-compatible implementation in `public/features/`. Journey typography is placed behind milestone cards and masked away from their text and artwork; the red figure-eight strip has its own layout area with upright text paths. The social rail, services marquee and page scroll indicator in `public/enhancements.js` and `public/enhancements.css` remain intact.
+The supplied component sources are in `src/`, with the original bundle instructions in `FEATURES.md`. The compiled site uses the browser-compatible implementation in `public/features/`. The optional Journey typography ribbon and red figure-eight ribbon have been removed from the live website; their supplied React source remains available for reference. Theme and sound controls and the red printing gallery remain active. The social rail, services marquee and page scroll indicator in `public/enhancements.js` and `public/enhancements.css` remain intact.

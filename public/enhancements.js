@@ -394,11 +394,199 @@
     update();
   }
 
+  // HERO: an interactive, depth-sorted software orbit around the existing portrait.
+  var HERO_TOOLS = [
+    ["Premiere Pro","Pr","#322039","#f2d6ff"],
+    ["Illustrator","Ai","#382a19","#ffc37b"],
+    ["CorelDRAW",'<svg viewBox="0 0 24 24"><path d="M12 2c-5 0-8 4-8 8 0 5 3.3 8.5 8 12 4.7-3.5 8-7 8-12 0-4-3-8-8-8Zm0 3c2.6 2.5 3 7.8 0 13-3-5.2-2.6-10.5 0-13Z" fill="currentColor" fill-rule="evenodd"/></svg>',"#16382b","#e6f6d9"],
+    ["DaVinci Resolve",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.7" r="2.7"/><circle cx="8.2" cy="14.3" r="2.7"/><circle cx="15.8" cy="14.3" r="2.7"/></svg>',"#34383d","#f5f4f0"],
+    ["GitHub",'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.49.09.67-.21.67-.47v-1.8c-2.73.6-3.3-1.15-3.3-1.15-.45-1.13-1.09-1.43-1.09-1.43-.89-.61.07-.6.07-.6.98.07 1.5 1.01 1.5 1.01.88 1.49 2.29 1.06 2.85.81.09-.63.34-1.06.62-1.3-2.18-.25-4.46-1.09-4.46-4.85 0-1.07.38-1.95 1.01-2.64-.1-.25-.44-1.25.1-2.6 0 0 .83-.26 2.7 1.01a9.4 9.4 0 0 1 4.92 0c1.88-1.27 2.71-1.01 2.71-1.01.54 1.35.2 2.35.1 2.6.63.69 1.01 1.57 1.01 2.64 0 3.77-2.29 4.6-4.48 4.84.35.31.67.9.67 1.82v2.64c0 .26.18.57.68.47A9.8 9.8 0 0 0 12 2.2Z"/></svg>',"#303333","#f4f4f1"],
+    ["Docker",'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12h16c.5-1.3 1.4-2.2 2.4-2.8l.6 1.9 2 .4c-1 2-2 2.5-3.7 2.5-1.5 4.2-5.1 6-9.5 6C5.3 20 2 17 2 12Z"/><path d="M5 8h3v3H5zm4 0h3v3H9zm4 0h3v3h-3zm0-4h3v3h-3zM1 8h3v3H1z"/></svg>',"#123149","#cff5ff"],
+    ["Vercel",'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4 22 21H2Z"/></svg>',"#171717","#fafafa"],
+    ["React",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><ellipse cx="12" cy="12" rx="10.5" ry="4.4"/><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>',"#132d3e","#bcefff"],
+    ["Photoshop","Ps","#10274a","#bce3ff"],
+    ["After Effects","Ae","#281a4a","#e4d6ff"],
+    ["Lightroom","Lr","#102c3d","#c9efff"]
+  ];
+
+  function mountToolOrbit() {
+    var hero = document.getElementById("top");
+    var portrait = hero && hero.querySelector('img[src*="portrait-cut/"]');
+    if (!portrait || hero.querySelector(".sp-tool-orbit")) return;
+    var imageWrap = portrait.parentElement.parentElement;
+    var stage = imageWrap && imageWrap.parentElement;
+    if (!stage) return;
+    var oldTitle = Array.from(hero.querySelectorAll("p")).find(function(p){return p.textContent.trim()==="Tools";});
+    var oldCard = oldTitle && oldTitle.closest('div[class~="w-[220px]"]');
+    if (oldCard) {oldCard.classList.add("sp-legacy-tools");oldCard.setAttribute("aria-hidden","true");oldCard.inert=true;}
+    imageWrap.classList.add("sp-orbit-portrait");
+    var orbit=document.createElement("div");
+    orbit.className="sp-tool-orbit";
+    orbit.setAttribute("role","group");
+    orbit.setAttribute("aria-label","Design and development tools");
+    stage.appendChild(orbit);
+    var buttons=[], selected=null, paused=false, focused=false, visible=true, phase=.3, stamp=0, raf=0;
+    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    HERO_TOOLS.forEach(function(tool){
+      var button=document.createElement("button");
+      button.type="button";button.className="sp-tool-badge";
+      button.setAttribute("aria-label","Inspect "+tool[0]);button.setAttribute("aria-pressed","false");
+      button.style.setProperty("--badge-bg",tool[2]);button.style.setProperty("--badge-ink",tool[3]);
+      var mark=document.createElement("span");mark.className="sp-tool-mark";mark.setAttribute("aria-hidden","true");
+      if(tool[1].startsWith("<svg"))mark.innerHTML=tool[1];else mark.textContent=tool[1];
+      var label=document.createElement("span");label.className="sp-tool-name";label.textContent=tool[0];label.setAttribute("aria-hidden","true");
+      button.append(mark,label);orbit.appendChild(button);buttons.push(button);
+      button.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")paused=true;});
+      button.addEventListener("pointerleave",function(){paused=false;start();});
+      button.addEventListener("focus",function(){focused=button.matches(":focus-visible");});
+      button.addEventListener("blur",function(){focused=false;start();});
+      button.addEventListener("click",function(){
+        if(selected)selected.setAttribute("aria-pressed","false");
+        selected=selected===button?null:button;
+        if(selected)selected.setAttribute("aria-pressed","true");
+      });
+    });
+    var cx=0,cy=0,rx=0,ry=0;
+    function measure() {
+      if(!orbit.isConnected)return;
+      var p=portrait.getBoundingClientRect(),s=stage.getBoundingClientRect();
+      if(p.width<1||p.height<1)return;
+      cx=p.left-s.left+p.width/2;cy=p.top-s.top+p.height*.64;
+      var mobile=stage.clientWidth<650;
+      rx=Math.max(30,Math.min(p.width*(mobile?.68:.72),stage.clientWidth/2-(mobile?21:32)));
+      ry=p.height*.205;
+      orbit.style.setProperty("--tool-size",Math.max(28,Math.min(58,p.width*.115))+"px");
+      render();start();
+    }
+    function render(){
+      buttons.forEach(function(button,i){
+        var a=phase+2*Math.PI*i/buttons.length;
+        var depth=(Math.sin(a)+1)/2;
+        var x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+        var scale=.72+depth*.34;
+        button.style.left=x+"px";button.style.top=y+"px";
+        button.style.transform="translate(-50%,-50%) scale("+scale.toFixed(3)+")";
+        button.style.opacity=(.54+depth*.46).toFixed(3);
+        button.style.zIndex=depth>.46?"4":"0";
+      });
+    }
+    function running(){return orbit.isConnected&&visible&&!paused&&!focused&&!reduced.matches&&rx>0;}
+    function start(){if(!raf&&running()){stamp=0;raf=requestAnimationFrame(tick);}}
+    function tick(now){raf=0;if(!running())return;phase=(phase+(stamp?Math.min(now-stamp,64):0)*.00029)%(2*Math.PI);stamp=now;render();raf=requestAnimationFrame(tick);}
+    if("ResizeObserver" in window)new ResizeObserver(measure).observe(stage);
+    if("IntersectionObserver" in window)new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;start();}).observe(stage);
+    if(reduced.addEventListener)reduced.addEventListener("change",function(){render();start();});
+    window.addEventListener("resize",measure,{passive:true});portrait.addEventListener("load",measure);
+    measure();
+  }
+
+  // HERO: convert the original oversized DESIGNER lettering into a small type lab.
+  function mountKineticTitle() {
+    var hero=document.getElementById("top");
+    if(!hero||hero.querySelector(".sp-type-lab"))return;
+    var original=Array.from(hero.querySelectorAll("div")).find(function(node){
+      return node.classList.contains("tracking-[-0.03em]")&&node.textContent.replace(/\s/g,"")==="DESIGNER";
+    });
+    if(!original)return;
+    var lab=document.createElement("div");lab.className="sp-type-lab";
+    var tools=document.createElement("div");tools.className="sp-type-tools";
+    var field=document.createElement("label");field.className="sp-type-field";field.textContent="Edit type";
+    var input=document.createElement("input");input.type="text";input.maxLength=16;input.value="DESIGNER";input.autocomplete="off";input.setAttribute("aria-label","Edit kinetic headline text");
+    field.appendChild(input);tools.appendChild(field);
+    var palette=document.createElement("div");palette.className="sp-type-colors";palette.setAttribute("role","group");palette.setAttribute("aria-label","Headline colour");
+    var currentColor="auto";
+    var choices=[["Default","auto"],["Red","#d40201"],["Blue","#3157d8"],["Lime","#b7d52c"]];
+    var swatches=[];
+    var row=document.createElement("div");row.className="sp-type-canvas";row.setAttribute("role","group");row.setAttribute("aria-label","Interactive lettering. Drag letters, or focus one and use arrow keys.");
+    function setColor(value){
+      currentColor=value;
+      if(value==="auto")row.style.removeProperty("--type-color");else row.style.setProperty("--type-color",value);
+      swatches.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.color===value));});
+    }
+    choices.forEach(function(choice){
+      var b=document.createElement("button");b.type="button";b.className="sp-type-swatch";b.dataset.color=choice[1];
+      if(choice[1]!=="auto")b.style.setProperty("--swatch",choice[1]);
+      b.setAttribute("aria-label",choice[0]+" headline colour");b.title=choice[0];b.addEventListener("click",function(){setColor(choice[1]);});
+      palette.appendChild(b);swatches.push(b);
+    });
+    var custom=document.createElement("label");custom.className="sp-type-custom";custom.title="Custom headline colour";custom.textContent="+";
+    var color=document.createElement("input");color.type="color";color.value="#d40201";color.setAttribute("aria-label","Choose custom headline colour");custom.appendChild(color);
+    color.addEventListener("input",function(){setColor(color.value);custom.style.setProperty("--picked",color.value);});
+    palette.appendChild(custom);tools.appendChild(palette);
+    var reset=document.createElement("button");reset.type="button";reset.className="sp-type-reset";reset.textContent="Reset";reset.title="Reset text, colour and letter positions";
+    tools.appendChild(reset);
+    var hint=document.createElement("span");hint.className="sp-type-hint";hint.textContent="Drag the letters";tools.appendChild(hint);
+    lab.append(tools,row);original.before(lab);original.classList.add("sp-original-title");original.setAttribute("aria-hidden","true");
+    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)"),letters=[];
+    function fit(){
+      var count=Math.max(1,Array.from(input.value||"DESIGNER").length);
+      var base=Math.min(248,Math.max(57.6,window.innerWidth*.155));
+      row.style.fontSize=(base*Math.min(1,8/count))+"px";
+      var all=letters.reduce(function(sum,letter){return sum+letter.node.offsetWidth;},0);
+      if(all>row.clientWidth&&row.clientWidth>0)row.style.fontSize=(parseFloat(row.style.fontSize)*(row.clientWidth-8)/all)+"px";
+    }
+    function apply(letter){letter.node.style.transform="translate3d("+letter.x+"px,"+letter.y+"px,0) rotate("+Math.max(-24,Math.min(24,letter.x*.12))+"deg)";}
+    function cancel(letter){if(letter.frame)cancelAnimationFrame(letter.frame);letter.frame=0;}
+    function spring(letter){
+      cancel(letter);letter.node.classList.remove("is-grabbed");
+      if(reduced.matches){letter.x=letter.y=0;apply(letter);return;}
+      var vx=0,vy=0,previous=0;
+      function step(now){
+        if(!letter.node.isConnected)return;
+        var dt=previous?Math.min((now-previous)/16.667,2):1;previous=now;
+        vx=(vx-letter.x*.075*dt)*Math.pow(.80,dt);vy=(vy-letter.y*.075*dt)*Math.pow(.80,dt);
+        letter.x+=vx*dt;letter.y+=vy*dt;apply(letter);
+        if(Math.abs(letter.x)+Math.abs(letter.y)+Math.abs(vx)+Math.abs(vy)<.65){letter.x=letter.y=0;apply(letter);letter.frame=0;return;}
+        letter.frame=requestAnimationFrame(step);
+      }
+      letter.frame=requestAnimationFrame(step);
+    }
+    function rebuild(){
+      letters.forEach(cancel);letters=[];row.replaceChildren();
+      var value=input.value||"DESIGNER";
+      Array.from(value).forEach(function(character){
+        var node=document.createElement(character===" "?"span":"button");
+        node.className="sp-type-letter";node.textContent=character===" "?"\u00a0":character;
+        var letter={node:node,x:0,y:0,frame:0,pointer:null};letters.push(letter);
+        row.appendChild(node);if(character===" ")return;
+        node.type="button";node.setAttribute("aria-label","Move letter "+character);
+        var dx=0,dy=0;
+        node.addEventListener("pointerdown",function(event){
+          if(event.button!==0||letter.pointer!==null)return;event.preventDefault();
+          cancel(letter);letter.pointer=event.pointerId;dx=event.clientX-letter.x;dy=event.clientY-letter.y;
+          node.classList.add("is-grabbed");node.focus({preventScroll:true});
+          try{node.setPointerCapture(event.pointerId);}catch(_){}
+        });
+        node.addEventListener("pointermove",function(event){
+          if(letter.pointer!==event.pointerId)return;
+          letter.x=Math.max(-160,Math.min(160,event.clientX-dx));letter.y=Math.max(-100,Math.min(100,event.clientY-dy));apply(letter);
+        });
+        function release(event){if(letter.pointer!==event.pointerId)return;letter.pointer=null;spring(letter);}
+        node.addEventListener("pointerup",release);node.addEventListener("pointercancel",release);node.addEventListener("lostpointercapture",release);
+        node.addEventListener("keydown",function(event){
+          var changes={ArrowLeft:[-18,0],ArrowRight:[18,0],ArrowUp:[0,-18],ArrowDown:[0,18]};
+          if(event.key in changes){event.preventDefault();cancel(letter);letter.x=Math.max(-160,Math.min(160,letter.x+changes[event.key][0]));letter.y=Math.max(-100,Math.min(100,letter.y+changes[event.key][1]));node.classList.add("is-grabbed");apply(letter);}
+          else if(event.key===" "||event.key==="Enter"){event.preventDefault();cancel(letter);letter.y=-35;apply(letter);spring(letter);}
+        });
+        node.addEventListener("keyup",function(event){if(event.key.startsWith("Arrow"))spring(letter);});
+        node.addEventListener("blur",function(){if(letter.pointer===null)spring(letter);});
+      });
+      fit();
+    }
+    input.addEventListener("input",rebuild);
+    reset.addEventListener("click",function(){input.value="DESIGNER";custom.style.removeProperty("--picked");color.value="#d40201";setColor("auto");rebuild();});
+    window.addEventListener("resize",fit,{passive:true});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+    setColor("auto");rebuild();
+  }
+
   function init() {
     function mountAll() {
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();
+      mountToolOrbit();
+      mountKineticTitle();
     }
     // Mount after the original compiled React page has hydrated. If hydration
     // replaces a generated element, restore only the missing enhancement.

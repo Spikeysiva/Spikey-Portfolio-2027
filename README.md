@@ -7,7 +7,7 @@ This is a deployable static frontend export. It includes the original compiled w
 1. Extract the ZIP archive. Open the extracted folder containing `package.json`, `vercel.json`, `scripts/` and `public/`.
 2. Create an empty GitHub repository and upload all of these files and folders, or push via Git. Do not upload the ZIP as a single file.
 3. In Vercel, select **Add New → Project**, import the GitHub repository, and choose **Other** as the framework preset.
-4. Use the repository root as the root directory. The included `vercel.json` configures the build command (`npm run build`) and output directory (`public`).
+4. Use the repository root as the root directory. The included `vercel.json` configures the build command (`npm run build`) and output directory (`dist`). The build copies the original public assets into dist, relocates Vercel-reserved immutable paths, and adds the browser feature loader without changing the original compiled data.
 5. Deploy. Vercel will serve the finished static frontend and its local assets.
 
 No required environment variables or external dependencies are needed for the static frontend.
@@ -20,7 +20,7 @@ Install Node.js if it isn't installed. In the extracted folder:
 npm run dev
 ```
 
-Open http://localhost:3000. Use `npm run build` to verify the local frontend resources.
+Open http://localhost:3000. Use `npm run build` to create and verify the Vercel-ready dist directory.
 
 ## Files
 
@@ -29,7 +29,7 @@ Open http://localhost:3000. Use `npm run build` to verify the local frontend res
 - `public/work/` and `public/journey/`: complete downloaded artwork and thumbnails.
 - `public/work/portrait-cut/01.webp`: updated, alpha-transparent main portrait.
 - `public/favicon.ico`: new S icon.
-- `asset-manifest.csv`: list of deployed files, sizes and SHA-256 checksums.
+- `asset-manifest.csv`: list of original exported files, sizes and SHA-256 checksums.
 - `scripts/`: static verification and local preview utilities.
 
 ## Important notes
@@ -37,3 +37,7 @@ Open http://localhost:3000. Use `npm run build` to verify the local frontend res
 This is the public, compiled Next.js frontend, not the developer's original editable React/TypeScript project. Preserve the public asset paths. The original contact email, existing professional history, external links and original reference URL in metadata have been retained because no replacements were supplied. The portrait background was removed using an image edit; the site uses resized WebP derivatives. Other project artwork is unchanged. The desktop hero and key interactions were browser-tested. Mobile layout was not separately tested.
 
 Use only the artwork, data and design material you have permission to publish.
+
+## Spikey feature and ribbon updates
+
+The supplied component sources are in `src/`, with the original bundle instructions in `FEATURES.md`. The compiled site uses the browser-compatible implementation in `public/features/`. Journey typography is placed behind milestone cards and masked away from their text and artwork; the red figure-eight strip has its own layout area with upright text paths. The social rail, services marquee and page scroll indicator in `public/enhancements.js` and `public/enhancements.css` remain intact.

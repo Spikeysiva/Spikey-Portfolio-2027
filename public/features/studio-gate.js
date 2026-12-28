@@ -38,7 +38,7 @@
     gate = document.createElement('dialog');
     gate.id = 'sp-studio-gate';
     gate.setAttribute('aria-labelledby','sg-title');
-    gate.innerHTML = '<div class="sg-central"><h1 id="sg-title" class="sg-title">GRAPHIC<span class="sg-hand">designer</span></h1><button class="sg-button" type="button" disabled>Enter studio <span aria-hidden="true">↗</span></button></div><div class="sg-footer"><span class="sg-label">[ SPIKEY ]</span><div class="sg-track"><div class="sg-fill"><span class="sg-ghost" aria-hidden="true"></span></div></div><span class="sg-label">spikey.portfolio <span class="sg-percent" aria-live="polite">0%</span></span></div>';
+    gate.innerHTML = '<div class="sg-central"><div class="sg-art"><span class="sg-year">2027</span><h1 id="sg-title" class="sg-title"><span class="sg-line"><span class="sg-sticker">WELCOME</span><span class="sg-to-my">TO MY</span></span><span class="sg-main">PORTFOLIO</span></h1><p class="sg-kicker">GRAPHIC DESIGN / 2D MOTION</p></div><button class="sg-button" type="button" disabled>Enter studio <span aria-hidden="true">↗</span></button></div><div class="sg-footer"><span class="sg-label">[ SPIKEY ]</span><div class="sg-track"><div class="sg-fill"><span class="sg-ghost" aria-hidden="true"></span></div></div><span class="sg-label">spikey.portfolio <span class="sg-percent" aria-live="polite">0%</span></span></div>';
     var button = gate.querySelector('.sg-button'), fill = gate.querySelector('.sg-fill'), percent = gate.querySelector('.sg-percent');
     button.addEventListener('click',unlock);
     gate.addEventListener('cancel',function(e){e.preventDefault()});

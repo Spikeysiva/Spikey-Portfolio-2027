@@ -1011,3 +1011,5 @@ html.spikey-dark .sp-sticker-lab{--paper:#101010;--ink:#f8f4ec;--muted:#aaa7a0;-
 .sp-sticker-lab .sp-sticker-reset:hover{border-color:var(--red);color:var(--red)}
 @media(max-width:650px){.sp-sticker-lab{padding:32px 16px 40px;min-height:0}.sp-sticker-lab .header{max-width:100%}.sp-sticker-lab .stage{height:570px;margin-top:0}.sp-sticker-lab .sticker.logo{width:87vw;--y:48%}.sp-sticker-lab .sticker.happy{--x:23%;--y:15%;--size:42vw}.sp-sticker-lab .sticker.thinking{--x:79%;--y:17%;--size:43vw}.sp-sticker-lab .sticker.artist{--x:23%;--y:80%;--size:46vw}.sp-sticker-lab .sticker.wink{--x:77%;--y:80%;--size:45vw}.sp-sticker-lab .hint{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.sp-sticker-lab .sticker,.sp-sticker-lab .sprite{transition:none!important}}
+.sp-sticker-lab h2 {color:var(--red);word-spacing:.12em;letter-spacing:-.035em}
+@media(min-width:651px){.sp-sticker-lab .sticker.logo{width:min(55vw,650px)}.sp-sticker-lab .sticker.wink{--x:86%}}

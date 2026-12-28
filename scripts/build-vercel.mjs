@@ -53,7 +53,7 @@ const entryHtml = await readFile(entry, "utf8");
 const introChunk = join(output,"_next/static/portfolio/chunks/2ikn635c3d995.js");
 let introCode = await readFile(introChunk,"utf8");
 const introPatches = [
-  ['let s=i?700:2700,o=e=>','let s=i?180:500,o=e=>'],
+  ['let s=i?700:2700,o=e=>','let s=i?180:900,o=e=>'],
   ['A=Promise.all([o(s),document.fonts.ready,Promise.race([l,o(s+1200)])])','A=Promise.all([o(s),Promise.race([document.fonts.ready,o(700)])])'],
   ['Promise.race([A,o(6e3)])','Promise.race([A,o(1500)])'],
   ['ew(r,100,{duration:.35,ease:"easeOut"}),await o(420)','ew(r,100,{duration:.16,ease:"easeOut"}),await o(180)'],
@@ -65,6 +65,17 @@ for (const [before,after] of introPatches) {
   if (!introCode.includes(before)) throw new Error("Intro patch not found: " + before);
   introCode = introCode.replace(before,after);
 }
+// Preserve the old typography reveal and arcs at a quicker pace, only within the intro.
+const introBeginning=introCode.indexOf("function eD({progress:e})");
+const introEnding=introCode.indexOf('e.s(["Intro",0,function',introBeginning);
+if(introBeginning<0||introEnding<0) throw new Error("Original intro animation not found");
+const speed=.42;
+const faster=n=>String(Math.round(Number(n)*speed*10000)/10000);
+const introAnimation=introCode.slice(introBeginning,introEnding)
+  .replace(/duration:([0-9]*\.?[0-9]+)(?=[,}])/g,(_,n)=>"duration:"+faster(n))
+  .replace(/delay:([0-9]*\.?[0-9]+)(?:\+([0-9]*\.?[0-9]+)\*i)?/g,(_,n,stagger)=>"delay:"+faster(n)+(stagger?"+"+faster(stagger)+"*i":""))
+  .replace("duration:a=.9","duration:a=.378");
+introCode=introCode.slice(0,introBeginning)+introAnimation+introCode.slice(introEnding);
 await writeFile(introChunk,introCode,"utf8");
 const featureTags = '<link rel="preload" as="image" href="/work/portrait-cut/01.webp" fetchpriority="high"><script>try{if(localStorage.getItem("spikey-theme")==="dark")document.documentElement.classList.add("spikey-dark")}catch(e){}</script><link rel="stylesheet" href="/features/portfolio.css"><script type="module" src="/features/portfolio.js"></script>';
 if (!entryHtml.includes("</head>")) throw new Error("Missing HTML head");

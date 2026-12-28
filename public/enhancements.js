@@ -516,8 +516,7 @@
         var x=cx+ellipseX*tiltCos-ellipseY*tiltSin;
         var y=cy+ellipseX*tiltSin+ellipseY*tiltCos;
         var scale=.72+depth*.34;
-        button.style.left=x+"px";button.style.top=y+"px";
-        button.style.transform="translate(-50%,-50%) scale("+scale.toFixed(3)+")";
+        button.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%) scale("+scale.toFixed(3)+")";
         // Keep brand colours fully opaque; scale and layering communicate depth.
         button.style.opacity="1";
         button.style.zIndex=depth>.46?"4":"0";
@@ -839,6 +838,14 @@
       if(toolbar){toolbar.classList.add("sp-design-toolbar");}
       if(frame.nextElementSibling)frame.nextElementSibling.classList.add("sp-tv-feet");
       swap(screen,"ghost-wordmark.webp","Spikey Studio",1536,1024);
+    }
+    // A single SVG filter tints the STUDIO band without a second moving image.
+    if(!document.getElementById("sp-studio-ink")){
+      var defs=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      defs.setAttribute("width","0");defs.setAttribute("height","0");defs.setAttribute("aria-hidden","true");
+      defs.style.cssText="position:absolute;pointer-events:none";
+      defs.innerHTML='<defs><filter id="sp-studio-ink" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feFlood x=".245" y=".835" width=".355" height=".08" flood-color="black" result="region"/><feComposite in="SourceGraphic" in2="region" operator="out" result="outside"/><feComposite in="SourceGraphic" in2="region" operator="in" result="studio"/><feColorMatrix in="studio" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="ink"/><feMerge><feMergeNode in="outside"/><feMergeNode in="ink"/></feMerge></filter></defs>';
+      document.body.appendChild(defs);
     }
     var finalLogo=bySource("/work/krotox-brand/wordmark.webp");
     if(finalLogo){
@@ -1349,6 +1356,9 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
   function init() {
     window.addEventListener("resize",mountJourneyPen,{passive:true});
     function mountAll() {
+      mountKineticTitle();
+      mountToolOrbit();
+      mountAvailabilityBadge();
       mountFooterNote();
       mountCapsitechFilmstrip();
       mountSpikeyBranding();
@@ -1358,9 +1368,6 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
       mountScrollRail();
       mountServicesMarquee();
       mountJourneyPen();
-      mountToolOrbit();
-      mountKineticTitle();
-      mountAvailabilityBadge();
     }
     if(window.location.hash==="#capsitech"){
       var started=Date.now();
@@ -1385,10 +1392,10 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
         if (main) observer.observe(main, { childList: true });
         window.setTimeout(function () { observer.disconnect(); }, 12000);
       }
-    }, 900);
+    }, 180);
   }
 
-  if (document.readyState === "complete") init();
-  else window.addEventListener("load", init, { once: true });
+  if (document.readyState !== "loading") init();
+  else document.addEventListener("DOMContentLoaded", init, { once: true });
 
 })();

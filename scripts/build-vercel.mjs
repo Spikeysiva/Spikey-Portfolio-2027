@@ -48,7 +48,25 @@ await walk(output);
 // The original HTML and React Flight payload remain unchanged.
 const entry = join(output, "index.html");
 const entryHtml = await readFile(entry, "utf8");
-const featureTags = '<link rel="stylesheet" href="/features/portfolio.css"><script type="module" src="/features/portfolio.js"></script>';
+// The existing exported intro is intentionally shortened without changing its
+// React state flow, session behavior or the original source bundle.
+const introChunk = join(output,"_next/static/portfolio/chunks/2ikn635c3d995.js");
+let introCode = await readFile(introChunk,"utf8");
+const introPatches = [
+  ['let s=i?700:2700,o=e=>','let s=i?180:500,o=e=>'],
+  ['A=Promise.all([o(s),document.fonts.ready,Promise.race([l,o(s+1200)])])','A=Promise.all([o(s),Promise.race([document.fonts.ready,o(700)])])'],
+  ['Promise.race([A,o(6e3)])','Promise.race([A,o(1500)])'],
+  ['ew(r,100,{duration:.35,ease:"easeOut"}),await o(420)','ew(r,100,{duration:.16,ease:"easeOut"}),await o(180)'],
+  ['a("mount"),await o(260)','a("mount"),await o(80)'],
+  ['value:n||i?0:.7','value:0'],
+  ['transition:{duration:.95,ease:eS,delay:e}','transition:{duration:.24,ease:eS,delay:0}'],
+];
+for (const [before,after] of introPatches) {
+  if (!introCode.includes(before)) throw new Error("Intro patch not found: " + before);
+  introCode = introCode.replace(before,after);
+}
+await writeFile(introChunk,introCode,"utf8");
+const featureTags = '<link rel="preload" as="image" href="/work/portrait-cut/01.webp" fetchpriority="high"><script>try{if(localStorage.getItem("spikey-theme")==="dark")document.documentElement.classList.add("spikey-dark")}catch(e){}</script><link rel="stylesheet" href="/features/portfolio.css"><script type="module" src="/features/portfolio.js"></script>';
 if (!entryHtml.includes("</head>")) throw new Error("Missing HTML head");
 await writeFile(entry, entryHtml.replace("</head>", featureTags + "</head>"), "utf8");
 if (!(await stat(join(output, "index.html"))).isFile()) throw new Error("Missing generated home page");

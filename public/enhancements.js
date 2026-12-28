@@ -69,13 +69,6 @@
     '<path d="M12 1.5C12.7 7.8 16.2 11.3 22.5 12C16.2 12.7 12.7 16.2 12 22.5C11.3 16.2 7.8 12.7 1.5 12C7.8 11.3 11.3 7.8 12 1.5Z"/>' +
     "</svg>";
 
-  var SMILEY_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<circle cx="9" cy="10" r="1.7" fill="#FFFFFF"/>' +
-    '<circle cx="15" cy="10" r="1.7" fill="#FFFFFF"/>' +
-    '<path d="M7.6 14.3C8.7 16.1 10.2 17 12 17C13.8 17 15.3 16.1 16.4 14.3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>' +
-    "</svg>";
-
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
@@ -320,77 +313,82 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeMarquee);
   }
 
+  // A vector drawing tool: the red nib follows the scroll progress along
+  // a Bezier path, with real section anchors and keyboard navigation.
   function mountScrollRail() {
     if (document.querySelector(".sp-scroll-rail")) return;
-
-    var rail = document.createElement("div");
-    rail.className = "sp-scroll-rail";
-    rail.setAttribute("role", "slider");
-    rail.tabIndex = 0;
-    rail.setAttribute("aria-orientation", "vertical");
-    rail.setAttribute("aria-label", "Page scroll progress");
-    rail.setAttribute("aria-valuemin", "0");
-    rail.setAttribute("aria-valuemax", "100");
-    rail.setAttribute("aria-valuenow", "0");
-    rail.title = "Click to jump";
-
-    var track = document.createElement("div");
-    track.className = "sp-scroll-rail__track";
-
-    var thumb = document.createElement("div");
-    thumb.className = "sp-scroll-rail__thumb";
-    thumb.innerHTML = SMILEY_SVG;
-
-    track.appendChild(thumb);
-    rail.appendChild(track);
+    var rail=document.createElement("div");
+    rail.className="sp-scroll-rail";rail.setAttribute("role","navigation");
+    rail.setAttribute("aria-label","Portfolio section navigator");
+    var track=document.createElement("div");
+    track.className="sp-scroll-rail__track";track.tabIndex=0;
+    track.setAttribute("role","slider");
+    track.setAttribute("aria-label","Page scroll progress");
+    track.setAttribute("aria-orientation","vertical");
+    track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");
+    track.title="Click the path or use arrow keys to scroll";
+    var pathData="M24 8 C43 38 41 63 24 89 S6 140 24 170 S42 221 24 251 S6 303 24 332";
+    track.innerHTML='<svg viewBox="0 0 48 340" preserveAspectRatio="none" aria-hidden="true"><path class="sp-rail-base" d="'+pathData+'"/><path class="sp-rail-progress" pathLength="1" d="'+pathData+'"/></svg>';
+    var path=track.querySelector(".sp-rail-base"),progress=track.querySelector(".sp-rail-progress");
+    var thumb=document.createElement("div");
+    thumb.className="sp-scroll-rail__thumb";thumb.setAttribute("aria-hidden","true");
+    thumb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12l1 6-4 9-3 5-3-5-4-9 1-6Z" fill="currentColor" stroke="var(--spikey-paper,#fff)" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 20v-8" stroke="var(--spikey-paper,#fff)" stroke-width="1.3"/><circle cx="12" cy="10" r="2.1" fill="var(--spikey-paper,#fff)"/><path d="M6 6h12" stroke="var(--spikey-paper,#fff)" stroke-width="1"/></svg>';
+    var number=document.createElement("span");number.className="sp-scroll-rail__percent";thumb.appendChild(number);
+    rail.append(track,thumb);
+    var anchors=[["top","Home"],["journey","Journey"],["work","Work"],["print","Print"],["contact","Contact"]].map(function(item){
+      var b=document.createElement("button");b.type="button";b.className="sp-rail-anchor";
+      b.setAttribute("aria-label","Go to "+item[1]);b.innerHTML='<span class="sp-rail-anchor__label">'+item[1]+'</span>';
+      var rec={element:b,id:item[0],name:item[1],ratio:0};
+      b.addEventListener("click",function(){scrollToRatio(rec.ratio);});
+      rail.appendChild(b);return rec;
+    });
     document.body.appendChild(rail);
-
-    var ticking = false;
-    function update() {
-      var doc = document.documentElement;
-      var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      var ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      var pct = Math.round(ratio * 100);
-      thumb.style.top = ratio * 100 + "%";
-      track.style.setProperty("--sp-scroll-progress", ratio * 100 + "%");
-      rail.setAttribute("aria-valuenow", String(pct));
-      rail.setAttribute("aria-valuetext", pct + "% of page");
-      ticking = false;
+    var ticking=false,totalLength=0;
+    function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-window.innerHeight);}
+    function clamp(r){return Math.min(1,Math.max(0,r));}
+    function pointAt(ratio){
+      var total=totalLength||(totalLength=path.getTotalLength()),y=8+324*clamp(ratio),lo=0,hi=total;
+      if(!total)return {x:24,y:y,length:ratio};
+      for(var i=0;i<14;i++){var mid=(lo+hi)/2;if(path.getPointAtLength(mid).y<y)lo=mid;else hi=mid;}
+      var length=(lo+hi)/2,p=path.getPointAtLength(length);
+      return {x:p.x,y:p.y,length:length/total};
     }
-
-    function requestUpdate() {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
+    function place(el,p){el.style.left=(p.x/48*100)+"%";el.style.top=(p.y/340*100)+"%";}
+    function update(){
+      if(!rail.offsetWidth){ticking=false;return;}
+      var maximum=maxScroll(),ratio=clamp(window.scrollY/maximum),pct=Math.round(ratio*100),p=pointAt(ratio);
+      place(thumb,p);progress.style.strokeDashoffset=String(1-p.length);
+      number.textContent=pct+"%";
+      track.setAttribute("aria-valuenow",String(pct));track.setAttribute("aria-valuetext",pct+"% of page");
+      var active=anchors[0];
+      anchors.forEach(function(a){
+        var section=document.getElementById(a.id);
+        if(!section){a.element.hidden=true;return;}a.element.hidden=false;
+        a.ratio=a.id==="top"?0:clamp((section.getBoundingClientRect().top+window.scrollY-75)/maximum);
+        place(a.element,pointAt(a.ratio));
+        if(a.ratio<=ratio+.003)active=a;
+      });
+      anchors.forEach(function(a){if(a===active)a.element.setAttribute("aria-current","location");else a.element.removeAttribute("aria-current");});
+      ticking=false;
     }
-
-    rail.addEventListener("click", function (event) {
-      var rect = rail.getBoundingClientRect();
-      var ratio = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-      scrollToRatio(ratio);
+    function requestUpdate(){if(!ticking){ticking=true;window.requestAnimationFrame(update);}}
+    function scrollToRatio(ratio){
+      var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top:clamp(ratio)*maxScroll(),behavior:reduce?"auto":"smooth"});
+    }
+    track.addEventListener("click",function(e){
+      var rect=track.getBoundingClientRect();
+      scrollToRatio(((e.clientY-rect.top)/rect.height*340-8)/324);
     });
-
-    function scrollToRatio(ratio) {
-      var doc = document.documentElement;
-      var target = Math.min(1, Math.max(0, ratio)) * Math.max(0, doc.scrollHeight - window.innerHeight);
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" });
-    }
-    rail.addEventListener("keydown", function (event) {
-      var ratio = Number(rail.getAttribute("aria-valuenow") || 0) / 100;
-      var offsets = { ArrowDown: .05, ArrowUp: -.05, PageDown: .15, PageUp: -.15 };
-      if (event.key === "Home") ratio = 0;
-      else if (event.key === "End") ratio = 1;
-      else if (event.key in offsets) ratio += offsets[event.key];
-      else return;
-      event.preventDefault();
-      scrollToRatio(ratio);
+    track.addEventListener("keydown",function(e){
+      var r=Number(track.getAttribute("aria-valuenow")||0)/100;
+      var offsets={ArrowDown:.05,ArrowUp:-.05,ArrowRight:.05,ArrowLeft:-.05,PageDown:.15,PageUp:-.15};
+      if(e.key==="Home")r=0;else if(e.key==="End")r=1;else if(e.key in offsets)r+=offsets[e.key];else return;
+      e.preventDefault();scrollToRatio(r);
     });
-
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate, { passive: true });
-    if ("ResizeObserver" in window) new ResizeObserver(requestUpdate).observe(document.documentElement);
+    window.addEventListener("scroll",requestUpdate,{passive:true});
+    window.addEventListener("resize",requestUpdate,{passive:true});
+    if("ResizeObserver" in window)new ResizeObserver(requestUpdate).observe(document.documentElement);
     update();
   }
 

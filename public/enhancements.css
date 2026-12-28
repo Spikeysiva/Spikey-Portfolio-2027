@@ -459,129 +459,23 @@ html.spikey-dark .sp-tool-badge {border-color:#ffffff75}
   #capsitech .sp-caps-reveal {opacity:1;transform:none}
 }
 
-/* Spikey Studio: personal brand artwork beside the existing branding work. */
-.sp-branding-showcase {
-  --sp-brand-fg:#171717;
-  --sp-brand-muted:#5d5b58;
-  --sp-brand-line:#17171718;
-  --sp-brand-red:#d50000;
-  position:relative;
-  color:var(--sp-brand-fg);
-  padding:clamp(58px,8vw,126px) clamp(24px,5.5vw,90px);
-  border-top:1px solid var(--sp-brand-line);
-  scroll-margin-top:75px;
-}
-html.spikey-dark .sp-branding-showcase {
-  --sp-brand-fg:#f6f5f1;
-  --sp-brand-muted:#c3c0ba;
-  --sp-brand-line:#ffffff25;
-  --sp-brand-red:#ff4141;
-}
-.sp-branding-inner {
-  max-width:1350px;
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
-  align-items:center;
-  gap:clamp(28px,5.5vw,84px);
-}
-.sp-branding-label {
-  color:var(--sp-brand-red);
-  font:600 12px/1.4 ui-monospace,monospace;
-  text-transform:uppercase;
-  letter-spacing:.22em;
-  margin:0 0 20px;
-}
-.sp-branding-copy h2 {
-  font-family:var(--font-display,inherit);
-  font-size:clamp(40px,6vw,94px);
-  font-weight:900;
-  letter-spacing:-.055em;
-  line-height:.88;
-  margin:0 0 28px;
-  color:var(--sp-brand-red);
-}
-.sp-branding-copy h2 span {display:block;color:var(--sp-brand-fg);}
-.sp-branding-description {
-  color:var(--sp-brand-muted);
-  max-width:38ch;
-  font-size:clamp(15px,1.25vw,19px);
-  line-height:1.65;
-  margin:0 0 24px;
-}
-.sp-branding-meta {
-  color:var(--sp-brand-muted);
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:.075em;
-  text-transform:uppercase;
-  line-height:1.7;
-}
-.sp-branding-meta span {color:var(--sp-brand-red);padding:0 .24em;}
-.sp-branding-art {
-  display:block;position:relative;overflow:hidden;width:100%;
-  background:#f9f4e9;
-  padding:0;border:1px solid var(--sp-brand-line);
-  border-radius:18px;cursor:zoom-in;
-  box-shadow:0 14px 40px #00000010;
-}
-.sp-branding-art img {display:block;width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1);}
-.sp-branding-art:hover img {transform:scale(1.025);}
-.sp-branding-expand {
-  position:absolute;right:14px;bottom:14px;display:grid;place-items:center;
-  width:38px;height:38px;border-radius:50%;background:#151515;color:white;
-  font-size:18px;
-}
-.sp-branding-art:focus-visible,.sp-branding-close:focus-visible {outline:3px solid var(--sp-brand-red);outline-offset:4px;}
-.sp-branding-dialog {
-  margin:auto;padding:0;border:0;border-radius:16px;overflow:hidden;
-  max-width:min(92vw,1200px);max-height:90vh;background:#f9f4e9;
-}
-.sp-branding-dialog:not([open]) {display:none;}
-.sp-branding-dialog::backdrop {background:#000c;}
-.sp-branding-dialog img {display:block;width:auto;height:auto;max-width:100%;max-height:88vh;object-fit:contain;}
-.sp-branding-close {
-  position:absolute;right:12px;top:12px;z-index:1;border:0;
-  width:44px;height:44px;border-radius:50%;background:#151515;color:white;
-  font-size:29px;line-height:1;cursor:pointer;
-}
-.sp-branding-reveal .sp-branding-inner {opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease;}
-.sp-branding-reveal.is-visible .sp-branding-inner {opacity:1;transform:none;}
-@media(max-width:760px){
-  .sp-branding-inner {grid-template-columns:1fr;gap:28px;}
-  .sp-branding-copy h2 span {display:inline;}
-  .sp-branding-copy h2 {font-size:clamp(40px,9vw,66px);line-height:1;}
-  .sp-branding-label {margin-bottom:12px;}
-  .sp-branding-art {border-radius:12px;}
-}
-@media(prefers-reduced-motion:reduce){
-  .sp-branding-reveal .sp-branding-inner,.sp-branding-art img {transition:none;transform:none;opacity:1;}
-}
 
-/* Full case study, replacing the legacy Krotox article in the hydrated UI. */
-.sp-branding-legacy {display:none!important}
-.sp-branding-showcase {padding-bottom:clamp(64px,9vw,140px)}
-.sp-branding-hero {padding-bottom:clamp(45px,6vw,95px);border-bottom:1px solid var(--sp-brand-line)}
-.sp-branding-content {max-width:1350px;margin-inline:auto}
-.sp-branding-block {padding-block:clamp(35px,5vw,78px);border-bottom:1px solid var(--sp-brand-line);}
-.sp-branding-block:last-child {border-bottom:0;padding-bottom:0}
-.sp-branding-block-heading {display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:24px;flex-wrap:wrap;}
-.sp-branding-block h3 {font-size:clamp(24px,3.2vw,48px);font-weight:800;letter-spacing:-.045em;line-height:1.12;margin:0;color:var(--sp-brand-fg)}
-.sp-branding-block p {font-size:clamp(14px,1.1vw,17px);line-height:1.55;color:var(--sp-brand-muted);margin:0}
-.sp-branding-block .sp-branding-art {max-width:1050px;margin-inline:auto}
-.sp-branding-block .sp-branding-art img {height:auto;max-height:none;object-fit:contain}
-.sp-branding-system {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:stretch}
-.sp-branding-system h3 {margin-bottom:12px}
-.sp-branding-swatches {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
-.sp-branding-swatches>div {min-width:0;display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--sp-brand-fg)}
-.sp-branding-swatches>div>span {display:block;aspect-ratio:1;border-radius:9px;border:1px solid var(--sp-brand-line)}
-.sp-branding-swatches strong {font-size:12px;line-height:1.3}
-.sp-branding-swatches small {font:11px/1.3 ui-monospace,monospace;color:var(--sp-brand-muted)}
-.sp-branding-type {display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden;background:var(--spikey-surface);padding:clamp(18px,3vw,42px);border:1px solid var(--sp-brand-line);border-radius:14px}
-.sp-branding-letter {font-weight:900;letter-spacing:-.09em;color:var(--sp-brand-red);font-size:clamp(90px,12vw,184px);line-height:.9}
-.sp-branding-letter-small {font-weight:700;line-height:1.6;font-size:clamp(13px,1.7vw,24px);letter-spacing:.04em;overflow-wrap:anywhere;margin:18px 0}
-.sp-branding-type>span {font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--sp-brand-muted)}
-.sp-branding-fade {opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease;}
-.sp-branding-fade.is-visible {opacity:1;transform:none;}
-@media(max-width:760px){.sp-branding-system {grid-template-columns:1fr}.sp-branding-swatches {grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.sp-branding-fade{opacity:1;transform:none;transition:none}}
+/* Existing branding layout, adapted only to the selected Spikey artwork. */
+.sp-branding-adapted {--color-lime:#e50909}
+.sp-branding-adapted #krotox img[src*="ghost-wordmark"] {object-fit:contain!important;background:#faf6ed;}
+.sp-branding-adapted #krotox .scanlines:has(img[src*="ghost-wordmark"]) {background:#faf6ed;}
+.sp-branding-adapted #krotox .scanlines img {transform:none!important;}
+.sp-branding-adapted > .grid-dark > div > img[alt="Spikey Studio final logo"] {
+  max-width:760px;width:100%;max-height:min(60vw,505px);object-fit:contain;margin-inline:auto;border-radius:8px;
+}
+.sp-branding-adapted .sp-unused-expression {display:none!important}
+.sp-branding-adapted .sp-expression-crop {overflow:hidden;background:#faf6ed;border-radius:6px}
+.sp-branding-adapted .sp-expression-crop img {position:absolute!important;max-width:none!important;object-fit:fill!important;width:var(--pose-width)!important;height:var(--pose-height)!important;left:var(--pose-left)!important;top:var(--pose-top)!important;}
+.sp-branding-adapted .sp-original-palette {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:18px;overflow:hidden;aspect-ratio:385/360;border:1px solid #0002;}
+.sp-branding-adapted .sp-original-palette span {display:flex;align-items:flex-end;padding:10%;background:var(--swatch);font:600 clamp(9px,1vw,13px)/1.2 ui-monospace,monospace;color:#141414;}
+.sp-branding-adapted .sp-type-art {aspect-ratio:378/351;object-fit:contain;background:#faf6ed}
+.sp-branding-adapted .sp-ghost-expression-source {border-radius:8px}
+.sp-branding-adapted img[alt*="concept mockups"] {width:100%;height:auto;}
+@media(min-width:768px){.sp-branding-adapted .sp-expression-grid {grid-template-columns:repeat(7,minmax(0,1fr));}}
+.sp-branding-adapted .sp-ghost-pose-single {display:block;position:relative;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#faf6ed}
+.sp-branding-adapted .sp-ghost-pose-single img {position:absolute;width:333.913%!important;height:222.609%!important;max-width:none!important;left:-22.174%;top:-11.956%;object-fit:fill!important}

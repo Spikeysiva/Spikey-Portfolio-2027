@@ -789,78 +789,109 @@
     }
   }
 
-  // Replace the legacy game-engine branding article with the new
-  // personal studio identity, keeping the following case study intact.
+  // Keep the existing animated branding article and replace its content in place.
   function mountSpikeyBranding(){
     var anchor=document.querySelector("#krotox");
     if(!anchor)return;
-    var legacy=anchor.closest("article");
-    if(!legacy)return;
-    legacy.classList.add("sp-branding-legacy");
-    legacy.inert=true;
-    legacy.setAttribute("aria-hidden","true");
-    if(document.getElementById("spikey-branding"))return;
+    var article=anchor.closest("article");
+    if(!article)return;
     var root="/work/spikey-studio/";
-    function art(file,alt,width,height,extra){
-      return '<button type="button" class="sp-branding-art '+(extra||'')+'" aria-label="Enlarge '+alt+'">'+
-        '<img src="'+root+file+'" alt="'+alt+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async">'+
-        '<span aria-hidden="true" class="sp-branding-expand">↗</span></button>';
+    var first=!article.classList.contains("sp-branding-adapted");
+    article.id="spikey-branding";
+    article.classList.remove("sp-branding-legacy");
+    article.classList.add("sp-branding-adapted");
+    article.inert=false;
+    article.removeAttribute("aria-hidden");
+    anchor.setAttribute("aria-label","Spikey Studio — brand identity");
+    function replaceText(from,to){
+      var walker=document.createTreeWalker(article,NodeFilter.SHOW_TEXT);
+      var node;
+      while((node=walker.nextNode()))if(node.nodeValue.trim()===from)node.nodeValue=node.nodeValue.replace(from,to);
     }
-    var section=document.createElement("article");
-    section.id="spikey-branding";
-    section.className="sp-branding-showcase";
-    section.setAttribute("aria-labelledby","sp-branding-title");
-    section.innerHTML=
-      '<div class="sp-branding-inner sp-branding-hero">'+
-      '<div class="sp-branding-copy"><p class="sp-branding-label">Branding / Logo creation</p>'+
-      '<h2 id="sp-branding-title">SPIKEY<span> STUDIO</span></h2>'+
-      '<p class="sp-branding-description">A personal creative studio identity combining a curious ghost mascot, custom lettering and a vector anchor shaped from the sweeping K.</p>'+
-      '<p class="sp-branding-meta">Logo design <span aria-hidden="true">·</span> Mascot <span aria-hidden="true">·</span> Visual identity</p></div>'+
-      art("ghost-wordmark.webp","Spikey Studio final logo",1536,1024,"sp-branding-final")+
-      '</div>'+
-      '<div class="sp-branding-content">'+
-      '<section class="sp-branding-block"><div class="sp-branding-block-heading"><h3>Mascot exploration</h3><p>From a sharp character to a soft, curious little ghost.</p></div>'+
-      art("mascot-exploration.webp","Early Spikey mascot concepts",1774,887,"")+
-      '</section>'+
-      '<section class="sp-branding-block sp-branding-system"><div><h3>Typography &amp; colour</h3><p>Playful custom lettering, balanced by the simpler STUDIO signature. Signal red is the hero, anchored by black and warm ivory.</p>'+
-      '<div class="sp-branding-swatches" aria-label="Brand colour palette">'+
-      '<div><span style="background:#e50909"></span><strong>Signal red</strong><small>#E50909</small></div>'+
-      '<div><span style="background:#141414"></span><strong>Ink black</strong><small>#141414</small></div>'+
-      '<div><span style="background:#faf6ed"></span><strong>Warm ivory</strong><small>#FAF6ED</small></div>'+
-      '<div><span style="background:#d9dce1"></span><strong>Ghost grey</strong><small>#D9DCE1</small></div></div></div>'+
-      '<div class="sp-branding-type"><div class="sp-branding-letter">Aa</div><div class="sp-branding-letter-small">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789</div><span>Display typography · Studio system</span></div></section>'+
-      '<section class="sp-branding-block"><div class="sp-branding-block-heading"><h3>Expressions</h3><p>A little personality for every creative moment.</p></div>'+
-      art("ghost-expressions.webp","Spikey ghost mascot expression studies",1536,1024,"")+
-      '</section>'+
-      '<section class="sp-branding-block"><div class="sp-branding-block-heading"><h3>Brand in use</h3><p>Concept applications — stickers, tote, apparel and stationery.</p></div>'+
-      art("brand-applications.webp","Spikey Studio merchandise and stationery concept mockups",1440,960,"")+
-      '</section></div>'+
-      '<dialog class="sp-branding-dialog" aria-label="Spikey Studio artwork preview"><button type="button" aria-label="Close artwork preview" class="sp-branding-close">×</button><img alt=""></dialog>';
-    legacy.parentNode.insertBefore(section,legacy);
-    var dialog=section.querySelector("dialog"),close=dialog.querySelector("button"),openedFrom=null;
-    section.querySelectorAll(".sp-branding-art").forEach(function(button){
-      button.addEventListener("click",function(){
-        openedFrom=button;
-        var source=button.querySelector("img"),preview=dialog.querySelector("img");
-        preview.src=source.currentSrc||source.src;
-        preview.alt=source.alt;
-        dialog.showModal();
-      });
+    [
+      ["A collection of ideas, visuals and creative explorations — the brand identity of a creator-first game engine.","A collection of ideas, visuals and creative explorations — the identity of Spikey Studio."],
+      ["Build · Play · Create","Imagine · Design · Create"],
+      ["Krotox","Spikey Studio"],
+      ["Game engine logo creation","Creative studio logo creation"],
+      ["Krotox is a game engine for creators. Its mascot, Kroxi, lives inside the O of the wordmark — so the logo still reads as Krotox when the character is all you see.","Spikey Studio is a personal creative brand. Its curious ghost mascot peeks over a custom red wordmark, with a sweeping K that ends in a vector anchor."],
+      ["Kroxi","Spikey"],
+      ["Digital creature","Creative ghost"],
+      ["Facial expression inspired by the Toothless character","A curious little ghost with a playful personality"],
+      ["logo final ↑","logo final ↑"]
+    ].forEach(function(pair){replaceText(pair[0],pair[1]);});
+    function swap(img,file,alt,width,height){
+      if(!img)return;
+      img.removeAttribute("srcset");img.removeAttribute("sizes");
+      img.src=root+file;img.alt=alt;
+      if(width)img.width=width;if(height)img.height=height;
+      img.style.removeProperty("background-image");
+      img.style.removeProperty("background-size");
+      img.style.removeProperty("background-position");
+      img.style.removeProperty("background-repeat");
+    }
+    function bySource(path){return article.querySelector('img[src="'+path+'"]');}
+    swap(bySource("/work/krotox-brand/screen.webp"),"ghost-wordmark.webp","Spikey Studio",1536,1024);
+    swap(bySource("/work/krotox-brand/wordmark.webp"),"ghost-wordmark.webp","Spikey Studio final logo",1536,1024);
+    swap(bySource("/work/krotox-brand/sketch.webp"),"mascot-exploration.webp","Earlier Spikey mascot concepts",1774,887);
+    swap(bySource("/work/krotox-brand/sheet.webp"),"ghost-wordmark.webp","Selected Spikey Studio wordmark and mascot",1536,1024);
+    swap(bySource("/work/krotox-brand/merch.webp"),"brand-applications.webp","Spikey Studio merchandise and stationery concept mockups",1440,960);
+    var picture=article.querySelector('picture source[srcset="/work/krotox-brand/dragon-look.webp"]');
+    if(picture)picture.srcset=root+"ghost-expressions.webp";
+    var ghost=bySource("/work/krotox-brand/dragon-look.gif");
+    if(ghost){
+      swap(ghost,"ghost-expressions.webp","Spikey ghost mascot expression sheet",1536,1024);
+      ghost.classList.add("sp-ghost-expression-source");
+      ghost.parentElement.classList.add("sp-ghost-pose-single");
+    }
+    // Fit the existing expression sheet into the same eight-card gallery
+    // without generating new poses. Crop each original expression with CSS.
+    var cards=article.querySelectorAll('ul li:has(img[src*="/work/krotox/t/"])');
+    var poses=[
+      {name:"Default",x:102,y:55,size:460},
+      {name:"Happy",x:536,y:55,size:460},
+      {name:"Thinking",x:990,y:55,size:460},
+      {name:"Wink",x:0,y:528,size:385},
+      {name:"Surprised",x:384,y:528,size:385},
+      {name:"Sleepy",x:768,y:528,size:385},
+      {name:"Excited",x:1151,y:528,size:385}
+    ];
+    cards.forEach(function(card,i){
+      var img=card.querySelector("img"),label=card.querySelector("p");
+      if(i>=poses.length){card.classList.add("sp-unused-expression");return;}
+      var pose=poses[i];
+      swap(img,"ghost-expressions.webp",pose.name+" ghost expression",1536,1024);
+      img.parentElement.classList.add("sp-expression-crop");
+      img.style.setProperty("--pose-width",(1536/pose.size*100)+"%");
+      img.style.setProperty("--pose-height",(1024/pose.size*100)+"%");
+      img.style.setProperty("--pose-left",(-pose.x/pose.size*100)+"%");
+      img.style.setProperty("--pose-top",(-pose.y/pose.size*100)+"%");
+      label.textContent=pose.name;
+      card.parentElement.classList.add("sp-expression-grid");
     });
-    close.addEventListener("click",function(){dialog.close();});
-    dialog.addEventListener("click",function(e){if(e.target===dialog)dialog.close();});
-    dialog.addEventListener("close",function(){if(openedFrom)openedFrom.focus({preventScroll:true});});
-    if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-      section.querySelectorAll(".sp-branding-hero,.sp-branding-block").forEach(function(node){
-        node.classList.add("sp-branding-fade");
-        var observer=new IntersectionObserver(function(entries){
-          if(entries[0].isIntersecting){node.classList.add("is-visible");observer.disconnect();}
-        },{threshold:.05});
-        observer.observe(node);
-      });
+    // Keep both original type and palette locations within their animated wrappers.
+    var type=bySource("/work/krotox-brand/type.webp");
+    if(type){
+      swap(type,"ghost-wordmark.webp","Spikey Studio custom lettering",1536,1024);
+      type.classList.add("sp-type-art");
     }
-    if(location.hash==="#spikey-branding"||location.hash==="#krotox"){
-      window.setTimeout(function(){if(location.hash==="#spikey-branding"||location.hash==="#krotox")section.scrollIntoView({block:"start",behavior:"instant"});},1100);
+    var palette=bySource("/work/krotox-brand/palette.webp");
+    if(palette){
+      var panel=document.createElement("div");
+      panel.className="sp-original-palette";
+      panel.setAttribute("role","img");
+      panel.setAttribute("aria-label","Spikey colour palette: signal red, ink black, warm ivory and ghost grey");
+      panel.innerHTML='<span style="--swatch:#e50909">#E50909</span><span style="--swatch:#141414;color:white">#141414</span><span style="--swatch:#faf6ed">#FAF6ED</span><span style="--swatch:#d9dce1">#D9DCE1</span>';
+      palette.replaceWith(panel);
+    }
+    // Preserve existing glow/number/cable motion; only replace lime accents.
+    article.querySelectorAll("[style]").forEach(function(el){
+      var value=el.getAttribute("style");
+      if(/#9eda23|#f2ffd9/i.test(value))el.setAttribute("style",value.replace(/#9eda23/gi,"#e50909").replace(/#f2ffd9/gi,"#ffddd8"));
+    });
+    article.querySelectorAll('[stroke="#9eda23"]').forEach(function(el){el.setAttribute("stroke","#e50909");});
+    article.querySelectorAll('[fill="#9eda23"]').forEach(function(el){el.setAttribute("fill","#e50909");});
+    if(first&&(location.hash==="#spikey-branding"||location.hash==="#krotox")){
+      window.setTimeout(function(){if(location.hash==="#spikey-branding"||location.hash==="#krotox")anchor.scrollIntoView({block:"start",behavior:"instant"});},1100);
     }
   }
 

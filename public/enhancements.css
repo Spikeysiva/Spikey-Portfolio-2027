@@ -1140,3 +1140,29 @@ html.spikey-dark .intro[aria-label="Loading portfolio"] {--intro-paper:#101010;-
 /* Give the subtitle and entry control separate, readable rows. */
 @media(min-width:641px) and (min-height:561px){.intro .sp-enter-portfolio {top:calc(50% + min(27vh,226px))}}
 @media(max-width:640px) and (min-height:561px){.intro .sp-enter-portfolio {top:calc(50% + 139px)}}
+
+/* The gate owns the scroll lock. Once entered, no animation can trap the page. */
+html.sp-entry-locked {overflow:hidden!important;overscroll-behavior:none}
+html.sp-entry-open:not(:has(dialog[open])) {overflow-y:auto!important;overflow-x:clip!important;overscroll-behavior:auto!important}
+html.sp-entry-open .intro[aria-label="Loading portfolio"] {display:none!important;pointer-events:none!important}
+/* Use the ghost as a small progress mascot instead of a large loading image. */
+.intro div:has(>p[aria-label="Portfolio"]) {display:none!important;background:none!important;animation:none!important}
+.intro .sp-welcome-ghost {display:none!important}
+.intro .sp-welcome-art {padding:0 0 12px}
+.intro[aria-label="Loading portfolio"] > .bg-white > div:nth-child(2) > div:last-child {padding-bottom:9vh!important}
+.intro .sp-welcome-year {top:-34px;left:2%}
+.intro .sp-enter-portfolio {top:calc(50% + min(19vh,155px));background:#faf8f2;color:#151411;border:2px solid #151411;box-shadow:0 0 0 3px #faf8f2,0 0 0 5px #151411;padding:7px 8px 7px 20px;min-height:43px}
+html.spikey-dark .intro .sp-enter-portfolio {border-color:#151411;box-shadow:0 0 0 3px #151411,0 0 0 5px #faf8f2}
+.intro .sp-enter-portfolio:hover {background:#fff;color:#151411;border-color:#151411}
+.intro .sp-enter-portfolio span {background:#b7d52c;color:#151411}
+.intro .sp-enter-portfolio:focus-visible {outline:2px solid var(--intro-red);outline-offset:8px}
+.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child {display:grid!important;grid-template-columns:auto minmax(60px,1fr) auto;align-items:center;gap:clamp(12px,2vw,24px);padding-bottom:30px!important;text-transform:none!important;letter-spacing:.025em}
+.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child > div:first-child {display:contents!important}
+.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child > div:first-child > span:first-child {grid-column:1;grid-row:1;text-transform:uppercase}
+.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child > div:first-child > span:last-child {grid-column:3;grid-row:1;color:var(--intro-ink);font-weight:650}
+.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child > div:first-child > span:last-child > span {color:var(--intro-red)!important}
+.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child > div:last-child {grid-column:2;grid-row:1;position:relative;margin-top:0!important;overflow:visible!important}
+.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child > div:last-child::after {content:"";position:absolute;right:0;bottom:0;width:clamp(42px,4vw,57px);height:clamp(42px,4vw,57px);background:url('/work/spikey-studio/sticker-lab-sprites.webp') 50% 0% / 300% 200% no-repeat;transform:rotate(-6deg);animation:sp-welcome-float 1.4s ease-in-out infinite alternate;pointer-events:none}
+@media(max-width:640px){.intro .sp-enter-portfolio{top:calc(50% + 108px)}.intro .sp-welcome-year{top:-24px;left:2%}.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child{gap:10px;font-size:9px;grid-template-columns:auto minmax(24px,1fr) auto}}
+@media(max-height:560px){.intro .sp-enter-portfolio{top:75%}}
+@media(prefers-reduced-motion:reduce){.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child > div:last-child::after{animation:none}}

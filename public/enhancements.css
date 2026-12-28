@@ -1216,3 +1216,29 @@ html.spikey-dark #journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1
   #journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1]/90"]) span.tabular.font-display{padding-right:7px}
   #journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1]/90"]) li[class~="bg-paper-2"]{padding-inline:6px}
 }
+
+/* Ghost Trail: the same scroll-drawn red path, now led by our sticker mascot. */
+#journey .sp-journey-ghost {pointer-events:none;filter:drop-shadow(0 3px 1px #0002);overflow:hidden}
+#journey .sp-journey-pen-handle,#journey .sp-journey-pen-grip{display:none!important}
+#journey .sp-journey-pen-node{fill:var(--spikey-paper,#fff);stroke:var(--spikey-signal,#d40201);stroke-width:2.3}
+#journey .sp-journey-pen--mobile .sp-journey-pen-node{stroke-width:1.1}
+#journey div.absolute.origin-bottom:has(>img[src*="/journey/"]){
+  --sticker-tilt:-4deg;box-sizing:border-box;
+  background:#fff!important;border:1.5px solid #171717;border-radius:2px;
+  padding:clamp(6px,.7vw,12px) clamp(8px,1vw,16px) clamp(12px,1.4vw,22px);
+  box-shadow:4px 5px 0 #1112;rotate:var(--sticker-tilt);
+}
+#journey div.absolute.origin-bottom:has(>img[src*="/journey/nexolt"]),
+#journey div.absolute.origin-bottom:has(>img[src*="/journey/capsitech"]){--sticker-tilt:4deg}
+#journey div.absolute.origin-bottom:has(>img[src*="/journey/"])::before{
+  content:"";position:absolute;left:50%;top:-7px;translate:-50% 0;
+  width:clamp(24px,3.6vw,50px);height:clamp(8px,1vw,14px);
+  background:#e50909;border:1px solid #171717;rotate:-3deg;z-index:2;
+}
+#journey div.absolute.origin-bottom:has(>img[src*="/journey/"])>img{
+  filter:none!important;object-fit:contain;
+}
+@media(max-width:640px){
+ #journey div.absolute.origin-bottom:has(>img[src*="/journey/"]){padding:4px 6px 9px;box-shadow:2px 3px 0 #1112}
+ #journey div.absolute.origin-bottom:has(>img[src*="/journey/"])::before{top:-5px}
+}

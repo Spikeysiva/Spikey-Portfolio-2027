@@ -355,11 +355,12 @@
       var mover=Array.from(svg.children).find(function(el){return el.tagName.toLowerCase()==="g"&&el.querySelector(':scope > circle.animate-ping');});
       if(mover){
         mover.classList.add("sp-journey-pen-mover");
-        var nib=shape("g",{"class":"sp-journey-nib","transform":mobile?"scale(.5)":"scale(1)"});
-        nib.appendChild(shape("path",{d:"M-10 -37H10L15 -22 0 0 -15 -22Z","class":"sp-journey-nib-body","stroke-width":2.2,"stroke-linejoin":"round"}));
-        nib.appendChild(shape("path",{d:"M0 0V-20M-10 -31H10","class":"sp-journey-nib-detail","stroke-width":2.2,"stroke-linecap":"round"}));
-        nib.appendChild(shape("circle",{cx:0,cy:-21,r:3.6,"class":"sp-journey-nib-hole"}));
-        mover.appendChild(nib);
+        // Crop the existing authentic SPIKEY sticker sprite in an SVG viewport.
+        // The original motion transform still moves this mascot along the same curve.
+        var size=mobile?60:112;
+        var ghost=shape("svg",{"class":"sp-journey-ghost","x":-size/2,"y":-size*.83,"width":size,"height":size,"viewBox":"512 0 512 512","overflow":"hidden","aria-hidden":"true"});
+        ghost.appendChild(shape("image",{"href":"/work/spikey-studio/sticker-lab-sprites.webp","x":0,"y":0,"width":1536,"height":1024}));
+        mover.appendChild(ghost);
       }
     });
   }
@@ -1402,3 +1403,4 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
   else document.addEventListener("DOMContentLoaded", init, { once: true });
 
 })();
+

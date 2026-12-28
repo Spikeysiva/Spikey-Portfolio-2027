@@ -65,8 +65,39 @@ for (const [before,after] of introPatches) {
   if (!introCode.includes(before)) throw new Error("Intro patch not found: " + before);
   introCode = introCode.replace(before,after);
 }
+// Pause the completed intro at a genuine user-operated entry control on the home page.
+const entryPatches=[
+  [
+    "function eD({progress:e})",
+    "function eD({progress:e,ready:ready,onEnter:onEnter})"
+  ],
+  [
+    "children:(0,t.jsx)(eG,{year:a})})]}),(0,t.jsxs)(ex.f.div,{variants:eV,className:\"absolute bottom-0",
+    "children:(0,t.jsx)(eG,{year:a})})]}),ready&&(0,t.jsxs)(\"button\",{type:\"button\",className:\"sp-enter-portfolio\",autoFocus:!0,onClick:onEnter,children:[\"Enter Portfolio\",(0,t.jsx)(\"span\",{\"aria-hidden\":!0,children:\"→\"})]}),(0,t.jsxs)(ex.f.div,{variants:eV,className:\"absolute bottom-0"
+  ],
+  [
+    "!e&&(a(\"mount\"),await o(80),e||a(\"exit\"))",
+    "!e&&(location.hash&&location.hash!==\"#top\"?(a(\"mount\"),await o(80),e||a(\"exit\")):a(\"ready\"))"
+  ],
+  [
+    "\"load\"!==s&&\"mount\"!==s&&",
+    "\"load\"!==s&&\"ready\"!==s&&\"mount\"!==s&&"
+  ],
+  [
+    "value:n||\"load\"!==s",
+    "value:n||(\"load\"!==s&&\"ready\"!==s)"
+  ],
+  [
+    "(\"load\"===s||\"mount\"===s)&&(0,t.jsx)(eD,{progress:r},\"intro\")",
+    "(\"load\"===s||\"ready\"===s||\"mount\"===s)&&(0,t.jsx)(eD,{progress:r,ready:\"ready\"===s,onEnter:()=>{if(\"ready\"!==s)return;a(\"mount\");window.setTimeout(()=>a(\"exit\"),80)}},\"intro\")"
+  ]
+];
+for (const [before,after] of entryPatches) {
+  if (!introCode.includes(before)) throw new Error("Entry patch not found: " + before);
+  introCode=introCode.replace(before,after);
+}
 // Preserve the old typography reveal and arcs at a quicker pace, only within the intro.
-const introBeginning=introCode.indexOf("function eD({progress:e})");
+const introBeginning=introCode.indexOf("function eD({progress:e,ready:ready,onEnter:onEnter})");
 const introEnding=introCode.indexOf('e.s(["Intro",0,function',introBeginning);
 if(introBeginning<0||introEnding<0) throw new Error("Original intro animation not found");
 const speed=.42;

@@ -1078,3 +1078,16 @@ html.spikey-dark .intro[aria-label="Loading portfolio"] {--intro-paper:#101010;-
 /* Keep kinetic letters draggable without selection boxes or anchor markers. */
 #top .sp-type-letter::before,#top .sp-type-letter::after {display:none!important}
 #top .sp-type-letter:focus-visible:not(.is-grabbed) {opacity:.75}
+
+/* Ready-to-enter control on the original loading screen. */
+.intro .sp-enter-portfolio {
+  position:absolute;z-index:3;left:50%;top:76%;transform:translate(-50%,-50%);
+  display:inline-flex;align-items:center;gap:16px;white-space:nowrap;
+  background:#e50909;color:#fff;border:1px solid #e50909;border-radius:999px;
+  padding:12px 20px 12px 23px;min-height:48px;cursor:pointer;box-shadow:0 5px 16px #e5090925;
+  font:650 14px/1 var(--font-display,Arial,sans-serif);transition:background .2s,box-shadow .2s;
+}
+.intro .sp-enter-portfolio span {font-size:19px;line-height:1}
+.intro .sp-enter-portfolio:hover {background:#bd0000;box-shadow:0 6px 22px #e5090940}
+.intro .sp-enter-portfolio:focus-visible {outline:2px solid var(--intro-ink);outline-offset:5px}
+@media(max-height:540px){.intro .sp-enter-portfolio{top:82%;min-height:40px;padding-block:8px}}

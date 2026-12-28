@@ -583,208 +583,37 @@
     setColor("auto");rebuild();
   }
 
-  // Independent title effects: vector inspection and a simulated design-team cursor layer.
-  // The implementation uses DOM text ranges, SVG typography and pointer events; it does
-  // not replace the original animated heading markup or depend on a paid component.
-  var TITLE_TARGETS = [
-    "main h1:not(.sr-only)","main h2","main h3","main h4",
-    "main p.font-display.font-bold","main p.font-display.font-semibold",
-    "main span.font-display.font-bold","#top .sp-type-canvas",
-    "#top > div:first-child > p.text-center.font-display",
-    ".spikey-print-spine-label"
-  ].join(",");
-
-  function mountTitleEffects() {
-    if(document.querySelector(".sp-title-effects-layer"))return;
-    var layer=document.createElement("div");layer.className="sp-title-effects-layer";layer.setAttribute("aria-hidden","true");
-    var NS="http://www.w3.org/2000/svg";
-    function svg(tag,attrs){var n=document.createElementNS(NS,tag);Object.keys(attrs||{}).forEach(function(k){n.setAttribute(k,attrs[k]);});return n;}
-    var vector=svg("svg",{"class":"sp-title-vector","aria-hidden":"true"});
-    var outline=svg("text",{"fill":"none","stroke-linejoin":"round","stroke-linecap":"round"});
-    var frame=svg("rect",{"fill":"none","class":"sp-title-vector-frame"});
-    var handles=Array.from({length:4},function(){return svg("rect",{"class":"sp-title-vector-handle"});});
-    var measure=svg("text",{"class":"sp-title-vector-measure","text-anchor":"start"});
-    vector.append(outline,frame,measure);handles.forEach(function(n){vector.appendChild(n);});
-    layer.appendChild(vector);
-    var selection=document.createElement("div");selection.className="sp-title-group-frame";layer.appendChild(selection);
-
-    // Role names are theatrical design-tool labels, not a claim of live collaborators.
-    var collaborators=[
-      ["SPIKEY","#d40201","Type locked"],
-      ["TYPE","#2859c9","Nice rhythm"],
-      ["GRID","#34373c","Aligned"],
-      ["MOTION","#a82b65","In motion"]
-    ];
-    var cursors=collaborators.map(function(person,i){
-      var node=document.createElement("div");node.className="sp-title-cursor";node.style.setProperty("--cursor-tone",person[1]);node.style.setProperty("--cursor-seq",i);
-      var arrow=svg("svg",{"viewBox":"0 0 24 24","width":"20","height":"20"});arrow.appendChild(svg("path",{"d":"M4 2 19 14 12.5 15.5 9.5 22 4 2Z","fill":"currentColor","stroke":"white","stroke-width":"1.2","stroke-linejoin":"round"}));
-      var tag=document.createElement("span");tag.className="sp-title-cursor-label";tag.textContent=person[0];
-      var note=document.createElement("span");note.className="sp-title-cursor-note";note.textContent=person[2];
-      node.append(arrow,tag,note);layer.appendChild(node);return node;
-    });
-    document.body.appendChild(layer);
-
-    var target=null,active=null,restoreMask=null,pending=0,lastPoint=null,hideTimer=0,noteTimer=0,pressInfo=null,tapCount=0,tapTime=0,noteIndex=0;
-    var probe=document.createElement("canvas").getContext("2d");
-    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-    function candidate(el) {
-      if(!(el instanceof Element))return null;
-      var h=el.closest(TITLE_TARGETS);
-      if(!h||h.closest(".sp-original-title,.sp-legacy-tools,[hidden]")||h.getClientRects().length===0)return null;
-      return h;
-    }
-    function candidateAt(el,x,y) {
-      var h=candidate(el);
-      // The Journey road is an aria-hidden SVG above the typography. Look
-      // through that decoration without changing its existing pointer behavior.
-      if(!h&&el instanceof Element&&el.closest("svg[aria-hidden=true]")&&document.elementsFromPoint){
-        var stack=document.elementsFromPoint(x,y);
-        for(var i=0;i<stack.length;i++){h=candidate(stack[i]);if(h)break;}
-      }
-      return h;
-    }
-    function registerHeadings(){
-      document.querySelectorAll("main h2,main h3,main h4").forEach(function(h){if(!h.hasAttribute("tabindex")&&!h.closest(".sp-original-title"))h.tabIndex=0;});
-    }
-    registerHeadings();window.setTimeout(registerHeadings,1600);
-    function textGlyphs(h){
-      var walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),node,out=[];
-      while((node=walker.nextNode())){
-        var parent=node.parentElement;
-        if(!parent||parent.closest("svg,script,style,.sp-title-effects-layer")||!node.data.trim())continue;
-        var cs=getComputedStyle(parent);
-        if(cs.visibility==="hidden"||cs.display==="none"||Number(cs.opacity)===0)continue;
-        var start=0;
-        Array.from(node.data).forEach(function(ch){
-          var end=start+ch.length;
-          if(!/\s/u.test(ch)){
-            var range=document.createRange();range.setStart(node,start);range.setEnd(node,end);
-            var r=range.getBoundingClientRect();
-            if(r.width>1&&r.height>1){out.push({node:node,start:start,ch:ch,host:parent,rect:r,style:cs});}
-          }
-          start=end;
-        });
-      }
-      return out;
-    }
-    function bounds(glyphs){
-      var l=Infinity,t=Infinity,r=-Infinity,b=-Infinity;
-      glyphs.forEach(function(g){l=Math.min(l,g.rect.left);t=Math.min(t,g.rect.top);r=Math.max(r,g.rect.right);b=Math.max(b,g.rect.bottom);});
-      return {left:l,top:t,right:r,bottom:b,width:r-l,height:b-t};
-    }
-    function distance(r,x,y){var dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);return Math.hypot(dx,dy);}
-    function restore(){if(restoreMask){restoreMask();restoreMask=null;}active=null;}
-    function maskGlyph(g){
-      // A single-glyph leaf can become transparent directly. For a longer
-      // original text node, a rectangular CSS mask keeps the untouched letters
-      // and their React-managed layout in place.
-      var host=g.host,only=host.childNodes.length===1&&Array.from(g.node.data.trim()).length===1;
-      if(only){
-        host.classList.add("sp-title-glyph-hidden");
-        restoreMask=function(){host.classList.remove("sp-title-glyph-hidden");};
-        return;
-      }
-      var box=host.getBoundingClientRect(),ow=host.offsetWidth||box.width,oh=host.offsetHeight||box.height;
-      if(!box.width||!box.height)return;
-      var sx=ow/box.width,sy=oh/box.height;
-      var x=(g.rect.left-box.left)*sx-.35,y=(g.rect.top-box.top)*sy-.7;
-      var w=g.rect.width*sx+.7,h=g.rect.height*sy+1.4;
-      var props={"mask-image":"linear-gradient(#000,#000),linear-gradient(#000,#000)","mask-repeat":"no-repeat,no-repeat","mask-size":"100% 100%,"+w+"px "+h+"px","mask-position":"0 0,"+x+"px "+y+"px","mask-origin":"border-box,border-box","mask-clip":"border-box,border-box","mask-composite":"exclude"};
-      var previous=Object.keys(props).map(function(k){return[k,host.style.getPropertyValue(k),host.style.getPropertyPriority(k)];});
-      Object.keys(props).forEach(function(k){host.style.setProperty(k,props[k],"important");});
-      restoreMask=function(){previous.forEach(function(p){if(p[1])host.style.setProperty(p[0],p[1],p[2]);else host.style.removeProperty(p[0]);});};
-    }
-    function displayGlyph(g) {
-      if(!active||active.node!==g.node||active.start!==g.start){restore();maskGlyph(g);active={node:g.node,start:g.start};}
-      var r=g.rect,cs=g.style,raw=parseFloat(cs.fontSize)||30,letter=g.ch;
-      if(cs.textTransform==="uppercase")letter=letter.toLocaleUpperCase();
-      else if(cs.textTransform==="lowercase")letter=letter.toLocaleLowerCase();
-      var asc=raw*.8,des=raw*.2,inkAsc=asc,inkDes=0,inkLeft=0,inkRight=r.width;
-      if(probe){try{probe.font=cs.fontStyle+" "+cs.fontWeight+" "+raw+"px "+cs.fontFamily;var m=probe.measureText(letter);asc=m.fontBoundingBoxAscent||asc;des=m.fontBoundingBoxDescent||des;inkAsc=m.actualBoundingBoxAscent||inkAsc;inkDes=m.actualBoundingBoxDescent||0;inkLeft=m.actualBoundingBoxLeft||0;inkRight=m.actualBoundingBoxRight||inkRight;}catch(_){}}
-      var factor=Math.max(.5,Math.min(2.2,r.height/(asc+des)));
-      var size=raw*factor,pad=Math.max(5,size*.035),w=r.width+2*pad,h=r.height+2*pad;
-      vector.setAttribute("viewBox","0 0 "+w+" "+h);
-      vector.style.left=(r.left-pad)+"px";vector.style.top=(r.top-pad)+"px";vector.style.width=w+"px";vector.style.height=h+"px";
-      outline.textContent=letter;outline.setAttribute("x",pad);outline.setAttribute("y",pad+asc*factor);
-      outline.setAttribute("font-family",cs.fontFamily);outline.setAttribute("font-size",size);outline.setAttribute("font-weight",cs.fontWeight);outline.setAttribute("font-style",cs.fontStyle);
-      outline.setAttribute("stroke","currentColor");outline.setAttribute("stroke-width",Math.max(.8,size*.010));outline.setAttribute("stroke-dasharray",Math.max(1.6,size*.022)+" "+Math.max(1.2,size*.016));
-      var fx=pad-inkLeft*factor-2,fy=pad+(asc-inkAsc)*factor-2;
-      var fw=(inkLeft+inkRight)*factor+4,fh=(inkAsc+inkDes)*factor+4;
-      frame.setAttribute("x",fx);frame.setAttribute("y",fy);frame.setAttribute("width",fw);frame.setAttribute("height",fh);
-      var handle=Math.max(3,Math.min(6,size*.045));
-      [[fx,fy],[fx+fw,fy],[fx,fy+fh],[fx+fw,fy+fh]].forEach(function(pt,i){handles[i].setAttribute("x",pt[0]-handle/2);handles[i].setAttribute("y",pt[1]-handle/2);handles[i].setAttribute("width",handle);handles[i].setAttribute("height",handle);});
-      measure.textContent=size>=30?Math.round(fw-4)+" × "+Math.round(fh-4):"";
-      measure.setAttribute("x",fx+2);measure.setAttribute("y",fy-6);
-      vector.classList.add("is-on");
-      // Show the artboard dimensions above, without affecting the original heading.
-    }
-    function placeCursors(b){
-      var width=window.innerWidth, vh=window.innerHeight;
-      var anchors=[[b.left-19,b.top-27],[b.right-28,b.top-24],[b.left+b.width*.28,b.bottom+8],[b.right-24,b.bottom+4]];
-      anchors.forEach(function(pt,i){
-        var x=Math.max(8,Math.min(width-82,pt[0])),y=Math.max(8,Math.min(vh-57,pt[1]));
-        cursors[i].style.left=x+"px";cursors[i].style.top=y+"px";
+  // Compact, theme-aware availability tag replaces the original large status card.
+  function mountAvailabilityBadge(){
+    var hero=document.getElementById("top");
+    if(!hero)return;
+    function badge(extraClass){
+      var a=document.createElement("a");
+      a.className="sp-availability "+extraClass;
+      a.href="#contact";
+      a.setAttribute("aria-label","Available for work — let's collaborate");
+      a.innerHTML='<span class="sp-availability__pulse" aria-hidden="true"></span><span class="sp-availability__copy"><span class="sp-availability__status">AVAILABLE FOR WORK</span><span class="sp-availability__action">Let’s collaborate</span></span><span class="sp-availability__arrow" aria-hidden="true">↗</span>';
+      a.addEventListener("click",function(e){
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        var section=document.getElementById("contact");
+        if(!section)return;
+        e.preventDefault();
+        var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({top:Math.max(0,section.getBoundingClientRect().top+window.scrollY-75),behavior:reduced?"auto":"smooth"});
       });
-      layer.classList.add("is-active");
+      return a;
     }
-    function clear(){
-      restore();target=null;lastPoint=null;vector.classList.remove("is-on");layer.classList.remove("is-active");selection.classList.remove("is-on");
-      cursors.forEach(function(n){n.classList.remove("has-note");});
-      if(hideTimer){clearTimeout(hideTimer);hideTimer=0;}if(noteTimer){clearTimeout(noteTimer);noteTimer=0;}
+    var old=hero.querySelector('div[class~="w-[290px]"]');
+    if(old&&old.parentElement&&!hero.querySelector(".sp-availability--desktop")){
+      old.classList.add("sp-legacy-status");old.setAttribute("aria-hidden","true");old.inert=true;
+      old.after(badge("sp-availability--desktop"));
     }
-    function renderAt(h,x,y,force){
-      if(!h||!h.isConnected){clear();return;}
-      var glyphs=textGlyphs(h);if(!glyphs.length){clear();return;}
-      var closest=null,best=Infinity;
-      glyphs.forEach(function(g){var d=distance(g.rect,x,y);if(d<best){closest=g;best=d;}});
-      if(!closest||(!force&&best>Math.max(12,parseFloat(closest.style.fontSize)*.17))){clear();return;}
-      if(target!==h){clear();target=h;}
-      var b=bounds(glyphs);placeCursors(b);
-      // Vertical text retains its original styling; horizontal text receives
-      // a dashed vector outline on the exact letter under the pointer.
-      if(!h.classList.contains("sp-type-canvas")&&closest.style.writingMode==="horizontal-tb"&&!h.querySelector(".is-grabbed"))displayGlyph(closest);
-      else{restore();vector.classList.remove("is-on");}
-      return b;
+    var mobile=hero.querySelector('div[class~="pb-10"][class~="lg:hidden"]');
+    var hire=mobile&&mobile.querySelector('a[href="#contact"]');
+    if(hire&&!hero.querySelector(".sp-availability--mobile")){
+      hire.classList.add("sp-legacy-status");hire.setAttribute("aria-hidden","true");hire.inert=true;
+      hire.before(badge("sp-availability--mobile"));
     }
-    function onMove(event){
-      if(event.pointerType==="touch")return;
-      var h=candidateAt(event.target,event.clientX,event.clientY);
-      if(!h){if(target)clear();return;}
-      if(h.querySelector(".is-grabbed")){restore();vector.classList.remove("is-on");return;}
-      lastPoint={h:h,x:event.clientX,y:event.clientY};
-      if(!pending)pending=requestAnimationFrame(function(){pending=0;if(lastPoint)renderAt(lastPoint.h,lastPoint.x,lastPoint.y,false);});
-    }
-    function activate(h,x,y,touch){
-      var b=renderAt(h,x,y,true);if(!b)return;
-      var now=Date.now();tapCount=now-tapTime<1100?tapCount+1:1;tapTime=now;
-      if(noteTimer)clearTimeout(noteTimer);
-      cursors.forEach(function(n){n.classList.remove("has-note");});cursors[noteIndex++%cursors.length].classList.add("has-note");
-      if(tapCount>=4||touch){
-        selection.style.left=(b.left-4)+"px";selection.style.top=(b.top-4)+"px";selection.style.width=(b.width+8)+"px";selection.style.height=(b.height+8)+"px";selection.classList.add("is-on");tapCount=0;
-      }
-      noteTimer=setTimeout(function(){selection.classList.remove("is-on");cursors.forEach(function(n){n.classList.remove("has-note");});},1400);
-      if(touch){if(hideTimer)clearTimeout(hideTimer);hideTimer=setTimeout(clear,1800);}
-    }
-    document.addEventListener("pointermove",onMove,{passive:true});
-    document.addEventListener("pointerdown",function(e){
-      var h=candidateAt(e.target,e.clientX,e.clientY);pressInfo=h?{h:h,x:e.clientX,y:e.clientY}:null;
-      if(h&&h.classList.contains("sp-type-canvas")){restore();vector.classList.remove("is-on");}
-    },{passive:true});
-    document.addEventListener("pointerup",function(e){
-      var p=pressInfo;pressInfo=null;if(!p||Math.hypot(e.clientX-p.x,e.clientY-p.y)>8)return;
-      activate(p.h,e.clientX,e.clientY,e.pointerType==="touch");
-    },{passive:true});
-    document.addEventListener("pointercancel",function(){pressInfo=null;clear();},{passive:true});
-    document.addEventListener("focusin",function(e){
-      var h=candidate(e.target);if(!h||!e.target.matches(":focus-visible"))return;
-      var r=e.target.getBoundingClientRect();renderAt(h,r.left+r.width/2,r.top+r.height/2,true);
-    });
-    document.addEventListener("focusout",function(e){if(target&&candidate(e.relatedTarget)!==target)clear();});
-    document.addEventListener("keydown",function(e){if(e.key==="Escape")clear();});
-    document.addEventListener("pointerout",function(e){if(!e.relatedTarget)clear();},{passive:true});
-    window.addEventListener("scroll",clear,{passive:true});window.addEventListener("resize",clear,{passive:true});
-    if(reduced.matches)layer.classList.add("sp-title-reduced");
-    if(reduced.addEventListener)reduced.addEventListener("change",function(){layer.classList.toggle("sp-title-reduced",reduced.matches);});
   }
 
   function init() {
@@ -794,7 +623,7 @@
       mountServicesMarquee();
       mountToolOrbit();
       mountKineticTitle();
-      mountTitleEffects();
+      mountAvailabilityBadge();
     }
     // Mount after the original compiled React page has hydrated. If hydration
     // replaces a generated element, restore only the missing enhancement.

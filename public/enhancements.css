@@ -297,20 +297,35 @@
 /* Hero portrait: replaces the static Tools panel with a depth-sorted orbit. */
 #top .sp-legacy-tools,#top div[class~="w-[220px]"]:has(ul li) {display:none!important}
 #top .sp-orbit-portrait {z-index:1}
-/* Give the left social rail breathing room alongside the status card. */
-@media(min-width:1024px){#top div[class~="w-[290px]"] {left:20px}}
 /* Move the whole portrait stage down, keeping the badge orbit and labels aligned.
    The old decorative rings are hidden without touching the software badges. */
 #top div[class~="-mt-[9vw]"] {padding-top:clamp(14px,2.1vw,28px)}
 #top div[class~="w-[min(84vw,600px)]"][aria-hidden="true"] {display:none!important}
-/* The availability/status card remains interactive without the opaque white panel. */
-#top div[class~="w-[290px]"] div[class~="rounded-[18px]"] {
-  background:transparent!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  border-color:var(--spikey-line,var(--line,#0e0e0d24))!important;
+/* The old large status panel is replaced by a small studio-availability tag. */
+#top .sp-legacy-status {display:none!important}
+#top .sp-availability {
+  display:inline-grid;grid-template-columns:9px auto 28px;align-items:center;
+  gap:9px;width:max-content;max-width:100%;padding:8px 7px 8px 12px;
+  border:1px solid var(--spikey-line,#0e0e0d24);border-radius:8px;
+  color:var(--spikey-ink,#0e0e0d);background:color-mix(in srgb,var(--spikey-paper,#fff) 86%,transparent);
+  text-decoration:none;pointer-events:auto;cursor:pointer;box-shadow:0 5px 16px #0000000c;
+  transition:border-color .22s,box-shadow .22s,transform .22s;
 }
+#top .sp-availability--desktop {display:none;position:absolute;left:24px;top:33%;z-index:3}
+#top .sp-availability--mobile {display:inline-grid}
+@media(min-width:1024px){#top .sp-availability--desktop {display:inline-grid}}
+.sp-availability__pulse {position:relative;width:8px;height:8px;background:var(--spikey-signal,#d40201);border-radius:50%;display:block;align-self:start;margin-top:3px}
+.sp-availability__pulse::after {content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--spikey-signal,#d40201);animation:sp-availability-pulse 2.5s ease-out infinite}
+@keyframes sp-availability-pulse {0%,20%{transform:scale(.65);opacity:.8}65%,100%{transform:scale(1.55);opacity:0}}
+.sp-availability__copy {display:grid;gap:4px;text-align:left;white-space:nowrap}
+.sp-availability__status {font:650 8px/1.1 var(--font-mono-ui,monospace);letter-spacing:.08em;color:var(--spikey-signal,#d40201)}
+.sp-availability__action {font:600 12px/1.15 var(--font-display,system-ui,sans-serif);color:inherit}
+.sp-availability__arrow {display:grid;place-items:center;width:28px;height:28px;background:var(--spikey-signal,#d40201);color:white;border-radius:5px;font:650 16px/1 system-ui,sans-serif;transition:transform .22s}
+html.spikey-dark .sp-availability__arrow {background:#d40201;color:white}
+#top .sp-availability:hover,#top .sp-availability:focus-visible {border-color:var(--spikey-signal,#d40201);box-shadow:0 0 0 3px color-mix(in srgb,var(--spikey-signal,#d40201) 12%,transparent);transform:translateY(-2px)}
+#top .sp-availability:focus-visible {outline:2px solid var(--spikey-signal,#d40201);outline-offset:3px}
+#top .sp-availability:hover .sp-availability__arrow {transform:rotate(-12deg)}
+@media(prefers-reduced-motion:reduce){#top .sp-availability,.sp-availability__arrow{transition:none}.sp-availability__pulse::after{animation:none;opacity:.5}}
 
 .sp-tool-orbit {position:absolute;inset:0;pointer-events:none}
 .sp-tool-badge {
@@ -349,35 +364,9 @@ html.spikey-dark .sp-tool-badge {border-color:#ffffff75}
 .sp-type-letter {flex:none;position:relative;display:inline-block;font:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;background:transparent;padding:0;border:0;text-transform:uppercase;transform-origin:50% 70%;touch-action:none;cursor:grab;outline:none;will-change:transform}
 .sp-type-letter::after {content:"";position:absolute;inset:-.055em -.015em -.025em;pointer-events:none;border:1px dashed #d40201;opacity:0;transition:opacity .15s}
 .sp-type-letter:hover:not(span),.sp-type-letter:focus-visible,.sp-type-letter.is-grabbed {z-index:5}
-.sp-type-letter:hover:not(span)::after,.sp-type-letter:focus-visible::after,.sp-type-letter.is-grabbed::after {opacity:1}
+.sp-type-letter:focus-visible::after,.sp-type-letter.is-grabbed::after {opacity:1}
 .sp-type-letter.is-grabbed {cursor:grabbing}
 .sp-type-canvas .sp-type-letter {-webkit-text-fill-color:currentColor!important}
 .sp-type-letter.is-grabbed::before {content:"";width:7px;height:7px;background:#d40201;border:1px solid white;position:absolute;top:-.055em;left:-.015em;pointer-events:none;z-index:2}
 @media(max-width:600px){.sp-type-tools{gap:9px 8px;margin:8px 0 12px}.sp-type-hint{display:none}.sp-type-field input{width:78px}.sp-tool-name{font-size:9px;padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){.sp-tool-badge,.sp-type-letter,.sp-type-letter::after,.sp-type-swatch{transition:none}}
-
-/* Hover-only artboard effects for the existing portfolio titles. The shared
-   fixed layer never intercepts clicks, keyboard navigation or the type lab. */
-.sp-title-effects-layer {position:fixed;inset:0;z-index:84;pointer-events:none;color:#d40201;overflow:visible;contain:layout style}
-html.spikey-dark .sp-title-effects-layer {color:#ff5a59}
-.sp-title-glyph-hidden {-webkit-text-fill-color:transparent!important}
-.sp-title-vector {position:absolute;overflow:visible;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .1s}
-.sp-title-vector.is-on {opacity:1;visibility:visible}
-.sp-title-vector-frame {stroke:currentColor;stroke-width:.8;stroke-dasharray:3 3}
-.sp-title-vector-handle {fill:currentColor;stroke:var(--spikey-paper,#fff);stroke-width:.7}
-.sp-title-vector-measure {fill:currentColor;font:600 9px/1 var(--font-jetbrains,ui-monospace,monospace);paint-order:stroke;stroke:var(--spikey-paper,#fff);stroke-width:2.5px;stroke-linejoin:round}
-.sp-title-cursor {position:absolute;display:flex;align-items:flex-start;gap:0;opacity:0;transform:translate(25px,24px) scale(.84);color:var(--cursor-tone);transition:opacity .24s ease,transform .42s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--cursor-seq)*35ms);white-space:nowrap;pointer-events:none;filter:drop-shadow(0 2px 2px #0002)}
-.sp-title-cursor:nth-of-type(even){transform:translate(-30px,-18px) scale(.84)}
-.sp-title-effects-layer.is-active .sp-title-cursor {opacity:1;transform:none}
-.sp-title-cursor svg {flex:none;display:block}
-.sp-title-cursor-label {margin-top:13px;margin-left:-4px;padding:3px 7px;border-radius:4px 7px 7px 7px;color:#fff;background:var(--cursor-tone);font:650 9px/1.2 var(--font-jetbrains,ui-monospace,monospace);letter-spacing:.065em}
-.sp-title-cursor-note {position:absolute;left:14px;top:34px;padding:5px 8px;border:1px solid var(--cursor-tone);border-radius:5px;background:var(--spikey-paper,#fff);color:var(--spikey-ink,#0e0e0d);font:500 10px/1.3 var(--font-jetbrains,ui-monospace,monospace);opacity:0;transform:translateY(4px);transition:opacity .16s,transform .16s}
-.sp-title-cursor.has-note .sp-title-cursor-note {opacity:1;transform:none}
-.sp-title-group-frame {display:none;position:absolute;border:1px dashed #d40201;pointer-events:none;box-shadow:0 0 0 1px #ffffff50}
-.sp-title-group-frame.is-on {display:block}
-.sp-title-group-frame::before,.sp-title-group-frame::after{content:"";position:absolute;width:6px;height:6px;background:#d40201;border:1px solid #fff}
-.sp-title-group-frame::before{left:-4px;top:-4px}.sp-title-group-frame::after{right:-4px;bottom:-4px}
-main h2:focus-visible,main h3:focus-visible,main h4:focus-visible{outline:1px dashed #d40201;outline-offset:6px}
-.sp-title-effects-layer.sp-title-reduced *, .sp-title-effects-layer.sp-title-reduced {transition:none!important;animation:none!important}
-@media(max-width:600px){.sp-title-cursor:nth-last-child(-n+2){display:none}.sp-title-cursor-label{font-size:8px}.sp-title-cursor svg{width:16px;height:16px}}
-@media(prefers-reduced-motion:reduce){.sp-title-effects-layer *{transition:none!important;animation:none!important}}

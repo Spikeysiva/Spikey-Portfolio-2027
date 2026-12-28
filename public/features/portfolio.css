@@ -27,8 +27,6 @@ html.spikey-dark #work .paper-grain {
   background-color:var(--color-cream)!important;
   background-image:radial-gradient(#00000026 1px,transparent 1.2px),radial-gradient(#ffffff0c 1px,transparent 1.2px);
 }
-#top span[class~="bg-[#dff5d8]"] {background:#dff5d8!important;color:#23692b!important}
-html.spikey-dark #top span[class~="bg-[#dff5d8]"] {background:#20452b!important;color:#b6efbd!important}
 html.spikey-dark #top div[class~="bg-ink"][class~="rounded-full"][class~="text-paper"] {
   background:var(--spikey-surface)!important;color:var(--spikey-ink)!important;
   box-shadow:0 12px 30px #0006;border:1px solid var(--spikey-line);

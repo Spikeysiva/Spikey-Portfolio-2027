@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sticker Lab — Spikey Studio preview</title>
+<style>
+:root{color-scheme:light;--paper:#faf6ed;--ink:#171513;--muted:#655e57;--grid:#ac9d8a20;--red:#e50909;--surface:#fffdf9;--line:#20202020;--shadow:#32261530}
+:root[data-theme=dark]{color-scheme:dark;--paper:#101010;--ink:#f8f4ec;--muted:#aaa7a0;--grid:#ffffff0c;--surface:#232323;--line:#ffffff24;--shadow:#0009}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:43px 43px;transition:background-color .25s,color .25s}
+nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px auto 0;padding:8px 16px;min-height:46px;width:min(92%,1240px);border:1px solid var(--line);border-radius:30px;background:var(--surface);box-shadow:0 3px 18px #00000008;}
+nav a{color:inherit;text-decoration:none;font-size:13px}nav .brand{display:flex;align-items:center;gap:7px;font-weight:800;letter-spacing:-.04em;font-size:18px}nav .brand i{display:grid;place-items:center;font:800 13px Arial;background:var(--ink);color:var(--paper);width:27px;height:27px;border-radius:50%;font-style:normal}
+nav .links{display:flex;gap:24px;align-items:center}nav .preview{color:var(--muted);font:700 10px ui-monospace,monospace;letter-spacing:.1em}
+main{position:relative;isolation:isolate;width:min(100%,1600px);margin:0 auto;min-height:calc(100svh - 62px);overflow:hidden;padding:clamp(28px,4vw,60px) clamp(20px,5vw,76px) 30px;}
+.header{position:relative;z-index:4;pointer-events:none;width:max-content;max-width:95%}
+.eyebrow{font-size:13px;letter-spacing:.1em;font-weight:700;margin:0 0 8px}.eyebrow b{color:var(--red)}
+h1{font-size:clamp(42px,6.4vw,98px);letter-spacing:-.065em;line-height:.88;margin:0;font-weight:900;text-transform:uppercase}.hint{margin:15px 0 0;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}.hint span{font-size:22px;color:var(--red)}
+.stage{position:relative;width:100%;height:clamp(490px,66vh,730px);margin-top:-22px;touch-action:pan-y}
+.sticker{position:absolute;z-index:2;display:block;appearance:none;border:0;background:transparent;cursor:grab;padding:0;touch-action:none;user-select:none;width:var(--size);aspect-ratio:1;left:var(--x);top:var(--y);transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,0px)) rotate(var(--angle));will-change:transform;outline-offset:-13px;transition:filter .2s;filter:drop-shadow(1px 6px 5px var(--shadow))}
+.sticker .sprite{display:block;pointer-events:none;width:100%;height:100%;background-image:url('/work/spikey-studio/sticker-lab-sprites.webp');background-repeat:no-repeat;background-size:300% 200%;background-position:var(--sprite-x) var(--sprite-y);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.sticker:hover .sprite,.sticker:focus-visible .sprite{transform:translateY(-5px) scale(1.04)}
+.sticker.dragging{cursor:grabbing;filter:drop-shadow(4px 13px 9px var(--shadow));z-index:9}
+.sticker.dragging .sprite{transform:scale(1.045)}.sticker:focus-visible{outline:2px dashed var(--red);border-radius:14px}
+.sticker.logo{width:min(58vw,690px);--x:50%;--y:50%;--angle:-3deg;z-index:3}
+.sticker.happy{--x:17%;--y:28%;--size:min(23vw,270px);--angle:-10deg}
+.sticker.thinking{--x:82%;--y:26%;--size:min(24vw,285px);--angle:8deg}
+.sticker.artist{--x:14%;--y:75%;--size:min(25vw,295px);--angle:-8deg}
+.sticker.wink{--x:84%;--y:75%;--size:min(24vw,285px);--angle:10deg}
+.ruler{position:absolute;right:16px;top:10%;height:83%;width:16px;border-right:1px solid var(--muted);background:repeating-linear-gradient(to bottom,var(--muted) 0 1px,transparent 1px 12px) right center/7px 100% no-repeat;opacity:.65;pointer-events:none}.ruler:after{content:"";position:absolute;right:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(to bottom,var(--muted) 0 1px,transparent 1px 60px)}
+.controls{display:flex;gap:9px;position:absolute;right:42px;bottom:26px;z-index:10}.controls button{font:600 12px Arial;padding:10px 14px;border:1px solid var(--line);border-radius:25px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 2px 10px #00000008}.controls button:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:650px){nav .links{display:none}main{padding:32px 16px 70px}.header{max-width:100%}.stage{height:570px;margin-top:0}.sticker.logo{width:87vw;--y:48%}.sticker.happy{--x:23%;--y:15%;--size:42vw}.sticker.thinking{--x:79%;--y:17%;--size:43vw}.sticker.artist{--x:23%;--y:80%;--size:46vw}.sticker.wink{--x:77%;--y:80%;--size:45vw}.ruler{right:5px;width:8px}.controls{right:20px;bottom:20px}.hint{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Portfolio preview navigation"><a class="brand" href="/"><i>S</i> spikey</a><div class="links"><a href="/#journey">Journey</a><a href="/#work">Work</a><a href="/#play-store">Services</a><a href="/#contact">Contact</a></div><a class="preview" href="/#spikey-branding">← PORTFOLIO</a></nav>
+<main><div class="header"><p class="eyebrow"><b>02</b> / BRANDING</p><h1>Sticker Lab</h1><p class="hint"><span aria-hidden="true">✥</span> Drag the stickers</p></div>
+<div class="stage" aria-label="Interactive sticker playground">
+<button class="sticker logo" aria-label="Spikey Studio logo sticker, drag or use arrow keys" style="--sprite-x:0%;--sprite-y:0%"><span class="sprite"></span></button>
+<button class="sticker happy" aria-label="Happy ghost sticker, drag or use arrow keys" style="--sprite-x:50%;--sprite-y:0%"><span class="sprite"></span></button>
+<button class="sticker thinking" aria-label="Thinking ghost sticker, drag or use arrow keys" style="--sprite-x:100%;--sprite-y:0%"><span class="sprite"></span></button>
+<button class="sticker artist" aria-label="Artist ghost sticker, drag or use arrow keys" style="--sprite-x:50%;--sprite-y:100%"><span class="sprite"></span></button>
+<button class="sticker wink" aria-label="Winking ghost sticker, drag or use arrow keys" style="--sprite-x:0%;--sprite-y:100%"><span class="sprite"></span></button>
+</div><div class="ruler" aria-hidden="true"></div><div class="controls"><button type="button" id="reset">↺ Reset</button><button type="button" id="theme" aria-pressed="false">☾ Dark</button></div></main>
+<script>
+const stage=document.querySelector('.stage'), stickers=[...stage.querySelectorAll('.sticker')];let z=5;
+for(const s of stickers){let x=0,y=0,startX=0,startY=0,oldX=0,oldY=0,active=null;
+ const update=()=>{s.style.setProperty('--dx',x+'px');s.style.setProperty('--dy',y+'px')};
+ const confine=()=>{const b=stage.getBoundingClientRect(),a=s.getBoundingClientRect(),margin=30; if(a.right<b.left+margin)x+=b.left+margin-a.right;if(a.left>b.right-margin)x-=a.left-b.right+margin;if(a.bottom<b.top+margin)y+=b.top+margin-a.bottom;if(a.top>b.bottom-margin)y-=a.top-b.bottom+margin;update()};
+ s.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=e.pointerId;startX=e.clientX;startY=e.clientY;oldX=x;oldY=y;s.style.zIndex=++z;s.classList.add('dragging');s.setPointerCapture(active);e.preventDefault();});
+ s.addEventListener('pointermove',e=>{if(e.pointerId!==active)return;x=oldX+e.clientX-startX;y=oldY+e.clientY-startY;update();confine()});
+ function end(e){if(e.pointerId!==active)return;active=null;s.classList.remove('dragging')};s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);s.addEventListener('lostpointercapture',end);
+ s.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const step=e.shiftKey?20:8;x+=d[0]*step;y+=d[1]*step;update();confine();s.style.zIndex=++z;});
+ s.reset=()=>{x=0;y=0;update();s.style.removeProperty('z-index');s.classList.remove('dragging')};
+}
+document.getElementById('reset').addEventListener('click',()=>{stickers.forEach(s=>s.reset());z=5});
+document.getElementById('theme').addEventListener('click',e=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';e.currentTarget.textContent=dark?'☀ Light':'☾ Dark';e.currentTarget.setAttribute('aria-pressed',String(dark))});
+window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
+</script>
+</body></html>

@@ -1137,3 +1137,6 @@ html.spikey-dark .intro[aria-label="Loading portfolio"] {--intro-paper:#101010;-
 /* Hair sits near the lower edge of the G, while preserving legibility. */
 #top div[class~="-mt-[9vw]"] {margin-top:clamp(-48px,-3.4vw,-16px)!important;padding-top:0!important}
 @media(max-width:767px){#top div[class~="-mt-[9vw]"]{margin-top:-2vw!important;padding-top:4px!important}}
+/* Give the subtitle and entry control separate, readable rows. */
+@media(min-width:641px) and (min-height:561px){.intro .sp-enter-portfolio {top:calc(50% + min(27vh,226px))}}
+@media(max-width:640px) and (min-height:561px){.intro .sp-enter-portfolio {top:calc(50% + 139px)}}

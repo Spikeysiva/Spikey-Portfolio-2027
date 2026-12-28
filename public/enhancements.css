@@ -557,3 +557,31 @@ html.spikey-dark .sp-branding-showcase {
 @media(prefers-reduced-motion:reduce){
   .sp-branding-reveal .sp-branding-inner,.sp-branding-art img {transition:none;transform:none;opacity:1;}
 }
+
+/* Full case study, replacing the legacy Krotox article in the hydrated UI. */
+.sp-branding-legacy {display:none!important}
+.sp-branding-showcase {padding-bottom:clamp(64px,9vw,140px)}
+.sp-branding-hero {padding-bottom:clamp(45px,6vw,95px);border-bottom:1px solid var(--sp-brand-line)}
+.sp-branding-content {max-width:1350px;margin-inline:auto}
+.sp-branding-block {padding-block:clamp(35px,5vw,78px);border-bottom:1px solid var(--sp-brand-line);}
+.sp-branding-block:last-child {border-bottom:0;padding-bottom:0}
+.sp-branding-block-heading {display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:24px;flex-wrap:wrap;}
+.sp-branding-block h3 {font-size:clamp(24px,3.2vw,48px);font-weight:800;letter-spacing:-.045em;line-height:1.12;margin:0;color:var(--sp-brand-fg)}
+.sp-branding-block p {font-size:clamp(14px,1.1vw,17px);line-height:1.55;color:var(--sp-brand-muted);margin:0}
+.sp-branding-block .sp-branding-art {max-width:1050px;margin-inline:auto}
+.sp-branding-block .sp-branding-art img {height:auto;max-height:none;object-fit:contain}
+.sp-branding-system {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:stretch}
+.sp-branding-system h3 {margin-bottom:12px}
+.sp-branding-swatches {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.sp-branding-swatches>div {min-width:0;display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--sp-brand-fg)}
+.sp-branding-swatches>div>span {display:block;aspect-ratio:1;border-radius:9px;border:1px solid var(--sp-brand-line)}
+.sp-branding-swatches strong {font-size:12px;line-height:1.3}
+.sp-branding-swatches small {font:11px/1.3 ui-monospace,monospace;color:var(--sp-brand-muted)}
+.sp-branding-type {display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden;background:var(--spikey-surface);padding:clamp(18px,3vw,42px);border:1px solid var(--sp-brand-line);border-radius:14px}
+.sp-branding-letter {font-weight:900;letter-spacing:-.09em;color:var(--sp-brand-red);font-size:clamp(90px,12vw,184px);line-height:.9}
+.sp-branding-letter-small {font-weight:700;line-height:1.6;font-size:clamp(13px,1.7vw,24px);letter-spacing:.04em;overflow-wrap:anywhere;margin:18px 0}
+.sp-branding-type>span {font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--sp-brand-muted)}
+.sp-branding-fade {opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease;}
+.sp-branding-fade.is-visible {opacity:1;transform:none;}
+@media(max-width:760px){.sp-branding-system {grid-template-columns:1fr}.sp-branding-swatches {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.sp-branding-fade{opacity:1;transform:none;transition:none}}

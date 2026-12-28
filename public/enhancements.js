@@ -789,42 +789,78 @@
     }
   }
 
-  // Self-initiated Spikey identity, independent of the game-engine project.
+  // Replace the legacy game-engine branding article with the new
+  // personal studio identity, keeping the following case study intact.
   function mountSpikeyBranding(){
     var anchor=document.querySelector("#krotox");
-    if(!anchor||document.getElementById("spikey-branding"))return;
-    var section=document.createElement("section");
+    if(!anchor)return;
+    var legacy=anchor.closest("article");
+    if(!legacy)return;
+    legacy.classList.add("sp-branding-legacy");
+    legacy.inert=true;
+    legacy.setAttribute("aria-hidden","true");
+    if(document.getElementById("spikey-branding"))return;
+    var root="/work/spikey-studio/";
+    function art(file,alt,width,height,extra){
+      return '<button type="button" class="sp-branding-art '+(extra||'')+'" aria-label="Enlarge '+alt+'">'+
+        '<img src="'+root+file+'" alt="'+alt+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async">'+
+        '<span aria-hidden="true" class="sp-branding-expand">↗</span></button>';
+    }
+    var section=document.createElement("article");
     section.id="spikey-branding";
     section.className="sp-branding-showcase";
     section.setAttribute("aria-labelledby","sp-branding-title");
-    section.innerHTML='<div class="sp-branding-inner">'+
-      '<div class="sp-branding-copy">'+
-      '<p class="sp-branding-label">Branding</p>'+
+    section.innerHTML=
+      '<div class="sp-branding-inner sp-branding-hero">'+
+      '<div class="sp-branding-copy"><p class="sp-branding-label">Branding / Logo creation</p>'+
       '<h2 id="sp-branding-title">SPIKEY<span> STUDIO</span></h2>'+
-      '<p class="sp-branding-description">A personal identity with a playful ghost mascot and a custom red wordmark. The sweeping K ends in a vector anchor, a nod to the tools behind every design.</p>'+
-      '<p class="sp-branding-meta">Logo design <span aria-hidden="true">·</span> Mascot <span aria-hidden="true">·</span> Visual identity</p>'+
+      '<p class="sp-branding-description">A personal creative studio identity combining a curious ghost mascot, custom lettering and a vector anchor shaped from the sweeping K.</p>'+
+      '<p class="sp-branding-meta">Logo design <span aria-hidden="true">·</span> Mascot <span aria-hidden="true">·</span> Visual identity</p></div>'+
+      art("ghost-wordmark.webp","Spikey Studio final logo",1536,1024,"sp-branding-final")+
       '</div>'+
-      '<button type="button" class="sp-branding-art" aria-label="Enlarge Spikey Studio logo">'+
-      '<img src="/work/spikey-studio/ghost-wordmark.webp" alt="Spikey Studio logo with a playful white ghost, red custom lettering and a Bézier anchor" width="1536" height="1024" loading="lazy" decoding="async">'+
-      '<span aria-hidden="true" class="sp-branding-expand">↗</span></button>'+
-      '</div>'+
-      '<dialog class="sp-branding-dialog" aria-label="Spikey Studio logo preview"><button type="button" aria-label="Close logo preview" class="sp-branding-close">×</button><img alt="Spikey Studio ghost wordmark"></dialog>';
-    anchor.parentNode.insertBefore(section,anchor);
-    var art=section.querySelector(".sp-branding-art"),dialog=section.querySelector("dialog"),close=dialog.querySelector("button");
-    art.addEventListener("click",function(){
-      dialog.querySelector("img").src=art.querySelector("img").src;
-      if(typeof dialog.showModal==="function")dialog.showModal();
-      else dialog.setAttribute("open","");
+      '<div class="sp-branding-content">'+
+      '<section class="sp-branding-block"><div class="sp-branding-block-heading"><h3>Mascot exploration</h3><p>From a sharp character to a soft, curious little ghost.</p></div>'+
+      art("mascot-exploration.webp","Early Spikey mascot concepts",1774,887,"")+
+      '</section>'+
+      '<section class="sp-branding-block sp-branding-system"><div><h3>Typography &amp; colour</h3><p>Playful custom lettering, balanced by the simpler STUDIO signature. Signal red is the hero, anchored by black and warm ivory.</p>'+
+      '<div class="sp-branding-swatches" aria-label="Brand colour palette">'+
+      '<div><span style="background:#e50909"></span><strong>Signal red</strong><small>#E50909</small></div>'+
+      '<div><span style="background:#141414"></span><strong>Ink black</strong><small>#141414</small></div>'+
+      '<div><span style="background:#faf6ed"></span><strong>Warm ivory</strong><small>#FAF6ED</small></div>'+
+      '<div><span style="background:#d9dce1"></span><strong>Ghost grey</strong><small>#D9DCE1</small></div></div></div>'+
+      '<div class="sp-branding-type"><div class="sp-branding-letter">Aa</div><div class="sp-branding-letter-small">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789</div><span>Display typography · Studio system</span></div></section>'+
+      '<section class="sp-branding-block"><div class="sp-branding-block-heading"><h3>Expressions</h3><p>A little personality for every creative moment.</p></div>'+
+      art("ghost-expressions.webp","Spikey ghost mascot expression studies",1536,1024,"")+
+      '</section>'+
+      '<section class="sp-branding-block"><div class="sp-branding-block-heading"><h3>Brand in use</h3><p>Concept applications — stickers, tote, apparel and stationery.</p></div>'+
+      art("brand-applications.webp","Spikey Studio merchandise and stationery concept mockups",1440,960,"")+
+      '</section></div>'+
+      '<dialog class="sp-branding-dialog" aria-label="Spikey Studio artwork preview"><button type="button" aria-label="Close artwork preview" class="sp-branding-close">×</button><img alt=""></dialog>';
+    legacy.parentNode.insertBefore(section,legacy);
+    var dialog=section.querySelector("dialog"),close=dialog.querySelector("button"),openedFrom=null;
+    section.querySelectorAll(".sp-branding-art").forEach(function(button){
+      button.addEventListener("click",function(){
+        openedFrom=button;
+        var source=button.querySelector("img"),preview=dialog.querySelector("img");
+        preview.src=source.currentSrc||source.src;
+        preview.alt=source.alt;
+        dialog.showModal();
+      });
     });
     close.addEventListener("click",function(){dialog.close();});
     dialog.addEventListener("click",function(e){if(e.target===dialog)dialog.close();});
-    dialog.addEventListener("close",function(){art.focus({preventScroll:true});});
+    dialog.addEventListener("close",function(){if(openedFrom)openedFrom.focus({preventScroll:true});});
     if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-      section.classList.add("sp-branding-reveal");
-      var observer=new IntersectionObserver(function(entries){
-        if(entries[0].isIntersecting){section.classList.add("is-visible");observer.disconnect();}
-      },{threshold:.08});
-      observer.observe(section);
+      section.querySelectorAll(".sp-branding-hero,.sp-branding-block").forEach(function(node){
+        node.classList.add("sp-branding-fade");
+        var observer=new IntersectionObserver(function(entries){
+          if(entries[0].isIntersecting){node.classList.add("is-visible");observer.disconnect();}
+        },{threshold:.05});
+        observer.observe(node);
+      });
+    }
+    if(location.hash==="#spikey-branding"||location.hash==="#krotox"){
+      window.setTimeout(function(){if(location.hash==="#spikey-branding"||location.hash==="#krotox")section.scrollIntoView({block:"start",behavior:"instant"});},1100);
     }
   }
 

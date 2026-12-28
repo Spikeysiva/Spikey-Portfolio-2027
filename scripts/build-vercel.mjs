@@ -73,7 +73,7 @@ const entryPatches=[
   ],
   [
     "children:(0,t.jsx)(eG,{year:a})})]}),(0,t.jsxs)(ex.f.div,{variants:eV,className:\"absolute bottom-0",
-    "children:(0,t.jsx)(eG,{year:a})})]}),ready&&(0,t.jsxs)(\"button\",{type:\"button\",className:\"sp-enter-portfolio\",autoFocus:!0,onClick:onEnter,children:[\"Enter Portfolio\",(0,t.jsx)(\"span\",{\"aria-hidden\":!0,children:\"→\"})]}),(0,t.jsxs)(ex.f.div,{variants:eV,className:\"absolute bottom-0"
+    "children:(0,t.jsx)(eG,{year:a})})]}),ready&&(0,t.jsxs)(\"button\",{type:\"button\",className:\"sp-enter-portfolio\",\"aria-label\":\"Enter Portfolio\",autoFocus:!0,onClick:onEnter,children:[\"Enter Portfolio\",(0,t.jsx)(\"span\",{\"aria-hidden\":!0,children:\"→\"})]}),(0,t.jsxs)(ex.f.div,{variants:eV,className:\"absolute bottom-0"
   ],
   [
     "!e&&(a(\"mount\"),await o(80),e||a(\"exit\"))",
@@ -89,7 +89,7 @@ const entryPatches=[
   ],
   [
     "(\"load\"===s||\"mount\"===s)&&(0,t.jsx)(eD,{progress:r},\"intro\")",
-    "(\"load\"===s||\"ready\"===s||\"mount\"===s)&&(0,t.jsx)(eD,{progress:r,ready:\"ready\"===s,onEnter:()=>{if(\"ready\"!==s)return;a(\"mount\");window.setTimeout(()=>a(\"exit\"),80)}},\"intro\")"
+    "(\"load\"===s||\"ready\"===s||\"mount\"===s)&&(0,t.jsx)(eD,{progress:r,ready:\"ready\"===s,onEnter:()=>{if(\"ready\"!==s)return;document.documentElement.style.overflow=\"\";a(\"mount\");window.setTimeout(()=>a(\"exit\"),80)}},\"intro\")"
   ]
 ];
 for (const [before,after] of entryPatches) {

@@ -1091,3 +1091,15 @@ html.spikey-dark .intro[aria-label="Loading portfolio"] {--intro-paper:#101010;-
 .intro .sp-enter-portfolio:hover {background:#bd0000;box-shadow:0 6px 22px #e5090940}
 .intro .sp-enter-portfolio:focus-visible {outline:2px solid var(--intro-ink);outline-offset:5px}
 @media(max-height:540px){.intro .sp-enter-portfolio{top:82%;min-height:40px;padding-block:8px}}
+
+/* Bold, two-tone introduction typography drawn from the main DESIGNER hero. */
+.intro div:has(> p[aria-label="Portfolio"]) {font-size:clamp(40px,12.2vw,206px)!important}
+.intro p[aria-label="Portfolio"] {justify-content:center;letter-spacing:-.045em;line-height:.86}
+.intro p[aria-label="Portfolio"] > span {font-weight:700!important;letter-spacing:-.045em}
+.intro p[aria-label="Portfolio"] > span:nth-child(2) > span[aria-hidden="true"] {color:#e50909}
+.intro p[aria-label="Portfolio"] > span > span.absolute.block,
+.intro p[aria-label="Portfolio"] > span > span[aria-hidden="true"] > span.absolute.block {display:none!important}
+.intro p[aria-label="Portfolio"] > span:nth-child(2) > span[class~="top-full"] {color:var(--intro-ink);margin-top:.2em}
+.intro .sp-enter-portfolio {top:72%;padding-inline:24px;min-height:48px;letter-spacing:.015em}
+@media(max-width:640px){.intro div:has(>p[aria-label="Portfolio"]){font-size:11.2vw!important}.intro .sp-enter-portfolio{top:69%;font-size:13px}}
+@media(max-height:540px){.intro .sp-enter-portfolio{top:80%;min-height:40px;padding-block:8px}}

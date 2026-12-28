@@ -1390,7 +1390,10 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
         observer.observe(document.body, { childList: true });
         var main = document.querySelector("main");
         if (main) observer.observe(main, { childList: true });
-        window.setTimeout(function () { observer.disconnect(); }, 12000);
+        window.setTimeout(function retireObserver() {
+          if (document.querySelector(".intro")) window.setTimeout(retireObserver, 2000);
+          else observer.disconnect();
+        }, 12000);
       }
     }, 180);
   }

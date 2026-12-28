@@ -1313,12 +1313,46 @@
     window.setTimeout(scheduleStrings, 400);
   }
 
+
+  // Replace the second branding article visually, leaving the original React nodes intact.
+  function mountStickerLab(){
+    var oldIntro=document.querySelector("#capsibug");
+    if(!oldIntro)return;
+    var article=oldIntro.closest("article");
+    if(!article||article.querySelector(".sp-sticker-lab"))return;
+    var lab=document.createElement("section");
+    lab.id="sticker-lab";
+    lab.className="sp-sticker-lab";
+    lab.setAttribute("aria-label","Spikey Studio — Sticker Lab interactive branding");
+    lab.innerHTML="<div class=\"header\"><p class=\"eyebrow\"><b>02</b> / BRANDING</p><h2>Sticker Lab</h2><p class=\"hint\"><span aria-hidden=\"true\">✥</span> Drag the stickers</p></div>\n<div class=\"stage\" aria-label=\"Interactive sticker playground\">\n<button class=\"sticker logo\" aria-label=\"Spikey Studio logo sticker, drag or use arrow keys\" style=\"--sprite-x:0%;--sprite-y:0%\"><span class=\"sprite\"></span></button>\n<button class=\"sticker happy\" aria-label=\"Happy ghost sticker, drag or use arrow keys\" style=\"--sprite-x:50%;--sprite-y:0%\"><span class=\"sprite\"></span></button>\n<button class=\"sticker thinking\" aria-label=\"Thinking ghost sticker, drag or use arrow keys\" style=\"--sprite-x:100%;--sprite-y:0%\"><span class=\"sprite\"></span></button>\n<button class=\"sticker artist\" aria-label=\"Artist ghost sticker, drag or use arrow keys\" style=\"--sprite-x:50%;--sprite-y:100%\"><span class=\"sprite\"></span></button>\n<button class=\"sticker wink\" aria-label=\"Winking ghost sticker, drag or use arrow keys\" style=\"--sprite-x:0%;--sprite-y:100%\"><span class=\"sprite\"></span></button>\n</div><div class=\"controls\"><button type=\"button\" class=\"sp-sticker-reset\">↺ Reset</button></div>";
+    article.classList.add("sp-sticker-adapted");
+    article.appendChild(lab);
+    
+const stage=lab.querySelector('.stage'), stickers=[...stage.querySelectorAll('.sticker')];let z=5;
+for(const s of stickers){let x=0,y=0,startX=0,startY=0,oldX=0,oldY=0,active=null;
+ const update=()=>{s.style.setProperty('--dx',x+'px');s.style.setProperty('--dy',y+'px')};
+ const confine=()=>{const b=stage.getBoundingClientRect(),a=s.getBoundingClientRect(),margin=30; if(a.right<b.left+margin)x+=b.left+margin-a.right;if(a.left>b.right-margin)x-=a.left-b.right+margin;if(a.bottom<b.top+margin)y+=b.top+margin-a.bottom;if(a.top>b.bottom-margin)y-=a.top-b.bottom+margin;update()};
+ s.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=e.pointerId;startX=e.clientX;startY=e.clientY;oldX=x;oldY=y;s.style.zIndex=++z;s.classList.add('dragging');s.setPointerCapture(active);e.preventDefault();});
+ s.addEventListener('pointermove',e=>{if(e.pointerId!==active)return;x=oldX+e.clientX-startX;y=oldY+e.clientY-startY;update();confine()});
+ function end(e){if(e.pointerId!==active)return;active=null;s.classList.remove('dragging')};s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);s.addEventListener('lostpointercapture',end);
+ s.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const step=e.shiftKey?20:8;x+=d[0]*step;y+=d[1]*step;update();confine();s.style.zIndex=++z;});
+ s.reset=()=>{x=0;y=0;update();s.style.removeProperty('z-index');s.classList.remove('dragging')};
+}
+lab.querySelector('.sp-sticker-reset').addEventListener('click',()=>{stickers.forEach(s=>s.reset());z=5});
+window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
+
+    if(location.hash==="#capsibug"||location.hash==="#sticker-lab"){
+      window.setTimeout(function(){if(location.hash==="#capsibug"||location.hash==="#sticker-lab")lab.scrollIntoView({block:"start",behavior:"instant"});},1100);
+    }
+  }
+
   function init() {
     window.addEventListener("resize",mountJourneyPen,{passive:true});
     function mountAll() {
       mountFooterNote();
       mountCapsitechFilmstrip();
       mountSpikeyBranding();
+      mountStickerLab();
       mountServicesSection();
       mountSocialRail();
       mountScrollRail();

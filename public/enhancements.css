@@ -1166,3 +1166,53 @@ html.spikey-dark .intro .sp-enter-portfolio {border-color:#151411;box-shadow:0 0
 @media(max-width:640px){.intro .sp-enter-portfolio{top:calc(50% + 108px)}.intro .sp-welcome-year{top:-24px;left:2%}.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child{gap:10px;font-size:9px;grid-template-columns:auto minmax(24px,1fr) auto}}
 @media(max-height:560px){.intro .sp-enter-portfolio{top:75%}}
 @media(prefers-reduced-motion:reduce){.intro[aria-label="Loading portfolio"] > .bg-white > div:last-child > div:last-child::after{animation:none}}
+
+/* Journey cards: a lightweight artboard treatment, matched to the hero grid.
+   Apply to both the four desktop milestones and the mobile switching card. */
+#journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1]/90"]) {
+  --journey-card-paper:#fff;
+  --journey-card-grid:#14141406;
+  --journey-card-border:#17171765;
+  --journey-card-edge:#17171713;
+  --journey-card-accent:#d40201;
+  background-color:var(--journey-card-paper)!important;
+  background-image:linear-gradient(var(--journey-card-grid) 1px,transparent 1px),linear-gradient(90deg,var(--journey-card-grid) 1px,transparent 1px)!important;
+  background-size:24px 24px!important;
+  border:1px solid var(--journey-card-border)!important;
+  border-radius:6px!important;
+  box-shadow:3px 4px 0 var(--journey-card-edge)!important;
+  color:var(--spikey-ink)!important;
+  backdrop-filter:none!important;
+}
+html.spikey-dark #journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1]/90"]){
+  --journey-card-paper:#171717;
+  --journey-card-grid:#ffffff08;
+  --journey-card-border:#ffffff50;
+  --journey-card-edge:#0007;
+  --journey-card-accent:#ff5a57;
+  background-color:var(--journey-card-paper)!important;
+  border-color:var(--journey-card-border)!important;
+}
+#journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1]/90"]) > span[aria-hidden="true"]{
+  inset:0 auto 0 0!important;width:3px!important;background:var(--journey-card-accent)!important;border-radius:4px 0 0 4px!important
+}
+#journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1]/90"]) span.tabular.font-display{
+  color:var(--journey-card-accent)!important;align-self:start;
+  padding-right:clamp(8px,1vw,15px);border-right:1px solid var(--journey-card-border);
+  letter-spacing:-.045em;
+}
+#journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1]/90"]) p[class*="text-ink/90"]{
+  color:var(--spikey-ink)!important;line-height:1.46!important;
+}
+#journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1]/90"]) li[class~="bg-paper-2"]{
+  background:var(--journey-card-paper)!important;
+  border:1px solid var(--journey-card-border)!important;
+  border-radius:4px!important;
+  font-family:var(--font-jetbrains,ui-monospace,monospace)!important;
+  color:var(--spikey-ink)!important;
+  letter-spacing:.035em!important;
+}
+@media(max-width:640px){
+  #journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1]/90"]) span.tabular.font-display{padding-right:7px}
+  #journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1]/90"]) li[class~="bg-paper-2"]{padding-inline:6px}
+}

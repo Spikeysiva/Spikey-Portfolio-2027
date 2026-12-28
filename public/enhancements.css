@@ -479,3 +479,7 @@ html.spikey-dark .sp-tool-badge {border-color:#ffffff75}
 @media(min-width:768px){.sp-branding-adapted .sp-expression-grid {grid-template-columns:repeat(7,minmax(0,1fr));}}
 .sp-branding-adapted .sp-ghost-pose-single {display:block;position:relative;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#faf6ed}
 .sp-branding-adapted .sp-ghost-pose-single img {position:absolute;width:333.913%!important;height:222.609%!important;max-width:none!important;left:-22.174%;top:-11.956%;object-fit:fill!important}
+
+/* Keep the original oversized headline inside its column and clear of the ruler. */
+.sp-branding-adapted #krotox p[aria-hidden="true"][class*="tracking-[-0.01em]"] {font-size:clamp(3rem,8.5vw,9rem)!important;max-width:100%;}
+@media(min-width:768px){.sp-branding-adapted #krotox .md\:text-left {min-width:0;padding-right:clamp(12px,3vw,44px);}}

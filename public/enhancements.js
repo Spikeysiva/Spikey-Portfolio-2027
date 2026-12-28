@@ -313,6 +313,51 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeMarquee);
   }
 
+  // Reinterpret the Journey's animated SVG road as flexible designer measuring
+  // tape. Retain the original reveal mask, waypoint locations and animation.
+  function mountJourneyRuler(){
+    var journey=document.getElementById("journey");
+    if(!journey)return;
+    var NS="http://www.w3.org/2000/svg";
+    function shape(tag,attrs){
+      var el=document.createElementNS(NS,tag);
+      Object.keys(attrs).forEach(function(key){el.setAttribute(key,String(attrs[key]));});
+      return el;
+    }
+    journey.querySelectorAll("svg").forEach(function(svg){
+      var mask=svg.querySelector("defs mask path"),body=svg.querySelector("g[mask]");
+      if(!mask||!body||body.querySelector(".sp-journey-ruler-marks"))return;
+      var paths=Array.from(body.children).filter(function(el){return el.tagName.toLowerCase()==="path";});
+      if(paths.length!==5||!paths[1].hasAttribute("d"))return;
+      var geometry=paths[1],total;
+      try{total=geometry.getTotalLength();}catch(_){return;}
+      if(!Number.isFinite(total)||total<=0)return;
+      var mobile=(svg.viewBox.baseVal.width<500);
+      svg.classList.add("sp-journey-ruler");if(mobile)svg.classList.add("sp-journey-ruler--mobile");
+      var group=shape("g",{"class":"sp-journey-ruler-marks","aria-hidden":"true"});
+      var n=mobile?50:100,edge=mobile?14:31;
+      for(var i=0;i<=n;i++){
+        var length=total*i/n,p=geometry.getPointAtLength(length);
+        var before=geometry.getPointAtLength(Math.max(0,length-1)),after=geometry.getPointAtLength(Math.min(total,length+1));
+        var dx=after.x-before.x,dy=after.y-before.y,mag=Math.hypot(dx,dy)||1;
+        var nx=-dy/mag,ny=dx/mag;
+        var pct=Math.round(i/n*100),major=pct%10===0,mid=pct%5===0;
+        var inner=edge-(major?(mobile?11:25):mid?(mobile?8:17):(mobile?4.5:10));
+        group.appendChild(shape("line",{
+          x1:p.x+nx*edge,y1:p.y+ny*edge,x2:p.x+nx*inner,y2:p.y+ny*inner,
+          "class":major?"sp-ruler-tick sp-ruler-tick--major":"sp-ruler-tick",
+          "stroke-width":major?(mobile?1.25:2.4):(mobile?.65:1.35)
+        }));
+        if(major){
+          var offset=mobile?6.2:12;
+          var txt=shape("text",{x:p.x-nx*offset,y:p.y-ny*offset,"class":"sp-ruler-number","font-size":mobile?6.6:14,"text-anchor":"middle","dominant-baseline":"central"});
+          txt.textContent=pct+"%";group.appendChild(txt);
+        }
+      }
+      body.appendChild(group);
+    });
+  }
+
   // A vector drawing tool: the red nib follows the scroll progress along
   // a Bezier path, with real section anchors and keyboard navigation.
   function mountScrollRail() {
@@ -617,10 +662,12 @@
   }
 
   function init() {
+    window.addEventListener("resize",mountJourneyRuler,{passive:true});
     function mountAll() {
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();
+      mountJourneyRuler();
       mountToolOrbit();
       mountKineticTitle();
       mountAvailabilityBadge();

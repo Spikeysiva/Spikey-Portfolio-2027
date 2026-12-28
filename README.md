@@ -51,3 +51,5 @@ The Cursor Text and Tech Text-inspired heading inspection effects have been remo
 The portrait stage is lowered by a responsive 14–28 pixels and the original decorative rings are hidden. The 11 badges use recognisable brand colours at full opacity with depth conveyed by scale and layering. Dark-mode surfaces and contrast are corrected in the Journey, status, project, contact and print sections; the print gallery and inspection dialog now follow both themes. Designed app mockups retain their intentionally light artwork presentation.
 
 The desktop scroll indicator is now an interactive Bézier pen-tool navigator. A red nib and drawn path display page progress, with anchor points for Home, Journey, Work, Print and Contact, a live percentage on hover/focus, and keyboard scrolling.
+
+The winding path in the Journey section is now styled as a flexible measuring ruler, with graduated ticks, percentage labels, red major marks and theme-aware surfaces. Its existing scroll-linked reveal, traveling marker and milestone pins remain in place. The right-side Bézier navigator is unchanged.

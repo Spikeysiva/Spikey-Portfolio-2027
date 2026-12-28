@@ -254,6 +254,18 @@
   display: block;
 }
 
+/* Journey's flexible measuring ruler. The animated original mask remains intact. */
+#journey .sp-journey-ruler > g[mask] > path:nth-of-type(1) {stroke:var(--spikey-ink,#0e0e0d);opacity:.11}
+#journey .sp-journey-ruler > g[mask] > path:nth-of-type(2) {stroke:var(--spikey-muted,#62615a);stroke-width:75;stroke-opacity:.8}
+#journey .sp-journey-ruler--mobile > g[mask] > path:nth-of-type(2) {stroke-width:36.5}
+#journey .sp-journey-ruler > g[mask] > path:nth-of-type(3),
+#journey .sp-journey-ruler > g[mask] > path:nth-of-type(4) {stroke:var(--spikey-surface,#f6f5f1)}
+#journey .sp-journey-ruler > g[mask] > path:nth-of-type(5) {display:none}
+#journey .sp-ruler-tick {stroke:var(--spikey-muted,#62615a);fill:none;stroke-linecap:square;opacity:.94}
+#journey .sp-ruler-tick--major {stroke:var(--spikey-signal,#d40201);opacity:1}
+#journey .sp-ruler-number {fill:var(--spikey-ink,#0e0e0d);stroke:none;font-family:var(--font-mono-ui,ui-monospace,monospace);font-weight:600;font-variant-numeric:tabular-nums}
+#journey .sp-journey-ruler-marks {pointer-events:none}
+
 /* ---- 3. Bezier pen-tool scroll navigator ---- */
 .sp-scroll-rail {
   position:fixed;right:8px;top:50%;transform:translateY(-50%);

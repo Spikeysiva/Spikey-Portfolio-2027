@@ -816,7 +816,7 @@
       ["Krotox is a game engine for creators. Its mascot, Kroxi, lives inside the O of the wordmark — so the logo still reads as Krotox when the character is all you see.","Spikey Studio is a personal creative brand. Its curious ghost mascot peeks over a custom red wordmark, with a sweeping K that ends in a vector anchor."],
       ["Kroxi","Spikey"],
       ["Digital creature","Creative ghost"],
-      ["Facial expression inspired by the Toothless character","Mascot inspiration — playful ghost stickers"],
+      ["Facial expression inspired by the Toothless character","Spikey in offline mode"],
       ["logo final ↑","logo final ↑"]
     ].forEach(function(pair){replaceText(pair[0],pair[1]);});
     function swap(img,file,alt,width,height){
@@ -854,12 +854,17 @@
       }
     }
     swap(bySource("/work/krotox-brand/sheet.webp"),"ghost-wordmark.webp","Selected Spikey Studio wordmark and mascot",1536,1024);
-    swap(bySource("/work/krotox-brand/merch.webp"),"brand-applications.webp","Spikey Studio merchandise and stationery concept mockups",1440,960);
+    var merch=bySource("/work/krotox-brand/merch.webp");
+    if(merch){
+      var merchBlock=merch.parentElement.parentElement;
+      merchBlock.style.setProperty("display","none","important");
+      merchBlock.setAttribute("aria-hidden","true");
+    }
     var picture=article.querySelector('picture source[srcset="/work/krotox-brand/dragon-look.webp"]');
-    if(picture)picture.srcset=root+"headphone-ghost.webp";
+    if(picture)picture.srcset=root+"offline-ghost.webp";
     var ghost=bySource("/work/krotox-brand/dragon-look.gif");
     if(ghost){
-      swap(ghost,"headphone-ghost.webp","Headphone ghost sticker supplied by the designer",736,1104);
+      swap(ghost,"offline-ghost.webp","Spikey ghost wearing red headphones and holding a coffee mug in offline mode",1024,1024);
       ghost.parentElement.classList.add("sp-ghost-reference");
     }
     // Seven illustrated sticker expressions in the original gallery.

@@ -1060,7 +1060,7 @@ html.spikey-dark #work .sp-branding-adapted #krotox > span:first-child {color:#e
 html.spikey-dark #work .sp-branding-adapted #krotox > span:nth-child(2) {border-color:#e5090966!important;box-shadow:0 0 24px #e5090933!important}
 
 /* Hero: give the G breathing room without separating the portrait from its orbit. */
-#top div[class~="-mt-[9vw]"] {margin-top:0!important;padding-top:clamp(32px,4vw,56px)!important}
+#top div[class~="-mt-[9vw]"] {margin-top:0!important;padding-top:clamp(2px,.4vw,8px)!important}
 @media(max-width:767px){#top div[class~="-mt-[9vw]"] {margin-top:-1vw!important;padding-top:12px!important}}
 #top div.relative:has(>img[src*="portrait-cut/"]) {opacity:1!important;clip-path:none!important;transform:none!important}
 #top div.relative:has(>img[src*="portrait-cut/"]) img {filter:drop-shadow(0 18px 25px #0e0e0d20)}

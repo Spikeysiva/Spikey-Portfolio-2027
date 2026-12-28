@@ -948,3 +948,17 @@ html.spikey-dark .sp-pin-reset {
 
 
 
+
+/* Compact standalone wordmark on the original black grid. */
+.sp-branding-adapted #krotox {min-height:min(78svh,690px)!important;padding-block:clamp(56px,6vw,90px)!important;}
+.sp-branding-adapted .sp-final-logo-section {padding-block:clamp(24px,4vw,60px)!important;}
+.sp-branding-adapted .sp-final-logo-section > div {opacity:1!important;transform:none!important;width:min(88vw,900px)!important;}
+.sp-branding-adapted .sp-final-logo-section img[alt="Spikey Studio final logo"] {display:block;background:transparent!important;border-radius:0;max-width:860px;width:100%;height:auto;max-height:none;object-fit:contain;}
+.sp-branding-adapted .sp-final-logo-section > p {opacity:1!important;margin-top:12px;}
+.sp-branding-adapted .sp-final-logo-section {isolation:isolate;--logo-rx:0deg;--logo-ry:0deg;--logo-x:0px;--logo-y:0px;--logo-glow-x:50%;--logo-glow-y:50%;}
+.sp-branding-adapted .sp-final-logo-section::before {content:"";position:absolute;pointer-events:none;inset:0;z-index:0;background:radial-gradient(ellipse 36% 65% at var(--logo-glow-x) var(--logo-glow-y),#e5090925,transparent 80%);opacity:0;transition:opacity .45s ease;}
+.sp-branding-adapted .sp-final-logo-section.sp-logo-active::before {opacity:1}
+.sp-branding-adapted .sp-final-logo-section > div {z-index:1;perspective:1100px}
+.sp-branding-adapted .sp-final-logo-section img[alt="Spikey Studio final logo"] {transform:translate3d(var(--logo-x),var(--logo-y),0) rotateX(var(--logo-rx)) rotateY(var(--logo-ry));transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .35s ease;transform-origin:center;filter:drop-shadow(0 0 0 transparent);}
+.sp-branding-adapted .sp-final-logo-section.sp-logo-active img[alt="Spikey Studio final logo"] {transform:translate3d(var(--logo-x),var(--logo-y),0) rotateX(var(--logo-rx)) rotateY(var(--logo-ry)) scale(1.025);filter:drop-shadow(0 10px 22px #e5090933)}
+@media(prefers-reduced-motion:reduce){.sp-branding-adapted .sp-final-logo-section img[alt="Spikey Studio final logo"] {transform:none!important;transition:none!important;filter:none!important}.sp-branding-adapted .sp-final-logo-section::before{display:none}}

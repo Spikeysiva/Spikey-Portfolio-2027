@@ -840,7 +840,43 @@
       if(frame.nextElementSibling)frame.nextElementSibling.classList.add("sp-tv-feet");
       swap(screen,"ghost-wordmark.webp","Spikey Studio",1536,1024);
     }
-    swap(bySource("/work/krotox-brand/wordmark.webp"),"ghost-wordmark.webp","Spikey Studio final logo",1536,1024);
+    var finalLogo=bySource("/work/krotox-brand/wordmark.webp");
+    if(finalLogo){
+      var logoStage=finalLogo.parentElement.parentElement;
+      logoStage.classList.add("sp-final-logo-section");
+      swap(finalLogo,"ghost-wordmark-transparent.webp","Spikey Studio final logo",1536,1024);
+      // Responsive magnetic artwork: restrained depth and light, no scroll hijacking.
+      if(!logoStage.dataset.spInteractive){
+        logoStage.dataset.spInteractive="true";
+        var resetLogo=function(){
+          logoStage.classList.remove("sp-logo-active");
+          logoStage.style.setProperty("--logo-rx","0deg");
+          logoStage.style.setProperty("--logo-ry","0deg");
+          logoStage.style.setProperty("--logo-x","0px");
+          logoStage.style.setProperty("--logo-y","0px");
+        };
+        logoStage.addEventListener("pointermove",function(event){
+          if(event.pointerType==="touch"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+          var b=logoStage.getBoundingClientRect();
+          var x=Math.max(-1,Math.min(1,((event.clientX-b.left)/b.width-.5)*2));
+          var y=Math.max(-1,Math.min(1,((event.clientY-b.top)/b.height-.5)*2));
+          logoStage.classList.add("sp-logo-active");
+          logoStage.style.setProperty("--logo-rx",(-y*5)+"deg");
+          logoStage.style.setProperty("--logo-ry",(x*7)+"deg");
+          logoStage.style.setProperty("--logo-x",(x*12)+"px");
+          logoStage.style.setProperty("--logo-y",(y*9)+"px");
+          logoStage.style.setProperty("--logo-glow-x",((x+1)*50)+"%");
+          logoStage.style.setProperty("--logo-glow-y",((y+1)*50)+"%");
+        },{passive:true});
+        logoStage.addEventListener("pointerleave",resetLogo,{passive:true});
+        logoStage.addEventListener("pointercancel",resetLogo,{passive:true});
+        logoStage.addEventListener("pointerdown",function(event){
+          if(event.pointerType!=="touch"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+          logoStage.classList.add("sp-logo-active");
+          window.setTimeout(resetLogo,500);
+        },{passive:true});
+      }
+    }
     var sketch=bySource("/work/krotox-brand/sketch.webp");
     if(sketch){
       var concept=sketch.closest("figure");

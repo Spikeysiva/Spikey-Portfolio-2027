@@ -1013,3 +1013,51 @@ html.spikey-dark .sp-sticker-lab{--paper:#101010;--ink:#f8f4ec;--muted:#aaa7a0;-
 @media(prefers-reduced-motion:reduce){.sp-sticker-lab .sticker,.sp-sticker-lab .sprite{transition:none!important}}
 .sp-sticker-lab h2 {color:var(--red);word-spacing:.12em;letter-spacing:-.035em}
 @media(min-width:651px){.sp-sticker-lab .sticker.logo{width:min(55vw,650px)}.sp-sticker-lab .sticker.wink{--x:86%}}
+
+/* Branding 01 and Sticker Lab share the site theme and the same grid rhythm. */
+html #work .sp-branding-adapted {
+  --brand-paper:#faf6ed;--brand-grid:#ac9d8a20;--brand-ink:#171513;--brand-muted:#655e57;
+}
+html.spikey-dark #work .sp-branding-adapted {
+  --brand-paper:#101010;--brand-grid:#ffffff0c;--brand-ink:#f8f4ec;--brand-muted:#aaa7a0;
+}
+html #work .sp-branding-adapted > .grid-dark {
+  background-color:var(--brand-paper)!important;
+  background-image:linear-gradient(var(--brand-grid) 1px,transparent 1px),linear-gradient(90deg,var(--brand-grid) 1px,transparent 1px)!important;
+  background-size:43px 43px!important;
+}
+html #work .sp-branding-adapted #krotox {color:var(--brand-ink)!important}
+html:not(.spikey-dark) #work .sp-branding-adapted #krotox [class~="text-white"],
+html:not(.spikey-dark) #work .sp-branding-adapted #krotox [class~="text-white/85"] {color:var(--brand-ink)!important}
+html:not(.spikey-dark) #work .sp-branding-adapted #krotox [class~="text-white/45"],
+html:not(.spikey-dark) #work .sp-branding-adapted #krotox [class~="text-white/60"],
+html:not(.spikey-dark) #work .sp-branding-adapted #krotox [class~="text-white/70"] {color:var(--brand-muted)!important}
+html:not(.spikey-dark) #work .sp-branding-adapted #krotox p[aria-hidden="true"][class*="tracking-[-0.01em]"] {
+  color:#e50909!important;text-shadow:0 0 18px #e5090915!important;
+}
+html:not(.spikey-dark) #work .sp-branding-adapted .sp-design-frame {
+  background:#fffdf9!important;border-color:#b8b0a4!important;
+  box-shadow:0 16px 32px #30271b29,0 0 36px #e5090915!important;
+}
+html:not(.spikey-dark) #work .sp-branding-adapted .sp-design-toolbar {color:#655e57}
+html:not(.spikey-dark) #work .sp-branding-adapted .sp-design-toolbar::after {color:#655e57}
+html #work .sp-branding-adapted .sp-final-logo-section > p {color:var(--brand-muted)!important}
+html:not(.spikey-dark) #work .sp-branding-adapted .torn.paper-grain {
+  --color-ink:#171513;--color-ink-2:#655e57;--color-ink-3:#655e57;color:var(--brand-ink)!important;
+}
+html:not(.spikey-dark) #work .sp-branding-adapted .torn.paper-grain .grid-dark.bg-black {
+  background:#fffdf9!important;color:var(--brand-ink)!important;border:1px solid #20202020;
+}
+html:not(.spikey-dark) #work .sp-branding-adapted .torn.paper-grain [class~="text-white/90"] {color:var(--brand-ink)!important}
+/* Re-tint just the transparent logo's white STUDIO letters for light mode. */
+html:not(.spikey-dark) #work .sp-branding-adapted .sp-final-logo-section > div::after {
+  content:"";position:absolute;inset:0;margin:auto;width:min(100%,860px);height:100%;pointer-events:none;
+  background:url('/work/spikey-studio/ghost-wordmark-transparent.webp') center/100% 100% no-repeat;
+  clip-path:inset(83.5% 40% 8.5% 24.5%);filter:brightness(0);
+  transform:translate3d(var(--logo-x),var(--logo-y),0) rotateX(var(--logo-rx)) rotateY(var(--logo-ry));
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+html:not(.spikey-dark) #work .sp-branding-adapted .sp-final-logo-section.sp-logo-active > div::after {
+  transform:translate3d(var(--logo-x),var(--logo-y),0) rotateX(var(--logo-rx)) rotateY(var(--logo-ry)) scale(1.025);
+}
+@media(prefers-reduced-motion:reduce){html:not(.spikey-dark) #work .sp-branding-adapted .sp-final-logo-section > div::after{transform:none!important;transition:none!important}}

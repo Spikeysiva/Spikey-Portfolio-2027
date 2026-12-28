@@ -313,9 +313,9 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeMarquee);
   }
 
-  // Reinterpret the Journey's animated SVG road as flexible designer measuring
-  // tape. Retain the original reveal mask, waypoint locations and animation.
-  function mountJourneyRuler(){
+  // Turn the original winding Journey geometry into a vector-editor path.
+  // Existing scroll-driven masks, moving transforms and milestones are retained.
+  function mountJourneyPen(){
     var journey=document.getElementById("journey");
     if(!journey)return;
     var NS="http://www.w3.org/2000/svg";
@@ -326,40 +326,45 @@
     }
     journey.querySelectorAll("svg").forEach(function(svg){
       var mask=svg.querySelector("defs mask path"),body=svg.querySelector("g[mask]");
-      if(!mask||!body||body.querySelector(".sp-journey-ruler-marks"))return;
+      if(!mask||!body||svg.classList.contains("sp-journey-pen"))return;
       var paths=Array.from(body.children).filter(function(el){return el.tagName.toLowerCase()==="path";});
       if(paths.length!==5||!paths[1].hasAttribute("d"))return;
-      var geometry=paths[1],total;
-      try{total=geometry.getTotalLength();}catch(_){return;}
-      if(!Number.isFinite(total)||total<=0)return;
-      var mobile=(svg.viewBox.baseVal.width<500);
-      svg.classList.add("sp-journey-ruler");if(mobile)svg.classList.add("sp-journey-ruler--mobile");
-      var group=shape("g",{"class":"sp-journey-ruler-marks","aria-hidden":"true"});
-      var n=mobile?50:100,edge=mobile?14:31;
-      for(var i=0;i<=n;i++){
-        var length=total*i/n,p=geometry.getPointAtLength(length);
-        var before=geometry.getPointAtLength(Math.max(0,length-1)),after=geometry.getPointAtLength(Math.min(total,length+1));
-        var dx=after.x-before.x,dy=after.y-before.y,mag=Math.hypot(dx,dy)||1;
-        var nx=-dy/mag,ny=dx/mag;
-        var pct=Math.round(i/n*100),major=pct%10===0,mid=pct%5===0;
-        var inner=edge-(major?(mobile?11:25):mid?(mobile?8:17):(mobile?4.5:10));
-        group.appendChild(shape("line",{
-          x1:p.x+nx*edge,y1:p.y+ny*edge,x2:p.x+nx*inner,y2:p.y+ny*inner,
-          "class":major?"sp-ruler-tick sp-ruler-tick--major":"sp-ruler-tick",
-          "stroke-width":major?(mobile?1.25:2.4):(mobile?.65:1.35)
-        }));
-        if(major){
-          var offset=mobile?6.2:12;
-          var txt=shape("text",{x:p.x-nx*offset,y:p.y-ny*offset,"class":"sp-ruler-number","font-size":mobile?6.6:14,"text-anchor":"middle","dominant-baseline":"central"});
-          txt.textContent=pct+"%";group.appendChild(txt);
+      var d=paths[1].getAttribute("d"),mobile=svg.viewBox.baseVal.width<500;
+      svg.classList.add("sp-journey-pen");if(mobile)svg.classList.add("sp-journey-pen--mobile");
+      // Undrawn path and (real) control-point tangents, not decorative circles.
+      var guides=shape("g",{"class":"sp-journey-pen-guides","aria-hidden":"true"});
+      guides.appendChild(shape("path",{d:d,"class":"sp-journey-pen-base","stroke-width":mobile?1.2:2.1,"stroke-dasharray":mobile?"4 5":"9 10"}));
+      var nodes=shape("g",{"class":"sp-journey-pen-nodes","aria-hidden":"true"});
+      var commands=Array.from(d.matchAll(/([MC])([^MC]+)/g)).map(function(m){return {type:m[1],v:(m[2].match(/-?\d+(?:\.\d+)?/g)||[]).map(Number)};});
+      var half=mobile?3:6,handle=mobile?17:48;
+      commands.forEach(function(c,i){
+        if(i===0||c.type!=="C") return;
+        var v=c.v,x=v[4],y=v[5],incomingX=v[2],incomingY=v[3];
+        if(!Number.isFinite(x)||!Number.isFinite(y))return;
+        var dx=x-incomingX,dy=y-incomingY,mag=Math.hypot(dx,dy)||1;
+        var ux=dx/mag,uy=dy/mag;
+        if(i<commands.length-1){
+          nodes.appendChild(shape("line",{x1:x-ux*handle,y1:y-uy*handle,x2:x+ux*handle,y2:y+uy*handle,"class":"sp-journey-pen-handle","stroke-width":mobile?.8:1.4}));
+          [-1,1].forEach(function(dir){nodes.appendChild(shape("circle",{cx:x+ux*handle*dir,cy:y+uy*handle*dir,r:mobile?1.8:3.4,"class":"sp-journey-pen-grip","stroke-width":mobile?.8:1.4}));});
         }
+        nodes.appendChild(shape("rect",{x:x-half,y:y-half,width:half*2,height:half*2,rx:mobile?.5:1,"class":"sp-journey-pen-node","stroke-width":mobile?1:2}));
+      });
+      svg.insertBefore(guides,body);
+      svg.insertBefore(nodes,body.nextSibling);
+      // Reuse the animated moving group so the tip tracks the existing reveal.
+      var mover=Array.from(svg.children).find(function(el){return el.tagName.toLowerCase()==="g"&&el.querySelector(':scope > circle.animate-ping');});
+      if(mover){
+        mover.classList.add("sp-journey-pen-mover");
+        var nib=shape("g",{"class":"sp-journey-nib","transform":mobile?"scale(.5)":"scale(1)"});
+        nib.appendChild(shape("path",{d:"M-10 -37H10L15 -22 0 0 -15 -22Z","class":"sp-journey-nib-body","stroke-width":2.2,"stroke-linejoin":"round"}));
+        nib.appendChild(shape("path",{d:"M0 0V-20M-10 -31H10","class":"sp-journey-nib-detail","stroke-width":2.2,"stroke-linecap":"round"}));
+        nib.appendChild(shape("circle",{cx:0,cy:-21,r:3.6,"class":"sp-journey-nib-hole"}));
+        mover.appendChild(nib);
       }
-      body.appendChild(group);
     });
   }
 
-  // A vector drawing tool: the red nib follows the scroll progress along
-  // a Bezier path, with real section anchors and keyboard navigation.
+  // One page-progress rail; two designer-themed skins with a direct toggle.
   function mountScrollRail() {
     if (document.querySelector(".sp-scroll-rail")) return;
     var rail=document.createElement("div");
@@ -371,15 +376,38 @@
     track.setAttribute("aria-label","Page scroll progress");
     track.setAttribute("aria-orientation","vertical");
     track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");
-    track.title="Click the path or use arrow keys to scroll";
-    var pathData="M24 8 C43 38 41 63 24 89 S6 140 24 170 S42 221 24 251 S6 303 24 332";
-    track.innerHTML='<svg viewBox="0 0 48 340" preserveAspectRatio="none" aria-hidden="true"><path class="sp-rail-base" d="'+pathData+'"/><path class="sp-rail-progress" pathLength="1" d="'+pathData+'"/></svg>';
-    var path=track.querySelector(".sp-rail-base"),progress=track.querySelector(".sp-rail-progress");
+    track.title="Click the scale or use arrow keys to scroll";
+    var pathData="M34 8 V332",ticks="",regMarks="";
+    for(var i=0;i<=50;i++){
+      var y=8+324*i/50,major=i%5===0,mid=i%5!==0&&i%2===0;
+      ticks+='<line class="sp-rail-tick'+(major?' sp-rail-tick--major':'')+'" x1="'+(major?21:mid?26:29)+'" x2="34" y1="'+y+'" y2="'+y+'"/>';
+      if(i%10===0){
+        ticks+='<text class="sp-rail-label" x="18" y="'+y+'" dominant-baseline="middle" text-anchor="end">'+i*2+'</text>';
+        regMarks+='<g class="sp-reg-target" transform="translate(34 '+y+')"><circle r="5.3"/><path d="M-8 0H8M0 -8V8"/></g>';
+      }
+    }
+    track.innerHTML='<svg viewBox="0 0 48 340" preserveAspectRatio="none" aria-hidden="true"><g class="sp-rail-ruler"><rect class="sp-rail-tape" x="2" y="0" width="36" height="340" rx="5"/>'+ticks+'</g><g class="sp-rail-registration"><path class="sp-reg-crop" d="M12 0H2V12 M12 340H2V328 M45 15V0H38 M45 325V340H38"/><g class="sp-reg-swatches"><rect x="7" y="13" width="5" height="5" fill="#00aeef"/><rect x="7" y="20" width="5" height="5" fill="#ec008c"/><rect x="7" y="27" width="5" height="5" fill="#ffd400"/><rect x="7" y="34" width="5" height="5" fill="var(--spikey-ink,#111)"/></g>'+regMarks+'</g><path class="sp-rail-base" d="'+pathData+'"/><path class="sp-rail-progress" pathLength="1" d="'+pathData+'"/></svg>';
+    var progress=track.querySelector(".sp-rail-progress");
     var thumb=document.createElement("div");
     thumb.className="sp-scroll-rail__thumb";thumb.setAttribute("aria-hidden","true");
-    thumb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12l1 6-4 9-3 5-3-5-4-9 1-6Z" fill="currentColor" stroke="var(--spikey-paper,#fff)" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 20v-8" stroke="var(--spikey-paper,#fff)" stroke-width="1.3"/><circle cx="12" cy="10" r="2.1" fill="var(--spikey-paper,#fff)"/><path d="M6 6h12" stroke="var(--spikey-paper,#fff)" stroke-width="1"/></svg>';
+    thumb.innerHTML='<svg class="sp-rail-ruler-pointer" viewBox="0 0 36 20" aria-hidden="true"><path d="M1 10H32" stroke="currentColor" stroke-width="2.5"/><path d="M19 10 31 3 31 17Z" fill="currentColor" stroke="var(--spikey-paper,#fff)" stroke-width=".8"/></svg><svg class="sp-rail-registration-pointer" viewBox="0 0 28 28" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="#00aeef" stroke-width="1.7"/><circle cx="15" cy="13" r="9" fill="none" stroke="#ec008c" stroke-width="1.7"/><circle cx="14" cy="15" r="9" fill="none" stroke="#e6b900" stroke-width="1.7"/><circle cx="14" cy="14" r="7" fill="var(--spikey-paper,#fff)" stroke="currentColor" stroke-width="1.7"/><path d="M14 1V27M1 14H27" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.7" fill="currentColor"/></svg>';
     var number=document.createElement("span");number.className="sp-scroll-rail__percent";thumb.appendChild(number);
     rail.append(track,thumb);
+    var toggle=document.createElement("button");
+    toggle.type="button";toggle.className="sp-rail-switch";
+    toggle.innerHTML='<svg class="sp-rail-switch-ruler" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM8 6v5m4-5v3m4-3v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="sp-rail-switch-registration" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.6"/></svg><span class="sp-rail-anchor__label"></span>';
+    var skin="ruler";
+    try{if(localStorage.getItem("spikey-rail-style")==="registration")skin="registration";}catch(_){}
+    function setSkin(value){
+      skin=value;rail.dataset.style=skin;
+      var other=skin==="ruler"?"Print registration":"Ruler";
+      toggle.setAttribute("aria-label","Switch to "+other+" scroll indicator");
+      toggle.title="Switch to "+other;
+      toggle.querySelector("span").textContent=other;
+      try{localStorage.setItem("spikey-rail-style",skin);}catch(_){}
+    }
+    toggle.addEventListener("click",function(){setSkin(skin==="ruler"?"registration":"ruler");});
+    rail.appendChild(toggle);setSkin(skin);
     var anchors=[["top","Home"],["journey","Journey"],["work","Work"],["print","Print"],["contact","Contact"]].map(function(item){
       var b=document.createElement("button");b.type="button";b.className="sp-rail-anchor";
       b.setAttribute("aria-label","Go to "+item[1]);b.innerHTML='<span class="sp-rail-anchor__label">'+item[1]+'</span>';
@@ -388,21 +416,14 @@
       rail.appendChild(b);return rec;
     });
     document.body.appendChild(rail);
-    var ticking=false,totalLength=0;
+    var ticking=false;
     function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-window.innerHeight);}
     function clamp(r){return Math.min(1,Math.max(0,r));}
-    function pointAt(ratio){
-      var total=totalLength||(totalLength=path.getTotalLength()),y=8+324*clamp(ratio),lo=0,hi=total;
-      if(!total)return {x:24,y:y,length:ratio};
-      for(var i=0;i<14;i++){var mid=(lo+hi)/2;if(path.getPointAtLength(mid).y<y)lo=mid;else hi=mid;}
-      var length=(lo+hi)/2,p=path.getPointAtLength(length);
-      return {x:p.x,y:p.y,length:length/total};
-    }
-    function place(el,p){el.style.left=(p.x/48*100)+"%";el.style.top=(p.y/340*100)+"%";}
+    function place(el,ratio,x){el.style.left=(x/48*100)+"%";el.style.top=((8+324*clamp(ratio))/340*100)+"%";}
     function update(){
       if(!rail.offsetWidth){ticking=false;return;}
-      var maximum=maxScroll(),ratio=clamp(window.scrollY/maximum),pct=Math.round(ratio*100),p=pointAt(ratio);
-      place(thumb,p);progress.style.strokeDashoffset=String(1-p.length);
+      var maximum=maxScroll(),ratio=clamp(window.scrollY/maximum),pct=Math.round(ratio*100);
+      place(thumb,ratio,34);progress.style.strokeDashoffset=String(1-ratio);
       number.textContent=pct+"%";
       track.setAttribute("aria-valuenow",String(pct));track.setAttribute("aria-valuetext",pct+"% of page");
       var active=anchors[0];
@@ -410,7 +431,7 @@
         var section=document.getElementById(a.id);
         if(!section){a.element.hidden=true;return;}a.element.hidden=false;
         a.ratio=a.id==="top"?0:clamp((section.getBoundingClientRect().top+window.scrollY-75)/maximum);
-        place(a.element,pointAt(a.ratio));
+        place(a.element,a.ratio,44);
         if(a.ratio<=ratio+.003)active=a;
       });
       anchors.forEach(function(a){if(a===active)a.element.setAttribute("aria-current","location");else a.element.removeAttribute("aria-current");});
@@ -662,12 +683,12 @@
   }
 
   function init() {
-    window.addEventListener("resize",mountJourneyRuler,{passive:true});
+    window.addEventListener("resize",mountJourneyPen,{passive:true});
     function mountAll() {
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();
-      mountJourneyRuler();
+      mountJourneyPen();
       mountToolOrbit();
       mountKineticTitle();
       mountAvailabilityBadge();

@@ -392,7 +392,7 @@
     thumb.innerHTML='<svg class="sp-rail-ruler-pointer" viewBox="0 0 36 20" aria-hidden="true"><path d="M1 10H32" stroke="currentColor" stroke-width="2.5"/><path d="M19 10 31 3 31 17Z" fill="currentColor" stroke="var(--spikey-paper,#fff)" stroke-width=".8"/></svg>';
     var number=document.createElement("span");number.className="sp-scroll-rail__percent";thumb.appendChild(number);
     rail.append(track,thumb);
-    var anchors=[["top","Home"],["journey","Journey"],["work","Work"],["print","Print"],["contact","Contact"]].map(function(item){
+    var anchors=[["top","Home"],["journey","Journey"],["work","Work"],["play-store","Services"],["contact","Contact"]].map(function(item){
       var b=document.createElement("button");b.type="button";b.className="sp-rail-anchor";
       b.setAttribute("aria-label","Go to "+item[1]);b.innerHTML='<span class="sp-rail-anchor__label">'+item[1]+'</span>';
       var rec={element:b,id:item[0],name:item[1],ratio:0};
@@ -926,12 +926,364 @@
     footer.insertBefore(note,footer.lastElementChild);
   }
 
+  var PIN_SERVICES = [
+    { num: "01", title: "Logo Design", desc: "Distinctive wordmarks, monograms and mascot marks built to stay crisp from favicons to billboards.", img: "/work/spikey-studio/ghost-wordmark.webp", x: "41%", y: "3%", rot: "-4deg", pinX: "80%" },
+    { num: "02", title: "Brand Identity", desc: "Complete visual systems covering colour palettes, typography, guidelines and real-world brand applications.", img: "/work/brand-manuals/t/01.webp", x: "61%", y: "6%", rot: "3.5deg", pinX: "76%" },
+    { num: "03", title: "Business Card Design", desc: "Print-ready cards with thoughtful hierarchy, clean typography and finishing specs that leave a mark.", img: "/work/zylograf/t/01.webp", x: "80%", y: "2.5%", rot: "-3deg", pinX: "68%" },
+    { num: "04", title: "Brochures & Pamphlets", desc: "Structured bi-fold, tri-fold and campaign handouts designed for fast reading and high conversion.", img: "/work/izee-print/t/06.webp", x: "3.5%", y: "39%", rot: "3.8deg", pinX: "64%" },
+    { num: "05", title: "Catalog Design", desc: "Editorial product catalogs and lookbooks with consistent grids, clear pricing layouts and press-ready exports.", img: "/work/brand-manuals/t/03.webp", x: "27%", y: "35%", rot: "-3.2deg", pinX: "48%" },
+    { num: "06", title: "Video Editing", desc: "Sharp cuts, pacing, colour grading and sound polish for reels, promos, brand films and creator content.", img: "/work/gamewise/t/01.webp", x: "52%", y: "37%", rot: "2.8deg", pinX: "52%" },
+    { num: "07", title: "2D Animation", desc: "Expressive motion graphics, logo stings, title sequences and explainer visuals that bring brands to life.", img: "/work/spikey-studio/offline-ghost.webp", x: "77%", y: "34%", rot: "-4.2deg", pinX: "74%" },
+    { num: "08", title: "Illustration", desc: "Custom vector artwork, characters, stickers and editorial graphics tailored to your brand voice.", img: "/work/spikey-studio/headphone-ghost.webp", x: "7%", y: "69%", rot: "-3.6deg", pinX: "58%" },
+    { num: "09", title: "Packaging Design", desc: "Shelf-ready boxes, pouches and label systems crafted with accurate dielines and bold visual appeal.", img: "/work/natural-purely/t/01.webp", x: "31%", y: "67%", rot: "3.4deg", pinX: "46%" },
+    { num: "10", title: "Product Design", desc: "Clean marketplace listings, mockups and visual presentations engineered to showcase products clearly.", img: "/work/lumina/t/01.webp", x: "56%", y: "69%", rot: "-2.9deg", pinX: "56%" },
+    { num: "11", title: "Social Media Content", desc: "Scroll-stopping posts, carousels, ad creatives and campaign calendars tailored for consistent brand growth.", img: "/work/izee-social/t/01.webp", x: "79%", y: "66%", rot: "4.1deg", pinX: "64%" }
+  ];
+
+  var pinUid = 0;
+  function makePushpinSvg() {
+    pinUid += 1;
+    var h = "spPinH" + pinUid;
+    var c = "spPinC" + pinUid;
+    return (
+      '<svg viewBox="0 0 36 36" width="100%" height="100%" aria-hidden="true">' +
+      '<defs>' +
+      '<radialGradient id="' + h + '" cx="34%" cy="30%" r="70%">' +
+      '<stop offset="0%" stop-color="#ff6b6b"/>' +
+      '<stop offset="45%" stop-color="#d40201"/>' +
+      '<stop offset="100%" stop-color="#7c0000"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="' + c + '" cx="38%" cy="34%" r="70%">' +
+      '<stop offset="0%" stop-color="#f02424"/>' +
+      '<stop offset="70%" stop-color="#9e0000"/>' +
+      '<stop offset="100%" stop-color="#5c0000"/>' +
+      '</radialGradient>' +
+      '</defs>' +
+      '<ellipse cx="18" cy="23" rx="9" ry="7.5" fill="url(#' + c + ')"/>' +
+      '<path d="M14 14 L22 14 L20.5 22 L15.5 22 Z" fill="#9a0000"/>' +
+      '<circle cx="17.5" cy="12" r="9.5" fill="url(#' + h + ')"/>' +
+      '<ellipse cx="14.2" cy="8.5" rx="3.3" ry="2.2" transform="rotate(-24 14.2 8.5)" fill="rgba(255,255,255,0.62)"/>' +
+      '</svg>'
+    );
+  }
+
+  function scrollToContact(e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var contact = document.getElementById("contact");
+    if (!contact) return;
+    e.preventDefault();
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(0, contact.getBoundingClientRect().top + window.scrollY - 75), behavior: reduced ? "auto" : "smooth" });
+  }
+
+  function mountServicesSection() {
+    var section = document.getElementById("play-store");
+    if (!section || section.querySelector(".sp-pin-section")) return;
+
+    var outer = document.createElement("div");
+    outer.className = "sp-pin-section";
+
+    var board = document.createElement("div");
+    board.className = "sp-pin-board";
+    board.setAttribute("role", "region");
+    board.setAttribute("aria-label", "Services interactive pinboard");
+
+    var svgNS = "http://www.w3.org/2000/svg";
+    var stringsSvg = document.createElementNS(svgNS, "svg");
+    stringsSvg.setAttribute("class", "sp-pin-strings");
+    stringsSvg.setAttribute("aria-hidden", "true");
+
+    var anchor = document.createElement("div");
+    anchor.className = "sp-pin-anchor";
+    anchor.innerHTML =
+      '<div class="sp-pin-title-top">' +
+      '<span class="sp-pin-word">SER</span>' +
+      '<span class="sp-pin-badge">01—11</span>' +
+      '</div>' +
+      '<span class="sp-pin-word">VICES</span>' +
+      '<p class="sp-pin-sub">Drag any polaroid · Click to inspect</p>';
+
+    var masterPin = document.createElement("span");
+    masterPin.className = "sp-pushpin sp-pushpin--master";
+    masterPin.innerHTML = makePushpinSvg();
+    anchor.appendChild(masterPin);
+
+    var controls = document.createElement("div");
+    controls.className = "sp-pin-controls";
+    var resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "sp-pin-reset";
+    resetBtn.textContent = "Reset Board";
+    var bookLink = document.createElement("a");
+    bookLink.className = "sp-pin-book";
+    bookLink.href = "#contact";
+    bookLink.innerHTML = '<span>Book a Service</span><span aria-hidden="true">↗</span>';
+    bookLink.addEventListener("click", scrollToContact);
+    controls.append(bookLink, resetBtn);
+
+    var cardsWrap = document.createElement("div");
+    cardsWrap.className = "sp-pin-cards";
+
+    // Service details dialog
+    var dialog = document.createElement("dialog");
+    dialog.className = "sp-pin-dialog";
+    dialog.setAttribute("aria-labelledby", "sp-pin-dialog-title");
+    var dInner = document.createElement("div");
+    dInner.className = "sp-pin-dialog__inner";
+    var dTop = document.createElement("div");
+    dTop.className = "sp-pin-dialog__top";
+    var dKicker = document.createElement("span");
+    dKicker.className = "sp-pin-dialog__kicker";
+    var dClose = document.createElement("button");
+    dClose.type = "button";
+    dClose.className = "sp-pin-dialog__close";
+    dClose.textContent = "Close ×";
+    dTop.append(dKicker, dClose);
+    var dImg = document.createElement("img");
+    dImg.className = "sp-pin-dialog__img";
+    var dTitle = document.createElement("h3");
+    dTitle.className = "sp-pin-dialog__title";
+    dTitle.id = "sp-pin-dialog-title";
+    var dDesc = document.createElement("p");
+    dDesc.className = "sp-pin-dialog__desc";
+    var dCta = document.createElement("a");
+    dCta.className = "sp-pin-dialog__cta";
+    dCta.href = "#contact";
+    dCta.innerHTML = '<span>Request this service</span><span aria-hidden="true">↗</span>';
+    dCta.addEventListener("click", function (e) {
+      dialog.close();
+      scrollToContact(e);
+    });
+    dClose.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    dInner.append(dTop, dImg, dTitle, dDesc, dCta);
+    dialog.appendChild(dInner);
+
+    var opener = null;
+    dialog.addEventListener("close", function () {
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    });
+
+    function openService(svc, trigger) {
+      opener = trigger;
+      dKicker.textContent = "SERVICE · " + svc.num + " / 11";
+      dImg.src = svc.img;
+      dImg.alt = svc.title;
+      dTitle.textContent = svc.title;
+      dDesc.textContent = svc.desc;
+      dialog.showModal();
+      dClose.focus();
+    }
+
+    var cardNodes = [];
+    var cardPins = [];
+    var shadowLines = [];
+    var mainLines = [];
+    var pinHeads = [];
+    var stringsGroup = document.createElementNS(svgNS, "g");
+    var headsGroup = document.createElementNS(svgNS, "g");
+    stringsSvg.append(stringsGroup, headsGroup);
+
+    var offsets = PIN_SERVICES.map(function () { return { x: 0, y: 0 }; });
+    var rafId = 0;
+
+    // Shared radial gradients for crisp 3D glossy red push-pins in SVG painter's order
+    var svgDefs = document.createElementNS(svgNS, "defs");
+    svgDefs.innerHTML =
+      '<radialGradient id="spSvgPinHead" cx="34%" cy="30%" r="70%">' +
+      '<stop offset="0%" stop-color="#ff6b6b"/>' +
+      '<stop offset="45%" stop-color="#d40201"/>' +
+      '<stop offset="100%" stop-color="#7c0000"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="spSvgPinCollar" cx="38%" cy="34%" r="70%">' +
+      '<stop offset="0%" stop-color="#f02424"/>' +
+      '<stop offset="70%" stop-color="#9e0000"/>' +
+      '<stop offset="100%" stop-color="#5c0000"/>' +
+      '</radialGradient>' +
+      '<filter id="spSvgPinShadow" x="-40%" y="-40%" width="200%" height="200%">' +
+      '<feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.38"/>' +
+      '</filter>';
+    stringsSvg.insertBefore(svgDefs, stringsGroup);
+
+    function createPinHead(r) {
+      var g = document.createElementNS(svgNS, "g");
+      g.setAttribute("filter", "url(#spSvgPinShadow)");
+      g.innerHTML =
+        '<ellipse cx="0" cy="' + (r * 0.45) + '" rx="' + (r * 0.78) + '" ry="' + (r * 0.65) + '" fill="url(#spSvgPinCollar)"/>' +
+        '<circle cx="0" cy="' + (-r * 0.25) + '" r="' + r + '" fill="url(#spSvgPinHead)"/>' +
+        '<ellipse cx="' + (-r * 0.34) + '" cy="' + (-r * 0.58) + '" rx="' + (r * 0.34) + '" ry="' + (r * 0.22) + '" transform="rotate(-24 ' + (-r * 0.34) + ' ' + (-r * 0.58) + ')" fill="rgba(255,255,255,0.65)"/>';
+      return g;
+    }
+    var masterHead = createPinHead(11.5);
+    headsGroup.appendChild(masterHead);
+
+    function drawStrings() {
+      rafId = 0;
+      if (!board.isConnected) return;
+      var bRect = board.getBoundingClientRect();
+      if (bRect.width < 1 || bRect.height < 1) return;
+      stringsSvg.setAttribute("viewBox", "0 0 " + bRect.width + " " + bRect.height);
+      var mRect = masterPin.getBoundingClientRect();
+      var mx = mRect.left - bRect.left + mRect.width / 2;
+      var my = mRect.top - bRect.top + mRect.height / 2;
+      masterHead.setAttribute("transform", "translate(" + mx.toFixed(1) + "," + my.toFixed(1) + ")");
+
+      cardPins.forEach(function (pin, i) {
+        var pRect = pin.getBoundingClientRect();
+        var px = pRect.left - bRect.left + pRect.width / 2;
+        var py = pRect.top - bRect.top + pRect.height / 2;
+        var dx = px - mx;
+        var dy = py - my;
+        var sag = Math.min(28, Math.hypot(dx, dy) * 0.045);
+        var cx = (mx + px) / 2;
+        var cy = (my + py) / 2 + sag;
+        var d = "M" + mx.toFixed(1) + "," + my.toFixed(1) + " Q" + cx.toFixed(1) + "," + cy.toFixed(1) + " " + px.toFixed(1) + "," + py.toFixed(1);
+        var dShadow = "M" + (mx + 2).toFixed(1) + "," + (my + 5).toFixed(1) + " Q" + (cx + 2).toFixed(1) + "," + (cy + 7).toFixed(1) + " " + (px + 2).toFixed(1) + "," + (py + 5).toFixed(1);
+        mainLines[i].setAttribute("d", d);
+        shadowLines[i].setAttribute("d", dShadow);
+        pinHeads[i].setAttribute("transform", "translate(" + px.toFixed(1) + "," + py.toFixed(1) + ")");
+      });
+    }
+
+    function scheduleStrings() {
+      if (!rafId) rafId = window.requestAnimationFrame(drawStrings);
+    }
+
+    function setFocused(idx) {
+      board.classList.toggle("has-focus", idx !== null);
+      mainLines.forEach(function (l, i) { l.classList.toggle("is-active", i === idx); });
+      shadowLines.forEach(function (l, i) { l.classList.toggle("is-active", i === idx); });
+      cardNodes.forEach(function (c, i) { c.classList.toggle("is-active", i === idx); });
+    }
+
+    PIN_SERVICES.forEach(function (svc, idx) {
+      var sLine = document.createElementNS(svgNS, "path");
+      sLine.setAttribute("class", "sp-pin-string-shadow");
+      var mLine = document.createElementNS(svgNS, "path");
+      mLine.setAttribute("class", "sp-pin-string");
+      stringsGroup.append(sLine, mLine);
+      shadowLines.push(sLine);
+      mainLines.push(mLine);
+      var pHead = createPinHead(9.5);
+      headsGroup.appendChild(pHead);
+      pinHeads.push(pHead);
+
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "sp-pin-card";
+      card.style.setProperty("--x", svc.x);
+      card.style.setProperty("--y", svc.y);
+      card.style.setProperty("--rot", svc.rot);
+      card.style.setProperty("--pin-x", svc.pinX);
+      card.setAttribute("aria-label", svc.num + " " + svc.title + " — click for details");
+
+      var pin = document.createElement("span");
+      pin.className = "sp-pushpin";
+      pin.innerHTML = makePushpinSvg();
+
+      var photo = document.createElement("span");
+      photo.className = "sp-pin-card__photo";
+      var img = document.createElement("img");
+      img.src = svc.img;
+      img.alt = svc.title;
+      img.loading = "lazy";
+      img.decoding = "async";
+      photo.appendChild(img);
+
+      var cap = document.createElement("span");
+      cap.className = "sp-pin-card__caption";
+      var num = document.createElement("span");
+      num.className = "sp-pin-card__num";
+      num.textContent = svc.num;
+      var title = document.createElement("span");
+      title.className = "sp-pin-card__title";
+      title.textContent = svc.title;
+      cap.append(num, title);
+
+      card.append(pin, photo, cap);
+
+      card.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "touch") setFocused(idx);
+      });
+      card.addEventListener("pointerleave", function () {
+        if (!card.classList.contains("is-dragging")) setFocused(null);
+      });
+      card.addEventListener("focus", function () { setFocused(idx); });
+      card.addEventListener("blur", function () { setFocused(null); });
+      card.addEventListener("transitionend", scheduleStrings);
+
+      // Smooth drag-and-reposition on desktop, preserving click-to-inspect
+      var drag = null;
+      var draggedMoved = false;
+      card.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0 || !window.matchMedia("(min-width: 960px)").matches) return;
+        drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, baseX: offsets[idx].x, baseY: offsets[idx].y };
+        draggedMoved = false;
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener("pointermove", function (e) {
+        if (!drag || drag.id !== e.pointerId) return;
+        var dx = e.clientX - drag.startX;
+        var dy = e.clientY - drag.startY;
+        if (!draggedMoved && Math.hypot(dx, dy) > 6) {
+          draggedMoved = true;
+          card.classList.add("is-dragging");
+          setFocused(idx);
+        }
+        if (draggedMoved) {
+          offsets[idx].x = drag.baseX + dx;
+          offsets[idx].y = drag.baseY + dy;
+          card.style.translate = offsets[idx].x + "px " + offsets[idx].y + "px";
+          scheduleStrings();
+        }
+      });
+      function endDrag(e) {
+        if (!drag || drag.id !== e.pointerId) return;
+        if (card.hasPointerCapture(e.pointerId)) card.releasePointerCapture(e.pointerId);
+        card.classList.remove("is-dragging");
+        drag = null;
+        scheduleStrings();
+      }
+      card.addEventListener("pointerup", endDrag);
+      card.addEventListener("pointercancel", endDrag);
+      card.addEventListener("click", function () {
+        if (draggedMoved) { draggedMoved = false; return; }
+        openService(svc, card);
+      });
+
+      cardsWrap.appendChild(card);
+      cardNodes.push(card);
+      cardPins.push(pin);
+    });
+
+    resetBtn.addEventListener("click", function () {
+      offsets.forEach(function (o, i) {
+        o.x = 0;
+        o.y = 0;
+        cardNodes[i].style.translate = "";
+      });
+      setFocused(null);
+      window.setTimeout(scheduleStrings, 30);
+    });
+
+    board.append(stringsSvg, anchor, controls, cardsWrap);
+    outer.append(board, dialog);
+    section.appendChild(outer);
+
+    window.addEventListener("resize", scheduleStrings, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(scheduleStrings).observe(board);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleStrings);
+    window.setTimeout(scheduleStrings, 60);
+    window.setTimeout(scheduleStrings, 400);
+  }
+
   function init() {
     window.addEventListener("resize",mountJourneyPen,{passive:true});
     function mountAll() {
       mountFooterNote();
       mountCapsitechFilmstrip();
       mountSpikeyBranding();
+      mountServicesSection();
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();

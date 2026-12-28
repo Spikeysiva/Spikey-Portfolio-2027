@@ -13,9 +13,11 @@ for (const match of html.matchAll(/(?:src|href)="(\/[^"#?\s]+)(?:\?[^"]*)?"/g)) 
   localFiles.add(match[1].slice(1));
 }
 for (const rel of localFiles) {
-  const path = resolve(root, rel);
-  if (!path.startsWith(root + sep)) throw new Error("Invalid local resource: " + rel);
-  if (!(await stat(path)).isFile()) throw new Error("Missing resource: " + rel);
-  if (rel.endsWith(".js")) execFileSync(process.execPath, ["--check", path], { stdio: "inherit" });
+  let filePath = resolve(root, rel);
+  if (!filePath.startsWith(root + sep)) throw new Error("Invalid local resource: " + rel);
+  const info = await stat(filePath);
+  if (info.isDirectory()) filePath = resolve(filePath, "index.html");
+  if (!(await stat(filePath)).isFile()) throw new Error("Missing resource: " + rel);
+  if (filePath.endsWith(".js")) execFileSync(process.execPath, ["--check", filePath], { stdio: "inherit" });
 }
 console.log("Verified " + localFiles.size + " frontend resources in " + directory + ".");

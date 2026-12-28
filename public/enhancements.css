@@ -501,3 +501,450 @@ html.spikey-dark .sp-tool-badge {border-color:#ffffff75}
 .sp-branding-adapted .sp-design-toolbar > span {display:none!important}
 .sp-branding-adapted .sp-design-toolbar::before {content:"SPIKEY STUDIO / ARTBOARD";border-left:7px solid #e50909;padding-left:9px}
 .sp-branding-adapted .sp-design-toolbar::after {content:"100%";margin-left:auto;color:#999}
+
+/* ---- Services Section (Interactive Push-Pin & Red String Moodboard) ---- */
+#play-store {overflow-x:clip!important;overflow-y:visible!important;padding-block:clamp(56px,7vw,110px)!important}
+#play-store > div:first-of-type,
+#play-store > div:nth-of-type(2) {display:none!important}
+
+.sp-pin-section {
+  position:relative;
+  max-width:1320px;
+  margin:0 auto;
+  padding:0 16px;
+}
+@media(min-width:768px){
+  .sp-pin-section {padding:0 24px}
+}
+
+.sp-pin-board {
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  padding:28px 0 36px;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  overflow:visible;
+}
+html.spikey-dark .sp-pin-board {
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+
+/* Live SVG string web layer connecting master pin -> every Polaroid pin */
+.sp-pin-strings {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:6;
+  pointer-events:none;
+  overflow:visible;
+}
+.sp-pin-string-shadow {
+  fill:none;
+  stroke:rgba(0,0,0,0.22);
+  stroke-width:2.6;
+  stroke-linecap:round;
+}
+.sp-pin-string {
+  fill:none;
+  stroke:#c40808;
+  stroke-width:2.1;
+  stroke-linecap:round;
+  transition:opacity 0.2s ease,stroke-width 0.2s ease,stroke 0.2s ease;
+}
+.sp-pin-board.has-focus .sp-pin-string:not(.is-active) {
+  opacity:0.24;
+}
+.sp-pin-board.has-focus .sp-pin-string-shadow:not(.is-active) {
+  opacity:0.1;
+}
+.sp-pin-string.is-active {
+  stroke:#ff1f1f;
+  stroke-width:3;
+}
+
+/* Stacked tilted display title anchor ("SER / VICES" + vertical "01–11" tag) */
+.sp-pin-anchor {
+  position:relative;
+  z-index:3;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  margin-bottom:26px;
+  padding:8px 14px 12px 6px;
+  transform:rotate(-5.5deg);
+  transform-origin:top left;
+  user-select:none;
+}
+.sp-pin-title-top {
+  display:inline-flex;
+  align-items:stretch;
+  gap:10px;
+}
+.sp-pin-word {
+  display:block;
+  font-family:var(--font-display,system-ui,sans-serif);
+  font-weight:800;
+  font-size:clamp(3.3rem,7.2vw,6.4rem);
+  line-height:0.84;
+  letter-spacing:-0.04em;
+  text-transform:uppercase;
+  color:#111215;
+  text-shadow:
+    3px 3px 0 #d40201,
+    0 12px 28px rgba(0,0,0,0.16);
+}
+html.spikey-dark .sp-pin-word {
+  color:#ffffff;
+  text-shadow:
+    3px 3px 0 #d40201,
+    0 14px 32px rgba(0,0,0,0.55);
+}
+.sp-pin-badge {
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#d40201;
+  color:#ffffff;
+  font-family:var(--font-display,system-ui,sans-serif);
+  font-size:clamp(0.85rem,1.45vw,1.2rem);
+  font-weight:800;
+  letter-spacing:0.1em;
+  padding:8px 6px;
+  border-radius:4px;
+  box-shadow:0 8px 18px -6px rgba(212,2,1,0.55);
+}
+.sp-pin-sub {
+  margin:10px 0 0 2px;
+  max-width:30ch;
+  font-family:var(--font-jetbrains),"JetBrains Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--spikey-muted,#55544e);
+  transform:rotate(0deg);
+}
+html.spikey-dark .sp-pin-sub {
+  color:rgba(245,244,240,0.72);
+}
+
+/* Top bar controls on board */
+.sp-pin-controls {
+  position:relative;
+  z-index:9;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-bottom:20px;
+}
+.sp-pin-reset {
+  border:1px solid rgba(14,14,13,0.18);
+  background:rgba(255,255,255,0.85);
+  color:#111215;
+  font-family:var(--font-jetbrains),"JetBrains Mono",ui-monospace,monospace;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:7px 12px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background-color 0.2s ease,color 0.2s ease,border-color 0.2s ease;
+}
+.sp-pin-reset:hover,
+.sp-pin-reset:focus-visible {
+  background:#d40201;
+  color:#ffffff;
+  border-color:#d40201;
+  outline:none;
+}
+html.spikey-dark .sp-pin-reset {
+  background:rgba(255,255,255,0.08);
+  border-color:rgba(255,255,255,0.2);
+  color:#f5f4f0;
+}
+.sp-pin-book {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#d40201;
+  color:#ffffff;
+  font-family:var(--font-jetbrains),"JetBrains Mono",ui-monospace,monospace;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:7px 14px;
+  border-radius:999px;
+  text-decoration:none;
+  transition:transform 0.2s ease,background-color 0.2s ease;
+}
+.sp-pin-book:hover,
+.sp-pin-book:focus-visible {
+  background:#b00100;
+  transform:translateY(-1px);
+  outline:none;
+}
+
+/* 3D Glossy Red Push-Pin */
+.sp-pushpin {
+  position:absolute;
+  width:28px;
+  height:28px;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:8;
+  filter:drop-shadow(3px 5px 4px rgba(0,0,0,0.38));
+}
+.sp-pushpin--master {
+  left:10%;
+  top:53%;
+  width:34px;
+  height:34px;
+  z-index:9;
+  opacity:0;
+}
+
+/* Polaroid card grid: 2-column responsive on mobile, freeform pinned collage on desktop */
+.sp-pin-cards {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px 14px;
+}
+
+.sp-pin-card {
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  background:#ffffff;
+  color:#111215;
+  padding:8px 8px 12px;
+  border-radius:3px;
+  box-shadow:0 18px 34px -16px rgba(0,0,0,0.44),0 3px 8px -2px rgba(0,0,0,0.16);
+  transform:rotate(var(--rot,0deg));
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:pan-y;
+  transition:transform 0.28s cubic-bezier(0.22,1,0.36,1),box-shadow 0.24s ease;
+  border:0;
+  text-align:left;
+  width:100%;
+}
+.sp-pin-card:hover,
+.sp-pin-card:focus-visible,
+.sp-pin-card.is-active {
+  z-index:12;
+  transform:translateY(-6px) scale(1.04) rotate(0deg);
+  box-shadow:0 28px 46px -18px rgba(0,0,0,0.52),0 0 0 2px #d40201;
+  outline:none;
+}
+.sp-pin-card.is-dragging {
+  z-index:20!important;
+  cursor:grabbing;
+  transition:none!important;
+  box-shadow:0 32px 54px -16px rgba(0,0,0,0.58),0 0 0 2px #d40201;
+}
+.sp-pin-card .sp-pushpin {
+  left:var(--pin-x,50%);
+  top:2px;
+  opacity:0;
+}
+
+.sp-pin-card__photo {
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#eae9e4;
+  border-radius:2px;
+}
+.sp-pin-card__photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  pointer-events:none;
+  -webkit-user-drag:none;
+}
+.sp-pin-card__caption {
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+  margin-top:9px;
+  padding:0 2px;
+  min-width:0;
+}
+.sp-pin-card__num {
+  font-family:var(--font-jetbrains),"JetBrains Mono",ui-monospace,monospace;
+  font-size:10px;
+  font-weight:700;
+  color:#d40201;
+  flex-shrink:0;
+}
+.sp-pin-card__title {
+  font-family:var(--font-display,system-ui,sans-serif);
+  font-size:clamp(0.75rem,1vw,0.88rem);
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-0.01em;
+  color:#111215;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Desktop freeform collage layout matching the push-pin reference image */
+@media(min-width:960px){
+  .sp-pin-board {
+    height:980px;
+    padding:0;
+  }
+  .sp-pin-anchor {
+    position:absolute;
+    left:3.5%;
+    top:4%;
+    margin:0;
+    z-index:5;
+  }
+  .sp-pin-controls {
+    position:absolute;
+    left:4%;
+    top:30.5%;
+    margin:0;
+  }
+  .sp-pin-cards {
+    position:absolute;
+    inset:0;
+    display:block;
+  }
+  .sp-pin-card {
+    position:absolute;
+    width:clamp(172px,16.8%,214px);
+    left:var(--x);
+    top:var(--y);
+    touch-action:none;
+  }
+  .sp-pin-card .sp-pushpin {
+    left:var(--pin-x,50%);
+    top:2px;
+  }
+}
+
+/* Service detail dialog when clicking a Polaroid */
+.sp-pin-dialog {
+  position:fixed;
+  inset:0;
+  margin:auto;
+  padding:0;
+  width:min(92vw,520px);
+  max-height:90vh;
+  overflow:auto;
+  background:var(--spikey-paper,#ffffff);
+  color:var(--spikey-ink,#0e0e0d);
+  border:1px solid var(--spikey-line,rgba(14,14,13,0.16));
+  border-radius:16px;
+  box-shadow:0 30px 70px -16px rgba(0,0,0,0.55);
+  z-index:5000;
+}
+.sp-pin-dialog::backdrop {
+  background:rgba(0,0,0,0.68);
+  backdrop-filter:blur(5px);
+}
+.sp-pin-dialog:not([open]){display:none}
+.sp-pin-dialog__inner {
+  padding:18px;
+  display:grid;
+  gap:14px;
+}
+.sp-pin-dialog__top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.sp-pin-dialog__kicker {
+  font-family:var(--font-jetbrains),"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  color:var(--spikey-signal,#d40201);
+}
+.sp-pin-dialog__close {
+  border:1px solid var(--spikey-line,rgba(14,14,13,0.2));
+  background:transparent;
+  color:inherit;
+  font-family:var(--font-jetbrains),"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:999px;
+  cursor:pointer;
+}
+.sp-pin-dialog__close:hover,
+.sp-pin-dialog__close:focus-visible {
+  background:#d40201;
+  color:#ffffff;
+  border-color:#d40201;
+  outline:none;
+}
+.sp-pin-dialog__img {
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:10px;
+  background:#eae9e4;
+  display:block;
+}
+.sp-pin-dialog__title {
+  margin:0;
+  font-family:var(--font-display,system-ui,sans-serif);
+  font-size:clamp(1.5rem,3vw,2rem);
+  font-weight:700;
+  letter-spacing:-0.02em;
+  line-height:1.05;
+}
+.sp-pin-dialog__desc {
+  margin:0;
+  font-size:14.5px;
+  line-height:1.6;
+  color:var(--spikey-muted,#62615a);
+}
+.sp-pin-dialog__cta {
+  justify-self:start;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#d40201;
+  color:#ffffff;
+  text-decoration:none;
+  padding:11px 20px;
+  border-radius:999px;
+  font-family:var(--font-jetbrains),"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+.sp-pin-dialog__cta:hover {
+  background:#b00100;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .sp-pin-card,.sp-pin-string,.sp-pin-reset,.sp-pin-book{transition:none!important}
+}
+
+
+

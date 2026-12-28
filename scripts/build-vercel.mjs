@@ -73,7 +73,7 @@ const entryPatches=[
   ],
   [
     "children:(0,t.jsx)(eG,{year:a})})]}),(0,t.jsxs)(ex.f.div,{variants:eV,className:\"absolute bottom-0",
-    "children:(0,t.jsx)(eG,{year:a})})]}),ready&&(0,t.jsxs)(\"button\",{type:\"button\",className:\"sp-enter-portfolio\",\"aria-label\":\"Enter Portfolio\",autoFocus:!0,onClick:onEnter,children:[\"Enter Portfolio\",(0,t.jsx)(\"span\",{\"aria-hidden\":!0,children:\"→\"})]}),(0,t.jsxs)(ex.f.div,{variants:eV,className:\"absolute bottom-0"
+    "children:(0,t.jsx)(eG,{year:a})})]}),ready&&(0,t.jsxs)(\"button\",{type:\"button\",className:\"sp-enter-portfolio\",\"aria-label\":\"Enter studio\",autoFocus:!0,onClick:onEnter,children:[\"Enter Portfolio\",(0,t.jsx)(\"span\",{\"aria-hidden\":!0,children:\"→\"})]}),(0,t.jsxs)(ex.f.div,{variants:eV,className:\"absolute bottom-0"
   ],
   [
     "!e&&(a(\"mount\"),await o(80),e||a(\"exit\"))",
@@ -89,7 +89,7 @@ const entryPatches=[
   ],
   [
     "(\"load\"===s||\"mount\"===s)&&(0,t.jsx)(eD,{progress:r},\"intro\")",
-    "(\"load\"===s||\"ready\"===s||\"mount\"===s)&&(0,t.jsx)(eD,{progress:r,ready:\"ready\"===s,onEnter:()=>{if(\"ready\"!==s)return;document.documentElement.style.overflow=\"\";a(\"mount\");window.setTimeout(()=>a(\"exit\"),80)}},\"intro\")"
+    "(\"load\"===s||\"ready\"===s||\"mount\"===s)&&(0,t.jsx)(eD,{progress:r,ready:\"ready\"===s||\"mount\"===s,onEnter:()=>{if(\"ready\"!==s)return;document.documentElement.style.overflow=\"\";a(\"mount\");window.setTimeout(()=>a(\"exit\"),80)}},\"intro\")"
   ]
 ];
 for (const [before,after] of entryPatches) {
@@ -107,8 +107,15 @@ const introAnimation=introCode.slice(introBeginning,introEnding)
   .replace(/delay:([0-9]*\.?[0-9]+)(?:\+([0-9]*\.?[0-9]+)\*i)?/g,(_,n,stagger)=>"delay:"+faster(n)+(stagger?"+"+faster(stagger)+"*i":""))
   .replace("duration:a=.9","duration:a=.378");
 introCode=introCode.slice(0,introBeginning)+introAnimation+introCode.slice(introEnding);
+// Keep the server-rendered loader intact until it is ready, then present the
+// authored welcome artwork without a hydration mismatch.
+const welcomeOld='children:(0,t.jsx)(eG,{year:a})';
+const welcomeNew='children:ready?(0,t.jsxs)("div",{className:"sp-welcome-art",children:[(0,t.jsx)("span",{className:"sp-welcome-year",children:"2027"}),(0,t.jsx)("div",{className:"sp-welcome-ghost",role:"img","aria-label":"Spikey happy ghost mascot"}),(0,t.jsxs)("h1",{className:"sp-welcome-title",children:[(0,t.jsxs)("span",{className:"sp-welcome-line",children:[(0,t.jsx)("span",{className:"sp-welcome-sticker",children:"WELCOME"}),(0,t.jsx)("span",{className:"sp-welcome-small",children:"TO MY"})]}),(0,t.jsx)("span",{className:"sp-welcome-main",children:"PORTFOLIO"})]}),(0,t.jsx)("p",{className:"sp-welcome-sub",children:"GRAPHIC DESIGN  /  2D MOTION"})]}):(0,t.jsx)(eG,{year:a})';
+if(!introCode.includes(welcomeOld))throw new Error("Welcome artwork patch not found");
+introCode=introCode.replace(welcomeOld,welcomeNew).replace('["Enter Portfolio",(0,t.jsx)("span",{"aria-hidden":!0,children:"→"})]','["Enter studio",(0,t.jsx)("span",{"aria-hidden":!0,children:"↗"})]');
+// Keep the original exit animation and entry state machine.
 await writeFile(introChunk,introCode,"utf8");
-const featureTags = '<link rel="preload" as="image" href="/work/portrait-cut/01.webp" fetchpriority="high"><script>try{if(localStorage.getItem("spikey-theme")==="dark")document.documentElement.classList.add("spikey-dark")}catch(e){}</script><link rel="stylesheet" href="/features/portfolio.css"><script type="module" src="/features/portfolio.js"></script>';
+const featureTags = '<link rel="preload" as="image" href="/work/portrait-cut/01.webp" fetchpriority="high"><link rel="preload" as="image" href="/work/spikey-studio/sticker-lab-sprites.webp"><script>try{if(localStorage.getItem("spikey-theme")==="dark")document.documentElement.classList.add("spikey-dark")}catch(e){}</script><link rel="stylesheet" href="/features/portfolio.css"><script type="module" src="/features/portfolio.js"></script>';
 if (!entryHtml.includes("</head>")) throw new Error("Missing HTML head");
 await writeFile(entry, entryHtml.replace("</head>", featureTags + "</head>"), "utf8");
 if (!(await stat(join(output, "index.html"))).isFile()) throw new Error("Missing generated home page");
@@ -116,3 +123,4 @@ for (const path of [join(output, "_next/static/immutable"), join(output, "_verce
   if (await stat(path).then(() => true, () => false)) throw new Error(`Reserved deployment directory: ${path}`);
 }
 console.log(`Prepared ${count} static files in dist; rewrote ${changed} text files. No reserved immutable paths remain.`);
+

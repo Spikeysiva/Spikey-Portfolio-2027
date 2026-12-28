@@ -962,3 +962,19 @@ html.spikey-dark .sp-pin-reset {
 .sp-branding-adapted .sp-final-logo-section img[alt="Spikey Studio final logo"] {transform:translate3d(var(--logo-x),var(--logo-y),0) rotateX(var(--logo-rx)) rotateY(var(--logo-ry));transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .35s ease;transform-origin:center;filter:drop-shadow(0 0 0 transparent);}
 .sp-branding-adapted .sp-final-logo-section.sp-logo-active img[alt="Spikey Studio final logo"] {transform:translate3d(var(--logo-x),var(--logo-y),0) rotateX(var(--logo-rx)) rotateY(var(--logo-ry)) scale(1.025);filter:drop-shadow(0 10px 22px #e5090933)}
 @media(prefers-reduced-motion:reduce){.sp-branding-adapted .sp-final-logo-section img[alt="Spikey Studio final logo"] {transform:none!important;transition:none!important;filter:none!important}.sp-branding-adapted .sp-final-logo-section::before{display:none}}
+
+/* Open Spikey's original case-study layout directly onto its black grid. */
+html #work .sp-branding-adapted .torn.paper-grain {
+  background:transparent!important;
+  background-image:none!important;
+  clip-path:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  --color-ink:#f5f4f0;
+  --color-ink-2:#b8b6ae;
+  --color-ink-3:#aaa89f;
+  color:#f5f4f0!important;
+  padding-top:clamp(32px,5vw,76px)!important;
+}
+html #work .sp-branding-adapted .torn.paper-grain .sp-expression-grid li {color:#141414!important;background:#fff!important;}
+html #work .sp-branding-adapted .torn.paper-grain .sp-expression-grid li p {color:#141414!important;}

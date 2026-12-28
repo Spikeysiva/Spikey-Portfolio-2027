@@ -55,3 +55,5 @@ The desktop scroll indicator is a graduated measuring ruler with a red progress 
 The winding Journey path is now a Bézier pen-tool illustration: a dashed guide, red live path, true curve anchors and tangent handles, and a moving nib. The original scroll-linked reveal and milestone pin animations remain in place; the design adapts to light and dark themes.
 
 The full-screen Thank You section is hidden. Its original professional-work disclaimer is displayed as a compact, theme-aware note in the footer; the Contact section and Print gallery remain intact.
+
+The Capsitech showcase temporarily presents two interactive comparison panels (Creative Artboard and Creative Desk) side by side on desktop and stacked on narrow screens. Both use the same five existing project files, support drag, selection, keyboard movement, original artwork inspection and independent reset. The original folder is hidden while the owner compares designs; the existing heading and description remain.

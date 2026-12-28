@@ -666,6 +666,156 @@
     }
   }
 
+  // Temporary side-by-side interactive concepts for the existing Capsitech
+  // showcase. Both use the same original files already in the portfolio.
+  function mountCapsitechComparison(){
+    var section=document.getElementById("capsitech");
+    if(!section||section.querySelector(".sp-caps-comparison"))return;
+    var layout=section.firstElementChild;
+    if(!layout||layout.children.length<2)return;
+    var old=layout.children[0],intro=layout.children[1];
+    if(!old.querySelector('img[src*="/work/folders/capsitech"]'))return;
+    var files=[
+      {src:"/work/splash-screens/06.webp",name:"Game splash screen"},
+      {src:"/work/splash-screens/02.webp",name:"Game splash screen"},
+      {src:"/work/gamewise/11.webp",name:"GameWise promotional creative"},
+      {src:"/work/capsitech-hiring/01.webp",name:"Capsitech hiring creative"},
+      {src:"/work/gamewise/02.webp",name:"GameWise social creative"}
+    ];
+    var comparison=document.createElement("div");
+    comparison.className="sp-caps-comparison";
+    comparison.setAttribute("role","group");
+    comparison.setAttribute("aria-label","Compare Capsitech showcase concepts");
+    var dialog=document.createElement("dialog");
+    dialog.className="sp-caps-dialog";
+    dialog.setAttribute("aria-label","Project artwork preview");
+    var dialogInner=document.createElement("div");dialogInner.className="sp-caps-dialog-inner";
+    var dialogTitle=document.createElement("p");dialogTitle.className="sp-caps-dialog-title";
+    var dialogClose=document.createElement("button");dialogClose.type="button";dialogClose.className="sp-caps-dialog-close";dialogClose.textContent="Close ×";
+    var dialogImage=document.createElement("img");dialogImage.alt="";
+    var dialogHead=document.createElement("div");dialogHead.className="sp-caps-dialog-head";dialogHead.append(dialogTitle,dialogClose);
+    dialogInner.append(dialogHead,dialogImage);dialog.appendChild(dialogInner);
+    var openedFrom=null;
+    function showArtwork(file,trigger){
+      openedFrom=trigger||document.activeElement;
+      dialogImage.src=file.src;dialogImage.alt=file.name;dialogTitle.textContent=file.name;
+      if(!dialog.open)dialog.showModal();
+      dialogClose.focus();
+    }
+    dialogClose.addEventListener("click",function(){dialog.close();});
+    dialog.addEventListener("click",function(e){if(e.target===dialog)dialog.close();});
+    dialog.addEventListener("close",function(){if(openedFrom&&openedFrom.isConnected)openedFrom.focus({preventScroll:true});});
+    function button(text,cls){
+      var b=document.createElement("button");b.type="button";b.textContent=text;if(cls)b.className=cls;return b;
+    }
+    function buildConcept(type,num,title,positions){
+      var panel=document.createElement("article");panel.className="sp-caps-concept sp-caps-concept--"+type;
+      var top=document.createElement("div");top.className="sp-caps-concept-header";
+      var heading=document.createElement("h3");heading.className="sp-caps-concept-title";
+      var n=document.createElement("span");n.className="sp-caps-concept-number";n.textContent=num;
+      heading.append(n,document.createTextNode(title));
+      var reset=button("Reset","sp-caps-button sp-caps-button--reset");
+      reset.setAttribute("aria-label","Reset "+title+" artwork");
+      top.append(heading,reset);
+      var board=document.createElement("div");board.className="sp-caps-board sp-caps-board--"+type;
+      board.setAttribute("aria-label",title+" artwork canvas");
+      if(type==="artboard"){
+        var guides=document.createElement("div");guides.className="sp-caps-guides";guides.setAttribute("aria-hidden","true");
+        guides.innerHTML='<div class="sp-caps-artboard-sheet"></div><div class="sp-caps-guide sp-caps-guide--x"></div><div class="sp-caps-guide sp-caps-guide--y"></div><div class="sp-caps-clip"><i></i></div><span class="sp-caps-xy">X / Y</span>';
+        board.appendChild(guides);
+      }else{
+        var props=document.createElement("div");props.className="sp-caps-desk-props";props.setAttribute("aria-hidden","true");
+        props.innerHTML='<div class="sp-caps-desk-paper"></div><div class="sp-caps-desk-swatch"><i></i><i></i><i></i><i></i><i></i></div><div class="sp-caps-pencil"></div><div class="sp-caps-desk-clip"><i></i></div><div class="sp-caps-phone"><div class="sp-caps-phone-screen"><span></span><img src="/work/app-icons/05.webp" alt="" draggable="false"/><b>Zumpa Jump</b><i></i></div></div>';
+        board.appendChild(props);
+      }
+      var selected=2,z=8,items=[],drag=null;
+      var info=document.createElement("div");info.className="sp-caps-concept-controls";
+      var hint=document.createElement("p");hint.className="sp-caps-hint";hint.textContent="Drag the artwork · click to select";
+      var view=button("View artwork ↗","sp-caps-button sp-caps-button--view");
+      info.append(hint,view);
+      function place(item){
+        item.el.style.setProperty("--sp-caps-x",item.x+"%");
+        item.el.style.setProperty("--sp-caps-y",item.y+"%");
+        item.el.style.setProperty("--sp-caps-rotation",item.rotation+"deg");
+        item.el.style.zIndex=String(item.z);
+      }
+      function select(index,engage){
+        selected=index;
+        if(engage){board.dataset.engaged="true";items[index].z=++z;place(items[index]);}
+        items.forEach(function(item,i){
+          item.el.setAttribute("aria-pressed",String(i===index));
+          item.el.classList.toggle("is-selected",i===index);
+        });
+        view.setAttribute("aria-label","View "+files[index].name+" in "+title);
+      }
+      function clamp(v,min,max){return Math.min(max,Math.max(min,v));}
+      function shift(item,x,y){
+        item.x=clamp(x,16,84);item.y=clamp(y,24,76);place(item);
+      }
+      files.forEach(function(file,i){
+        var p=positions[i];
+        var card=button("","sp-caps-card");card.setAttribute("aria-label",file.name+" "+(i+1));card.title="Drag "+file.name;
+        var img=document.createElement("img");img.src=file.src;img.alt=file.name;img.draggable=false;img.loading="lazy";img.decoding="async";
+        var handles=document.createElement("span");handles.className="sp-caps-card-handles";handles.setAttribute("aria-hidden","true");
+        for(var k=0;k<8;k++)handles.appendChild(document.createElement("i"));
+        card.append(img,handles);
+        var item={el:card,x:p[0],y:p[1],rotation:p[2],z:p[3]};items.push(item);place(item);board.appendChild(card);
+        card.addEventListener("pointerdown",function(e){
+          if(e.button!==0||drag)return;
+          select(i,true);
+          var box=board.getBoundingClientRect();
+          if(!box.width||!box.height)return;
+          drag={id:e.pointerId,item:item,startX:e.clientX,startY:e.clientY,x:item.x,y:item.y,width:box.width,height:box.height,moved:false};
+          card.setPointerCapture(e.pointerId);
+        });
+        card.addEventListener("pointermove",function(e){
+          if(!drag||drag.id!==e.pointerId||drag.item!==item)return;
+          var dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+          if(!drag.moved&&Math.hypot(dx,dy)<4)return;
+          drag.moved=true;board.classList.add("is-dragging");
+          shift(item,drag.x+dx/drag.width*100,drag.y+dy/drag.height*100);
+        });
+        function endDrag(e){
+          if(!drag||drag.id!==e.pointerId||drag.item!==item)return;
+          drag=null;board.classList.remove("is-dragging");
+          if(card.hasPointerCapture(e.pointerId))card.releasePointerCapture(e.pointerId);
+        }
+        card.addEventListener("pointerup",endDrag);card.addEventListener("pointercancel",endDrag);card.addEventListener("lostpointercapture",endDrag);
+        card.addEventListener("click",function(){if(selected!==i||!board.dataset.engaged)select(i,true);});
+        card.addEventListener("dblclick",function(){showArtwork(file,card);});
+        card.addEventListener("keydown",function(e){
+          var vectors={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]};
+          if(e.key in vectors){e.preventDefault();select(i,true);var v=vectors[e.key];shift(item,item.x+v[0],item.y+v[1]);}
+          else if(e.key==="Enter"){e.preventDefault();select(i,true);showArtwork(file,card);}
+        });
+      });
+      reset.addEventListener("click",function(){
+        items.forEach(function(item,i){
+          var p=positions[i];item.x=p[0];item.y=p[1];item.rotation=p[2];item.z=p[3];place(item);
+        });
+        z=8;delete board.dataset.engaged;select(2,false);
+      });
+      view.addEventListener("click",function(){showArtwork(files[selected],view);});
+      select(2,false);
+      panel.append(top,board,info);
+      return panel;
+    }
+    comparison.append(
+      buildConcept("artboard","01","Creative Artboard",[[23,54,-12,2],[37,45,-7,3],[52,49,2,6],[67,47,7,4],[80,55,12,2]]),
+      buildConcept("desk","05","Creative Desk",[[27,51,-13,2],[38,48,-8,3],[50,49,-2,6],[62,48,8,4],[74,52,15,2]])
+    );
+    old.classList.add("sp-caps-legacy-folder");old.inert=true;old.setAttribute("aria-hidden","true");
+    intro.classList.add("sp-caps-intro");layout.classList.add("sp-caps-layout");
+    layout.appendChild(comparison);section.appendChild(dialog);
+    if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      comparison.classList.add("sp-caps-reveal");
+      var observer=new IntersectionObserver(function(entries){
+        if(entries[0].isIntersecting){comparison.classList.add("is-visible");observer.disconnect();}
+      },{threshold:.08});
+      observer.observe(comparison);
+    }
+  }
+
   // Keep the original professional-work disclaimer without a full-screen
   // interruption between the print gallery and Contact.
   function mountFooterNote(){
@@ -686,6 +836,7 @@
     window.addEventListener("resize",mountJourneyPen,{passive:true});
     function mountAll() {
       mountFooterNote();
+      mountCapsitechComparison();
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();

@@ -1,7 +1,7 @@
 /* Custom portfolio enhancements:
    1. Fixed left social rail (Follow me on: FB / IG / IN / BE)
    2. Moving services marquee ribbon (11 services)
-   3. Fixed right Bezier pen-tool scroll navigator
+   3. Fixed right measuring ruler scroll navigator
 */
 
 /* ---- 1. Left Fixed Social Rail ---- */
@@ -268,7 +268,7 @@
 #journey .sp-journey-nib-body {fill:var(--spikey-signal,#d40201);stroke:var(--spikey-paper,#fff)}
 #journey .sp-journey-nib-detail {fill:none;stroke:var(--spikey-paper,#fff)}
 #journey .sp-journey-nib-hole {fill:var(--spikey-paper,#fff)}
-/* Desktop page scale: selectable Ruler or CMYK registration. */
+/* Desktop page scale: measuring ruler. */
 .sp-scroll-rail {
   position:fixed;right:9px;top:50%;transform:translateY(-50%);
   height:clamp(260px,40vh,370px);width:48px;z-index:45;display:none;
@@ -279,19 +279,13 @@
 @media(min-width:1280px){.sp-scroll-rail {right:13px}}
 .sp-scroll-rail__track {position:absolute;inset:0;pointer-events:auto;cursor:pointer;outline:none}
 .sp-scroll-rail__track>svg {width:100%;height:100%;overflow:visible;display:block}
-.sp-rail-ruler,.sp-rail-registration {pointer-events:none}
-.sp-rail-registration,.sp-rail-registration-pointer,.sp-rail-switch-ruler {display:none!important}
-.sp-scroll-rail[data-style="registration"] .sp-rail-registration,.sp-scroll-rail[data-style="registration"] .sp-rail-registration-pointer,.sp-scroll-rail[data-style="registration"] .sp-rail-switch-ruler {display:block!important}
-.sp-scroll-rail[data-style="registration"] .sp-rail-ruler,.sp-scroll-rail[data-style="registration"] .sp-rail-ruler-pointer,.sp-scroll-rail[data-style="registration"] .sp-rail-switch-registration {display:none!important}
+.sp-rail-ruler {pointer-events:none}
 .sp-rail-tape {fill:var(--spikey-paper,#fff);fill-opacity:.84;stroke:var(--spikey-muted,#62615a);stroke-opacity:.34;stroke-width:.8}
 .sp-rail-tick {stroke:var(--spikey-muted,#62615a);stroke-width:.8;stroke-opacity:.72}
 .sp-rail-tick--major {stroke:var(--spikey-ink,#111);stroke-width:1;stroke-opacity:.9}
 .sp-rail-label {fill:var(--spikey-ink,#111);font:600 7px var(--font-mono-ui,monospace)}
-.sp-reg-crop,.sp-reg-target {fill:none;stroke:var(--spikey-muted,#62615a);stroke-width:.85;stroke-opacity:.75}
-.sp-reg-crop {stroke-width:1.2;stroke-opacity:.85}
 .sp-rail-base,.sp-rail-progress {fill:none;stroke-linecap:round}
 .sp-rail-base {stroke:var(--spikey-muted,#62615a);stroke-opacity:.45;stroke-width:.8}
-.sp-scroll-rail[data-style="registration"] .sp-rail-base {stroke-dasharray:2 5}
 .sp-rail-progress {stroke:currentColor;stroke-width:1.5;stroke-dasharray:1 1;stroke-dashoffset:1}
 .sp-scroll-rail__track:focus-visible {outline:1.5px dashed currentColor;outline-offset:3px;border-radius:8px}
 .sp-scroll-rail__thumb {position:absolute;width:36px;height:24px;transform:translate(-50%,-50%);pointer-events:none;z-index:3;filter:drop-shadow(0 1px 2px #0002)}
@@ -301,13 +295,10 @@
 .sp-rail-anchor {position:absolute;pointer-events:auto;z-index:2;width:16px;height:16px;display:grid;place-items:center;transform:translate(-50%,-50%);cursor:pointer;outline:none;border:0;background:transparent;padding:0;color:inherit}
 .sp-rail-anchor::before {content:"";width:5px;height:5px;border:1px solid currentColor;border-radius:50%;background:var(--spikey-paper,#fff);transition:background .16s,transform .16s}
 .sp-rail-anchor[aria-current="location"]::before,.sp-rail-anchor:hover::before,.sp-rail-anchor:focus-visible::before {background:currentColor;transform:scale(1.2)}
-.sp-rail-anchor:focus-visible,.sp-rail-switch:focus-visible {outline:1px solid currentColor;outline-offset:2px}
+.sp-rail-anchor:focus-visible {outline:1px solid currentColor;outline-offset:2px}
 .sp-rail-anchor__label {position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%);color:var(--spikey-ink,#0e0e0d);background:var(--spikey-paper,#fff);border:1px solid var(--spikey-line,#0e0e0d24);padding:5px 8px;border-radius:4px;font:600 10px/1 var(--font-mono-ui,monospace);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s}
-.sp-rail-anchor:hover .sp-rail-anchor__label,.sp-rail-anchor:focus-visible .sp-rail-anchor__label,.sp-rail-switch:hover .sp-rail-anchor__label,.sp-rail-switch:focus-visible .sp-rail-anchor__label {opacity:1}
-.sp-scroll-rail:has(.sp-rail-anchor:hover,.sp-rail-switch:hover) .sp-scroll-rail__percent {opacity:0}
-.sp-rail-switch {position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:29px;height:29px;display:grid;place-items:center;border:1px solid var(--spikey-line,#0e0e0d24);border-radius:6px;background:var(--spikey-paper,#fff);color:var(--spikey-ink,#111);cursor:pointer;pointer-events:auto;padding:4px}
-.sp-rail-switch svg {width:17px;height:17px}
-.sp-rail-switch:hover {color:var(--spikey-signal,#d40201);border-color:currentColor}
+.sp-rail-anchor:hover .sp-rail-anchor__label,.sp-rail-anchor:focus-visible .sp-rail-anchor__label {opacity:1}
+.sp-scroll-rail:has(.sp-rail-anchor:hover) .sp-scroll-rail__percent {opacity:0}
 @media(prefers-reduced-motion:reduce){.sp-scroll-rail *{transition:none!important}}
 .spikey-dark .sp-services-marquee {background: transparent;border-color: #ffffff24}
 .spikey-dark .sp-services-marquee__item--bold {color: #f5f4f0}
@@ -398,3 +389,20 @@ html.spikey-dark .sp-tool-badge {border-color:#ffffff75}
 .sp-type-letter.is-grabbed::before {content:"";width:7px;height:7px;background:#d40201;border:1px solid white;position:absolute;top:-.055em;left:-.015em;pointer-events:none;z-index:2}
 @media(max-width:600px){.sp-type-tools{gap:9px 8px;margin:8px 0 12px}.sp-type-hint{display:none}.sp-type-field input{width:78px}.sp-tool-name{font-size:9px;padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){.sp-tool-badge,.sp-type-letter,.sp-type-letter::after,.sp-type-swatch{transition:none}}
+
+
+/* No separate Thank You screen: the exact disclaimer is shown in the footer. */
+#thank-you {display:none!important}
+#contact footer .sp-footer-note {
+  max-width:1320px;margin:0 auto;padding:15px 24px 0;
+  display:flex;align-items:baseline;gap:12px;
+  color:var(--spikey-muted,#62615a);font-size:12px;line-height:1.65;
+}
+#contact footer .sp-footer-note strong {
+  flex-shrink:0;font-size:11px;line-height:1.5;font-weight:700;
+  color:var(--spikey-ink,#111);text-transform:uppercase;
+  letter-spacing:.04em;
+}
+@media(max-width:640px){
+  #contact footer .sp-footer-note {flex-direction:column;gap:4px;padding:13px 16px 0}
+}

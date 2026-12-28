@@ -364,7 +364,7 @@
     });
   }
 
-  // One page-progress rail; two designer-themed skins with a direct toggle.
+  // Graduated ruler: live page progress and clickable section markers.
   function mountScrollRail() {
     if (document.querySelector(".sp-scroll-rail")) return;
     var rail=document.createElement("div");
@@ -377,37 +377,21 @@
     track.setAttribute("aria-orientation","vertical");
     track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");
     track.title="Click the scale or use arrow keys to scroll";
-    var pathData="M34 8 V332",ticks="",regMarks="";
+    var pathData="M34 8 V332",ticks="";
     for(var i=0;i<=50;i++){
       var y=8+324*i/50,major=i%5===0,mid=i%5!==0&&i%2===0;
       ticks+='<line class="sp-rail-tick'+(major?' sp-rail-tick--major':'')+'" x1="'+(major?21:mid?26:29)+'" x2="34" y1="'+y+'" y2="'+y+'"/>';
       if(i%10===0){
         ticks+='<text class="sp-rail-label" x="18" y="'+y+'" dominant-baseline="middle" text-anchor="end">'+i*2+'</text>';
-        regMarks+='<g class="sp-reg-target" transform="translate(34 '+y+')"><circle r="5.3"/><path d="M-8 0H8M0 -8V8"/></g>';
       }
     }
-    track.innerHTML='<svg viewBox="0 0 48 340" preserveAspectRatio="none" aria-hidden="true"><g class="sp-rail-ruler"><rect class="sp-rail-tape" x="2" y="0" width="36" height="340" rx="5"/>'+ticks+'</g><g class="sp-rail-registration"><path class="sp-reg-crop" d="M12 0H2V12 M12 340H2V328 M45 15V0H38 M45 325V340H38"/><g class="sp-reg-swatches"><rect x="7" y="13" width="5" height="5" fill="#00aeef"/><rect x="7" y="20" width="5" height="5" fill="#ec008c"/><rect x="7" y="27" width="5" height="5" fill="#ffd400"/><rect x="7" y="34" width="5" height="5" fill="var(--spikey-ink,#111)"/></g>'+regMarks+'</g><path class="sp-rail-base" d="'+pathData+'"/><path class="sp-rail-progress" pathLength="1" d="'+pathData+'"/></svg>';
+    track.innerHTML='<svg viewBox="0 0 48 340" preserveAspectRatio="none" aria-hidden="true"><g class="sp-rail-ruler"><rect class="sp-rail-tape" x="2" y="0" width="36" height="340" rx="5"/>'+ticks+'</g><path class="sp-rail-base" d="'+pathData+'"/><path class="sp-rail-progress" pathLength="1" d="'+pathData+'"/></svg>';
     var progress=track.querySelector(".sp-rail-progress");
     var thumb=document.createElement("div");
     thumb.className="sp-scroll-rail__thumb";thumb.setAttribute("aria-hidden","true");
-    thumb.innerHTML='<svg class="sp-rail-ruler-pointer" viewBox="0 0 36 20" aria-hidden="true"><path d="M1 10H32" stroke="currentColor" stroke-width="2.5"/><path d="M19 10 31 3 31 17Z" fill="currentColor" stroke="var(--spikey-paper,#fff)" stroke-width=".8"/></svg><svg class="sp-rail-registration-pointer" viewBox="0 0 28 28" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="#00aeef" stroke-width="1.7"/><circle cx="15" cy="13" r="9" fill="none" stroke="#ec008c" stroke-width="1.7"/><circle cx="14" cy="15" r="9" fill="none" stroke="#e6b900" stroke-width="1.7"/><circle cx="14" cy="14" r="7" fill="var(--spikey-paper,#fff)" stroke="currentColor" stroke-width="1.7"/><path d="M14 1V27M1 14H27" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.7" fill="currentColor"/></svg>';
+    thumb.innerHTML='<svg class="sp-rail-ruler-pointer" viewBox="0 0 36 20" aria-hidden="true"><path d="M1 10H32" stroke="currentColor" stroke-width="2.5"/><path d="M19 10 31 3 31 17Z" fill="currentColor" stroke="var(--spikey-paper,#fff)" stroke-width=".8"/></svg>';
     var number=document.createElement("span");number.className="sp-scroll-rail__percent";thumb.appendChild(number);
     rail.append(track,thumb);
-    var toggle=document.createElement("button");
-    toggle.type="button";toggle.className="sp-rail-switch";
-    toggle.innerHTML='<svg class="sp-rail-switch-ruler" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM8 6v5m4-5v3m4-3v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="sp-rail-switch-registration" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.6"/></svg><span class="sp-rail-anchor__label"></span>';
-    var skin="ruler";
-    try{if(localStorage.getItem("spikey-rail-style")==="registration")skin="registration";}catch(_){}
-    function setSkin(value){
-      skin=value;rail.dataset.style=skin;
-      var other=skin==="ruler"?"Print registration":"Ruler";
-      toggle.setAttribute("aria-label","Switch to "+other+" scroll indicator");
-      toggle.title="Switch to "+other;
-      toggle.querySelector("span").textContent=other;
-      try{localStorage.setItem("spikey-rail-style",skin);}catch(_){}
-    }
-    toggle.addEventListener("click",function(){setSkin(skin==="ruler"?"registration":"ruler");});
-    rail.appendChild(toggle);setSkin(skin);
     var anchors=[["top","Home"],["journey","Journey"],["work","Work"],["print","Print"],["contact","Contact"]].map(function(item){
       var b=document.createElement("button");b.type="button";b.className="sp-rail-anchor";
       b.setAttribute("aria-label","Go to "+item[1]);b.innerHTML='<span class="sp-rail-anchor__label">'+item[1]+'</span>';
@@ -682,9 +666,26 @@
     }
   }
 
+  // Keep the original professional-work disclaimer without a full-screen
+  // interruption between the print gallery and Contact.
+  function mountFooterNote(){
+    var footer=document.querySelector("#contact footer");
+    if(!footer||footer.querySelector(".sp-footer-note"))return;
+    var original=document.querySelector("#thank-you p:last-child");
+    var note=document.createElement("p");
+    note.className="sp-footer-note";
+    var label=document.createElement("strong");
+    label.textContent="Portfolio disclaimer";
+    var copy=document.createElement("span");
+    copy.textContent=(original&&original.textContent.trim())||"These designs were created during my professional experience and are presented solely as portfolio samples to demonstrate my design skills, creative approach, and visual execution.";
+    note.append(label,copy);
+    footer.insertBefore(note,footer.lastElementChild);
+  }
+
   function init() {
     window.addEventListener("resize",mountJourneyPen,{passive:true});
     function mountAll() {
+      mountFooterNote();
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();

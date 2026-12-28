@@ -359,7 +359,11 @@
         // The original motion transform still moves this mascot along the same curve.
         var size=mobile?60:112;
         var ghost=shape("svg",{"class":"sp-journey-ghost","x":-size/2,"y":-size*.83,"width":size,"height":size,"viewBox":"512 0 512 512","overflow":"hidden","aria-hidden":"true"});
-        ghost.appendChild(shape("image",{"href":"/work/spikey-studio/sticker-lab-sprites.webp","x":0,"y":0,"width":1536,"height":1024}));
+        var cropId="sp-journey-ghost-crop-"+(mobile?"mobile":"desktop");
+        var defs=shape("defs",{}),crop=shape("clipPath",{id:cropId,clipPathUnits:"userSpaceOnUse"});
+        crop.appendChild(shape("rect",{x:512,y:0,width:512,height:512}));
+        defs.appendChild(crop);ghost.appendChild(defs);
+        ghost.appendChild(shape("image",{"href":"/work/spikey-studio/sticker-lab-sprites.webp","x":0,"y":0,"width":1536,"height":1024,"clip-path":"url(#"+cropId+")"}));
         mover.appendChild(ghost);
       }
     });

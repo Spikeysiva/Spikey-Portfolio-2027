@@ -410,7 +410,7 @@ html.spikey-dark .sp-tool-badge {border-color:#ffffff75}
 /* Capsitech: temporary, equally sized interactive comparison using actual
    project artwork. Original heading and copy are unchanged. */
 #capsitech .sp-caps-legacy-folder {display:none!important}
-#capsitech .sp-caps-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,46px)}
+#capsitech .sp-caps-layout {max-width:1220px;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,46px)}
 #capsitech .sp-caps-intro {display:grid;min-width:0;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(16px,4vw,64px);row-gap:8px}
 #capsitech .sp-caps-intro h2 {font-size:clamp(2.8rem,6.4vw,6.3rem)!important;line-height:.93;grid-column:1;grid-row:1;overflow:visible}
 #capsitech .sp-caps-intro > p {grid-column:1;grid-row:2;margin:0}
@@ -482,7 +482,10 @@ html.spikey-dark #capsitech .sp-caps-desk-paper {background:linear-gradient(140d
 #capsitech .sp-caps-dialog-title {font-weight:650;font-size:14px}
 #capsitech .sp-caps-dialog-close {cursor:pointer;font:600 12px/1.2 var(--font-mono-ui,monospace);padding:8px 12px;border:1px solid var(--spikey-line);border-radius:6px;color:var(--spikey-ink);background:transparent}
 #capsitech .sp-caps-dialog-inner > img {display:block;max-width:100%;max-height:74vh;width:auto;height:auto;object-fit:contain;margin:13px auto}
-@media(max-width:900px){
+@media(min-width:768px){
+  #capsitech .sp-caps-layout {width:calc(100% - 100px)}
+}
+@media(max-width:1000px){
   #capsitech .sp-caps-intro {grid-template-columns:1fr;gap:8px}
   #capsitech .sp-caps-intro h2,#capsitech .sp-caps-intro > p,#capsitech .sp-caps-intro > div {grid-column:auto;grid-row:auto}
   #capsitech .sp-caps-intro > div {margin-top:10px}
@@ -499,3 +502,38 @@ html.spikey-dark #capsitech .sp-caps-desk-paper {background:linear-gradient(140d
   #capsitech .sp-caps-comparison,#capsitech .sp-caps-concept * {transition:none!important}
   #capsitech .sp-caps-reveal {opacity:1;transform:none}
 }
+
+/* 06 — interactive project filmstrip. */
+#capsitech .sp-caps-concept--filmstrip {grid-column:1 / -1}
+#capsitech .sp-caps-film-stage {position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3.35;min-height:235px;background:radial-gradient(ellipse at 50% 50%,var(--spikey-paper),var(--spikey-surface-alt));touch-action:pan-y;user-select:none;-webkit-user-select:none;perspective:1000px;--film-drag:0px}
+#capsitech .sp-caps-film-stage::before,#capsitech .sp-caps-film-stage::after {position:absolute;content:"";height:1px;background:var(--spikey-line);left:6%;right:6%;top:14%;pointer-events:none}
+#capsitech .sp-caps-film-stage::after {top:auto;bottom:14%}
+#capsitech .sp-caps-film-card {position:absolute;top:50%;left:calc(var(--film-x) + var(--film-drag));transform:translate(-50%,-50%) scale(var(--film-scale)) rotateY(var(--film-rotate));width:20.5%;height:86%;padding:7px;background:#fff;border:1px solid #d1cec7;border-radius:10px;overflow:hidden;cursor:grab;box-shadow:0 12px 24px -8px #0005;transition:left .4s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s,border-color .2s;touch-action:pan-y}
+#capsitech .sp-caps-film-card img {pointer-events:none;display:block;width:100%;height:100%;object-fit:contain;border-radius:5px;background:#f8f7f4;-webkit-user-drag:none}
+#capsitech .sp-caps-film-card[data-offset="-2"],#capsitech .sp-caps-film-card[data-offset="2"] {opacity:.73}
+#capsitech .sp-caps-film-card[aria-pressed="true"] {border:2px solid var(--spikey-signal);box-shadow:0 17px 35px -9px #0008;cursor:zoom-in}
+#capsitech .sp-caps-film-card:focus-visible,#capsitech .sp-caps-film-arrow:focus-visible,#capsitech .sp-caps-film-range:focus-visible {outline:2px solid var(--spikey-signal);outline-offset:3px}
+#capsitech .sp-caps-film-stage.is-dragging .sp-caps-film-card {transition:none;cursor:grabbing}
+#capsitech .sp-caps-film-arrow {position:absolute;z-index:9;top:50%;transform:translateY(-50%);width:36px;height:36px;border:1px solid var(--spikey-signal);border-radius:8px;background:var(--spikey-paper);color:var(--spikey-signal);font:400 28px/1 system-ui;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+#capsitech .sp-caps-film-arrow:hover {color:#fff;background:var(--spikey-signal)}
+#capsitech .sp-caps-film-arrow--prev {left:3%}
+#capsitech .sp-caps-film-arrow--next {right:3%}
+#capsitech .sp-caps-film-controls {gap:16px}
+#capsitech .sp-caps-film-foot {display:flex;align-items:center;gap:16px;flex:1;min-width:0}
+#capsitech .sp-caps-film-status {color:var(--spikey-muted);font:500 10px/1.4 var(--font-mono-ui,monospace);min-width:0;max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#capsitech .sp-caps-film-range {flex:1;max-width:340px;min-width:70px;height:5px;border:0;appearance:none;-webkit-appearance:none;border-radius:999px;background:linear-gradient(to right,var(--spikey-signal) 0%,var(--spikey-signal) var(--film-progress,50%),var(--spikey-line) var(--film-progress,50%),var(--spikey-line) 100%);cursor:pointer;margin:9px 8px}
+#capsitech .sp-caps-film-range::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;width:15px;height:15px;border:2px solid var(--spikey-signal);border-radius:50%;background:var(--spikey-paper)}
+#capsitech .sp-caps-film-range::-moz-range-thumb {width:12px;height:12px;border:2px solid var(--spikey-signal);border-radius:50%;background:var(--spikey-paper)}
+@media(max-width:1000px){
+  #capsitech .sp-caps-film-stage {aspect-ratio:1.9;min-height:220px}
+  #capsitech .sp-caps-film-card {width:29%;height:84%}
+}
+@media(max-width:540px){
+  #capsitech .sp-caps-film-stage {aspect-ratio:1.22;min-height:200px}
+  #capsitech .sp-caps-film-card {width:42%;height:76%;padding:4px;border-radius:6px}
+  #capsitech .sp-caps-film-arrow {width:29px;height:29px;font-size:23px}
+  #capsitech .sp-caps-film-foot {flex-direction:column;gap:5px;align-items:stretch}
+  #capsitech .sp-caps-film-status {max-width:100%}
+  #capsitech .sp-caps-film-range {flex:none;width:100%;margin:4px 0}
+}
+@media(prefers-reduced-motion:reduce){#capsitech .sp-caps-film-card {transition:none}}

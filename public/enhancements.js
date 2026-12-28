@@ -713,7 +713,7 @@
       var top=document.createElement("div");top.className="sp-caps-concept-header";
       var heading=document.createElement("h3");heading.className="sp-caps-concept-title";
       var n=document.createElement("span");n.className="sp-caps-concept-number";n.textContent=num;
-      heading.append(n,document.createTextNode(title));
+      heading.append(n,document.createTextNode(" "+title));
       var reset=button("Reset","sp-caps-button sp-caps-button--reset");
       reset.setAttribute("aria-label","Reset "+title+" artwork");
       top.append(heading,reset);
@@ -800,9 +800,91 @@
       panel.append(top,board,info);
       return panel;
     }
+    function buildFilmstrip(){
+      var panel=document.createElement("article");panel.className="sp-caps-concept sp-caps-concept--filmstrip";
+      var top=document.createElement("div");top.className="sp-caps-concept-header";
+      var heading=document.createElement("h3");heading.className="sp-caps-concept-title";
+      var n=document.createElement("span");n.className="sp-caps-concept-number";n.textContent="06";
+      heading.append(n,document.createTextNode(" Interactive Filmstrip"));
+      var reset=button("Reset","sp-caps-button sp-caps-button--reset");reset.setAttribute("aria-label","Reset Interactive Filmstrip");top.append(heading,reset);
+      var stage=document.createElement("div");stage.className="sp-caps-film-stage";
+      stage.setAttribute("aria-label","Interactive filmstrip artwork carousel");
+      var prev=button("‹","sp-caps-film-arrow sp-caps-film-arrow--prev"),next=button("›","sp-caps-film-arrow sp-caps-film-arrow--next");
+      prev.setAttribute("aria-label","Previous filmstrip artwork");next.setAttribute("aria-label","Next filmstrip artwork");
+      var cards=[],active=2,gesture=null,ignoreClickUntil=0;
+      var info=document.createElement("div");info.className="sp-caps-concept-controls sp-caps-film-controls";
+      var status=document.createElement("span");status.className="sp-caps-film-status";status.setAttribute("aria-live","polite");
+      var range=document.createElement("input");range.type="range";range.min="1";range.max=String(files.length);range.step="1";range.className="sp-caps-film-range";range.setAttribute("aria-label","Filmstrip artwork");
+      var view=button("View artwork ↗","sp-caps-button sp-caps-button--view");
+      var foot=document.createElement("div");foot.className="sp-caps-film-foot";foot.append(status,range);
+      info.append(foot,view);
+      function render(focus){
+        cards.forEach(function(card,i){
+          var d=i-active;
+          if(d>Math.floor(files.length/2))d-=files.length;
+          if(d<-Math.floor(files.length/2))d+=files.length;
+          card.dataset.offset=String(d);
+          card.style.setProperty("--film-x",(50+d*15.4)+"%");
+          card.style.setProperty("--film-scale",String(d===0?1:Math.abs(d)===1?.82:.67));
+          card.style.setProperty("--film-rotate",(d===0?0:d>0?-13:13)+"deg");
+          card.style.zIndex=String(5-Math.abs(d));
+          card.setAttribute("aria-pressed",String(i===active));card.tabIndex=i===active?0:-1;
+        });
+        range.value=String(active+1);
+        range.style.setProperty("--film-progress",(active/(files.length-1)*100)+"%");
+        range.setAttribute("aria-valuetext",String(active+1)+" of "+files.length+": "+files[active].name);
+        status.textContent=String(active+1).padStart(2,"0")+" / "+String(files.length).padStart(2,"0")+"  ·  "+files[active].name;
+        view.setAttribute("aria-label","View "+files[active].name+" in Interactive Filmstrip");
+        if(focus)cards[active].focus({preventScroll:true});
+      }
+      function go(index,focus){
+        active=((index%files.length)+files.length)%files.length;render(focus);
+      }
+      files.forEach(function(file,i){
+        var card=button("","sp-caps-film-card");card.setAttribute("aria-label",file.name+" "+(i+1));card.title="Select "+file.name;
+        var img=document.createElement("img");img.src=file.src;img.alt=file.name;img.draggable=false;img.loading="lazy";img.decoding="async";card.appendChild(img);
+        card.addEventListener("click",function(){if(Date.now()<ignoreClickUntil)return;if(i===active)showArtwork(file,card);else go(i,false);});
+        card.addEventListener("keydown",function(e){
+          if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(active+(e.key==="ArrowLeft"?-1:1),true);}
+          else if(e.key==="Home"||e.key==="End"){e.preventDefault();go(e.key==="Home"?0:files.length-1,true);}
+        });
+        cards.push(card);stage.appendChild(card);
+      });
+      stage.append(prev,next);
+      prev.addEventListener("click",function(){go(active-1,false);});
+      next.addEventListener("click",function(){go(active+1,false);});
+      reset.addEventListener("click",function(){go(2,false);});
+      range.addEventListener("input",function(){go(Number(range.value)-1,false);});
+      view.addEventListener("click",function(){showArtwork(files[active],view);});
+      stage.addEventListener("pointerdown",function(e){
+        if(e.button!==0||e.target.closest(".sp-caps-film-arrow")||gesture)return;
+        gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dragged:false};
+      });
+      stage.addEventListener("pointermove",function(e){
+        if(!gesture||gesture.id!==e.pointerId)return;
+        var dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+        if(!gesture.dragged&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){
+          gesture.dragged=true;stage.setPointerCapture(e.pointerId);stage.classList.add("is-dragging");
+        }
+        if(gesture.dragged){gesture.dx=dx;stage.style.setProperty("--film-drag",Math.max(-80,Math.min(80,dx))+"px");}
+      });
+      function finish(e){
+        if(!gesture||gesture.id!==e.pointerId)return;
+        var g=gesture;gesture=null;stage.classList.remove("is-dragging");stage.style.setProperty("--film-drag","0px");
+        if(g.dragged){
+          ignoreClickUntil=Date.now()+250;
+          if(e.type==="pointerup"&&Math.abs(g.dx)>22)go(active+(g.dx<0?1:-1),false);
+          if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId);
+        }
+      }
+      stage.addEventListener("pointerup",finish);stage.addEventListener("pointercancel",finish);stage.addEventListener("lostpointercapture",finish);
+      stage.addEventListener("pointerleave",function(e){if(gesture&&!gesture.dragged)finish(e);});
+      panel.append(top,stage,info);render(false);return panel;
+    }
     comparison.append(
       buildConcept("artboard","01","Creative Artboard",[[23,54,-12,2],[37,45,-7,3],[52,49,2,6],[67,47,7,4],[80,55,12,2]]),
-      buildConcept("desk","05","Creative Desk",[[27,51,-13,2],[38,48,-8,3],[50,49,-2,6],[62,48,8,4],[74,52,15,2]])
+      buildConcept("desk","05","Creative Desk",[[27,51,-13,2],[38,48,-8,3],[50,49,-2,6],[62,48,8,4],[74,52,15,2]]),
+      buildFilmstrip()
     );
     old.classList.add("sp-caps-legacy-folder");old.inert=true;old.setAttribute("aria-hidden","true");
     intro.classList.add("sp-caps-intro");layout.classList.add("sp-caps-layout");
@@ -844,6 +926,18 @@
       mountToolOrbit();
       mountKineticTitle();
       mountAvailabilityBadge();
+    }
+    if(window.location.hash==="#capsitech"){
+      var started=Date.now();
+      function openComparison(){
+        var cap=document.getElementById("capsitech"),introOverlay=document.querySelector(".intro");
+        if(!cap)return;
+        if(introOverlay&&getComputedStyle(introOverlay).display!=="none"&&Date.now()-started<4500){
+          window.setTimeout(openComparison,180);return;
+        }
+        if(window.location.hash==="#capsitech"&&window.scrollY<30)cap.scrollIntoView({block:"start",behavior:"instant"});
+      }
+      window.setTimeout(openComparison,1100);
     }
     // Mount after the original compiled React page has hydrated. If hydration
     // replaces a generated element, restore only the missing enhancement.

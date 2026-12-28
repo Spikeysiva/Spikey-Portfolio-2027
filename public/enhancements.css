@@ -265,9 +265,9 @@
 @media(min-width:1280px){.sp-scroll-rail {right:12px}}
 .sp-scroll-rail__track {position:absolute;inset:0;pointer-events:auto;cursor:pointer;outline:none}
 .sp-scroll-rail__track>svg {width:100%;height:100%;overflow:visible;display:block}
-.sp-rail-base,.sp-rail-progress {fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.sp-rail-base,.sp-rail-progress {fill:none;stroke-linecap:round}
 .sp-rail-base {stroke:var(--spikey-muted,#62615a);stroke-opacity:.54;stroke-width:1.25;stroke-dasharray:3 4}
-.sp-rail-progress {stroke:currentColor;stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:1}
+.sp-rail-progress {stroke:currentColor;stroke-width:1.8;stroke-dasharray:1 2;stroke-dashoffset:1}
 .sp-scroll-rail__track:focus-visible {outline:1.5px dashed currentColor;outline-offset:3px;border-radius:12px}
 .sp-scroll-rail__thumb {position:absolute;width:27px;height:27px;transform:translate(-50%,-50%);pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px #0003)}
 .sp-scroll-rail__thumb>svg {width:100%;height:100%;display:block}
@@ -297,6 +297,8 @@
 /* Hero portrait: replaces the static Tools panel with a depth-sorted orbit. */
 #top .sp-legacy-tools,#top div[class~="w-[220px]"]:has(ul li) {display:none!important}
 #top .sp-orbit-portrait {z-index:1}
+/* Give the left social rail breathing room alongside the status card. */
+@media(min-width:1024px){#top div[class~="w-[290px]"] {left:20px}}
 /* Move the whole portrait stage down, keeping the badge orbit and labels aligned.
    The old decorative rings are hidden without touching the software badges. */
 #top div[class~="-mt-[9vw]"] {padding-top:clamp(14px,2.1vw,28px)}

@@ -789,6 +789,45 @@
     }
   }
 
+  // Self-initiated Spikey identity, independent of the game-engine project.
+  function mountSpikeyBranding(){
+    var anchor=document.querySelector("#krotox");
+    if(!anchor||document.getElementById("spikey-branding"))return;
+    var section=document.createElement("section");
+    section.id="spikey-branding";
+    section.className="sp-branding-showcase";
+    section.setAttribute("aria-labelledby","sp-branding-title");
+    section.innerHTML='<div class="sp-branding-inner">'+
+      '<div class="sp-branding-copy">'+
+      '<p class="sp-branding-label">Branding</p>'+
+      '<h2 id="sp-branding-title">SPIKEY<span> STUDIO</span></h2>'+
+      '<p class="sp-branding-description">A personal identity with a playful ghost mascot and a custom red wordmark. The sweeping K ends in a vector anchor, a nod to the tools behind every design.</p>'+
+      '<p class="sp-branding-meta">Logo design <span aria-hidden="true">·</span> Mascot <span aria-hidden="true">·</span> Visual identity</p>'+
+      '</div>'+
+      '<button type="button" class="sp-branding-art" aria-label="Enlarge Spikey Studio logo">'+
+      '<img src="/work/spikey-studio/ghost-wordmark.webp" alt="Spikey Studio logo with a playful white ghost, red custom lettering and a Bézier anchor" width="1536" height="1024" loading="lazy" decoding="async">'+
+      '<span aria-hidden="true" class="sp-branding-expand">↗</span></button>'+
+      '</div>'+
+      '<dialog class="sp-branding-dialog" aria-label="Spikey Studio logo preview"><button type="button" aria-label="Close logo preview" class="sp-branding-close">×</button><img alt="Spikey Studio ghost wordmark"></dialog>';
+    anchor.parentNode.insertBefore(section,anchor);
+    var art=section.querySelector(".sp-branding-art"),dialog=section.querySelector("dialog"),close=dialog.querySelector("button");
+    art.addEventListener("click",function(){
+      dialog.querySelector("img").src=art.querySelector("img").src;
+      if(typeof dialog.showModal==="function")dialog.showModal();
+      else dialog.setAttribute("open","");
+    });
+    close.addEventListener("click",function(){dialog.close();});
+    dialog.addEventListener("click",function(e){if(e.target===dialog)dialog.close();});
+    dialog.addEventListener("close",function(){art.focus({preventScroll:true});});
+    if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      section.classList.add("sp-branding-reveal");
+      var observer=new IntersectionObserver(function(entries){
+        if(entries[0].isIntersecting){section.classList.add("is-visible");observer.disconnect();}
+      },{threshold:.08});
+      observer.observe(section);
+    }
+  }
+
   // Keep the original professional-work disclaimer without a full-screen
   // interruption between the print gallery and Contact.
   function mountFooterNote(){
@@ -810,6 +849,7 @@
     function mountAll() {
       mountFooterNote();
       mountCapsitechFilmstrip();
+      mountSpikeyBranding();
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();

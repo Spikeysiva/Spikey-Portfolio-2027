@@ -458,3 +458,102 @@ html.spikey-dark .sp-tool-badge {border-color:#ffffff75}
   #capsitech .sp-caps-film-card,#capsitech .sp-caps-filmstrip,#capsitech .sp-caps-film-arrow {transition:none!important}
   #capsitech .sp-caps-reveal {opacity:1;transform:none}
 }
+
+/* Spikey Studio: personal brand artwork beside the existing branding work. */
+.sp-branding-showcase {
+  --sp-brand-fg:#171717;
+  --sp-brand-muted:#5d5b58;
+  --sp-brand-line:#17171718;
+  --sp-brand-red:#d50000;
+  position:relative;
+  color:var(--sp-brand-fg);
+  padding:clamp(58px,8vw,126px) clamp(24px,5.5vw,90px);
+  border-top:1px solid var(--sp-brand-line);
+  scroll-margin-top:75px;
+}
+html.spikey-dark .sp-branding-showcase {
+  --sp-brand-fg:#f6f5f1;
+  --sp-brand-muted:#c3c0ba;
+  --sp-brand-line:#ffffff25;
+  --sp-brand-red:#ff4141;
+}
+.sp-branding-inner {
+  max-width:1350px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  align-items:center;
+  gap:clamp(28px,5.5vw,84px);
+}
+.sp-branding-label {
+  color:var(--sp-brand-red);
+  font:600 12px/1.4 ui-monospace,monospace;
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  margin:0 0 20px;
+}
+.sp-branding-copy h2 {
+  font-family:var(--font-display,inherit);
+  font-size:clamp(40px,6vw,94px);
+  font-weight:900;
+  letter-spacing:-.055em;
+  line-height:.88;
+  margin:0 0 28px;
+  color:var(--sp-brand-red);
+}
+.sp-branding-copy h2 span {display:block;color:var(--sp-brand-fg);}
+.sp-branding-description {
+  color:var(--sp-brand-muted);
+  max-width:38ch;
+  font-size:clamp(15px,1.25vw,19px);
+  line-height:1.65;
+  margin:0 0 24px;
+}
+.sp-branding-meta {
+  color:var(--sp-brand-muted);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.075em;
+  text-transform:uppercase;
+  line-height:1.7;
+}
+.sp-branding-meta span {color:var(--sp-brand-red);padding:0 .24em;}
+.sp-branding-art {
+  display:block;position:relative;overflow:hidden;width:100%;
+  background:#f9f4e9;
+  padding:0;border:1px solid var(--sp-brand-line);
+  border-radius:18px;cursor:zoom-in;
+  box-shadow:0 14px 40px #00000010;
+}
+.sp-branding-art img {display:block;width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1);}
+.sp-branding-art:hover img {transform:scale(1.025);}
+.sp-branding-expand {
+  position:absolute;right:14px;bottom:14px;display:grid;place-items:center;
+  width:38px;height:38px;border-radius:50%;background:#151515;color:white;
+  font-size:18px;
+}
+.sp-branding-art:focus-visible,.sp-branding-close:focus-visible {outline:3px solid var(--sp-brand-red);outline-offset:4px;}
+.sp-branding-dialog {
+  margin:auto;padding:0;border:0;border-radius:16px;overflow:hidden;
+  max-width:min(92vw,1200px);max-height:90vh;background:#f9f4e9;
+}
+.sp-branding-dialog:not([open]) {display:none;}
+.sp-branding-dialog::backdrop {background:#000c;}
+.sp-branding-dialog img {display:block;width:auto;height:auto;max-width:100%;max-height:88vh;object-fit:contain;}
+.sp-branding-close {
+  position:absolute;right:12px;top:12px;z-index:1;border:0;
+  width:44px;height:44px;border-radius:50%;background:#151515;color:white;
+  font-size:29px;line-height:1;cursor:pointer;
+}
+.sp-branding-reveal .sp-branding-inner {opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease;}
+.sp-branding-reveal.is-visible .sp-branding-inner {opacity:1;transform:none;}
+@media(max-width:760px){
+  .sp-branding-inner {grid-template-columns:1fr;gap:28px;}
+  .sp-branding-copy h2 span {display:inline;}
+  .sp-branding-copy h2 {font-size:clamp(40px,9vw,66px);line-height:1;}
+  .sp-branding-label {margin-bottom:12px;}
+  .sp-branding-art {border-radius:12px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .sp-branding-reveal .sp-branding-inner,.sp-branding-art img {transition:none;transform:none;opacity:1;}
+}

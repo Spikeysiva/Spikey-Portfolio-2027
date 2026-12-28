@@ -479,7 +479,25 @@ html.spikey-dark .sp-tool-badge {border-color:#ffffff75}
 @media(min-width:768px){.sp-branding-adapted .sp-expression-grid {grid-template-columns:repeat(7,minmax(0,1fr));}}
 .sp-branding-adapted .sp-ghost-pose-single {display:block;position:relative;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#faf6ed}
 .sp-branding-adapted .sp-ghost-pose-single img {position:absolute;width:333.913%!important;height:222.609%!important;max-width:none!important;left:-22.174%;top:-11.956%;object-fit:fill!important}
-
 /* Keep the original oversized headline inside its column and clear of the ruler. */
 .sp-branding-adapted #krotox p[aria-hidden="true"][class*="tracking-[-0.01em]"] {font-size:clamp(3rem,8.5vw,9rem)!important;max-width:100%;}
 @media(min-width:768px){.sp-branding-adapted #krotox .md\:text-left {min-width:0;padding-right:clamp(12px,3vw,44px);}}
+
+/* Replace the retro television shell with an artboard-style design display. */
+.sp-branding-adapted .sp-design-frame {border:1px solid #777;background:#202020!important;border-radius:12px!important;padding:34px 12px 12px!important;box-shadow:0 0 65px -20px #e5090966,0 25px 50px -20px #000!important}
+.sp-branding-adapted .sp-design-canvas {aspect-ratio:540/446;background:#faf6ed!important;border-radius:3px!important;box-shadow:none!important;outline:1px solid #fff3}
+.sp-branding-adapted .sp-design-canvas img {transform:none!important;object-fit:contain!important}
+.sp-branding-adapted .sp-design-canvas > span {display:none!important}
+.sp-branding-adapted .sp-design-toolbar {inset:0 12px auto!important;height:34px;gap:8px!important;color:#c7c7c7;font:600 9px/1 ui-monospace,monospace;letter-spacing:.07em;white-space:nowrap}
+.sp-branding-adapted .sp-artboard-dot {width:8px;height:8px;flex:none;background:#e50909;border-radius:2px}
+.sp-branding-adapted .sp-artboard-zoom {margin-left:auto;color:#999}
+.sp-branding-adapted .sp-tv-feet {display:none!important}
+.sp-branding-adapted .sp-brand-concept-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,440px)!important}
+.sp-branding-adapted .sp-brand-concept-pair img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;border-radius:3px;background:#fff}
+.sp-branding-adapted .sp-ghost-reference {display:block;background:#fff;border-radius:8px;overflow:hidden}
+.sp-branding-adapted .sp-ghost-reference img {display:block;width:100%;height:auto;max-height:470px;object-fit:contain}
+.sp-branding-adapted .sp-expression-crop {aspect-ratio:1;background:#faf6ed;width:95%!important}
+
+.sp-branding-adapted .sp-design-toolbar > span {display:none!important}
+.sp-branding-adapted .sp-design-toolbar::before {content:"SPIKEY STUDIO / ARTBOARD";border-left:7px solid #e50909;padding-left:9px}
+.sp-branding-adapted .sp-design-toolbar::after {content:"100%";margin-left:auto;color:#999}

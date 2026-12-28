@@ -816,7 +816,7 @@
       ["Krotox is a game engine for creators. Its mascot, Kroxi, lives inside the O of the wordmark — so the logo still reads as Krotox when the character is all you see.","Spikey Studio is a personal creative brand. Its curious ghost mascot peeks over a custom red wordmark, with a sweeping K that ends in a vector anchor."],
       ["Kroxi","Spikey"],
       ["Digital creature","Creative ghost"],
-      ["Facial expression inspired by the Toothless character","A curious little ghost with a playful personality"],
+      ["Facial expression inspired by the Toothless character","Mascot inspiration — playful ghost stickers"],
       ["logo final ↑","logo final ↑"]
     ].forEach(function(pair){replaceText(pair[0],pair[1]);});
     function swap(img,file,alt,width,height){
@@ -830,42 +830,52 @@
       img.style.removeProperty("background-repeat");
     }
     function bySource(path){return article.querySelector('img[src="'+path+'"]');}
-    swap(bySource("/work/krotox-brand/screen.webp"),"ghost-wordmark.webp","Spikey Studio",1536,1024);
+    var screen=bySource("/work/krotox-brand/screen.webp");
+    if(screen){
+      var canvas=screen.closest(".scanlines"),frame=canvas.parentElement;
+      canvas.classList.remove("scanlines");canvas.classList.add("sp-design-canvas");
+      frame.classList.add("sp-design-frame");
+      var toolbar=canvas.nextElementSibling;
+      if(toolbar){toolbar.classList.add("sp-design-toolbar");}
+      if(frame.nextElementSibling)frame.nextElementSibling.classList.add("sp-tv-feet");
+      swap(screen,"ghost-wordmark.webp","Spikey Studio",1536,1024);
+    }
     swap(bySource("/work/krotox-brand/wordmark.webp"),"ghost-wordmark.webp","Spikey Studio final logo",1536,1024);
-    swap(bySource("/work/krotox-brand/sketch.webp"),"mascot-exploration.webp","Earlier Spikey mascot concepts",1774,887);
+    var sketch=bySource("/work/krotox-brand/sketch.webp");
+    if(sketch){
+      var concept=sketch.closest("figure");
+      swap(sketch,"concept-red-wordmark.webp","Spikey Studio angular red wordmark",1536,1024);
+      if(concept){
+        concept.classList.add("sp-brand-concept-pair");
+        var second=document.createElement("img");
+        second.loading="lazy";second.decoding="async";
+        swap(second,"concept-ghost-wordmark.webp","Spikey Studio rounded ghost logo",1536,1024);
+        concept.appendChild(second);
+      }
+    }
     swap(bySource("/work/krotox-brand/sheet.webp"),"ghost-wordmark.webp","Selected Spikey Studio wordmark and mascot",1536,1024);
     swap(bySource("/work/krotox-brand/merch.webp"),"brand-applications.webp","Spikey Studio merchandise and stationery concept mockups",1440,960);
     var picture=article.querySelector('picture source[srcset="/work/krotox-brand/dragon-look.webp"]');
-    if(picture)picture.srcset=root+"ghost-expressions.webp";
+    if(picture)picture.srcset=root+"headphone-ghost.webp";
     var ghost=bySource("/work/krotox-brand/dragon-look.gif");
     if(ghost){
-      swap(ghost,"ghost-expressions.webp","Spikey ghost mascot expression sheet",1536,1024);
-      ghost.classList.add("sp-ghost-expression-source");
-      ghost.parentElement.classList.add("sp-ghost-pose-single");
+      swap(ghost,"headphone-ghost.webp","Headphone ghost sticker supplied by the designer",736,1104);
+      ghost.parentElement.classList.add("sp-ghost-reference");
     }
-    // Fit the existing expression sheet into the same eight-card gallery
-    // without generating new poses. Crop each original expression with CSS.
+    // Seven illustrated sticker expressions in the original gallery.
     var cards=article.querySelectorAll('ul li:has(img[src*="/work/krotox/t/"])');
-    var poses=[
-      {name:"Default",x:102,y:55,size:460},
-      {name:"Happy",x:536,y:55,size:460},
-      {name:"Thinking",x:990,y:55,size:460},
-      {name:"Wink",x:0,y:528,size:385},
-      {name:"Surprised",x:384,y:528,size:385},
-      {name:"Sleepy",x:768,y:528,size:385},
-      {name:"Excited",x:1151,y:528,size:385}
-    ];
+    var poses=["Default","Happy","Thinking","Wink","Surprised","Sleepy","Excited"];
     cards.forEach(function(card,i){
       var img=card.querySelector("img"),label=card.querySelector("p");
       if(i>=poses.length){card.classList.add("sp-unused-expression");return;}
-      var pose=poses[i];
-      swap(img,"ghost-expressions.webp",pose.name+" ghost expression",1536,1024);
+      var index=i+1;
+      swap(img,"ghost-stickers.webp",poses[i]+" ghost expression",1774,887);
       img.parentElement.classList.add("sp-expression-crop");
-      img.style.setProperty("--pose-width",(1536/pose.size*100)+"%");
-      img.style.setProperty("--pose-height",(1024/pose.size*100)+"%");
-      img.style.setProperty("--pose-left",(-pose.x/pose.size*100)+"%");
-      img.style.setProperty("--pose-top",(-pose.y/pose.size*100)+"%");
-      label.textContent=pose.name;
+      img.style.setProperty("--pose-width","400%");
+      img.style.setProperty("--pose-height","200%");
+      img.style.setProperty("--pose-left",(-(index%4)*100)+"%");
+      img.style.setProperty("--pose-top",(-Math.floor(index/4)*100)+"%");
+      label.textContent=poses[i];
       card.parentElement.classList.add("sp-expression-grid");
     });
     // Keep both original type and palette locations within their animated wrappers.

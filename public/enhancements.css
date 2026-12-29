@@ -1440,3 +1440,6 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
 .sp-deck-stage{min-height:clamp(360px,54cqw,720px)}
 @keyframes sp-orbit-depth{0%,100%{z-index:9}24%{z-index:-1}74%{z-index:9}}
 @media(max-width:760px){.sp-deck-stage{min-height:clamp(350px,86cqw,550px)}}
+/* Diagonal ribbon follows the marked slope without covering the main title. */
+#journey .sp-journey-deck .sp-deck-ribbon{bottom:2%;left:-2%}
+@media(max-width:760px){#journey .sp-journey-deck .sp-deck-ribbon{bottom:9%;left:0}}

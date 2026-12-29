@@ -537,6 +537,26 @@
     measure();
   }
 
+  // Keep the mascot attached to the portrait rather than the viewport.
+  function mountShoulderGhost(){
+    var portrait=document.querySelector('#top img[src*="portrait-cut/"]');
+    if(!portrait)return;
+    var wrap=portrait.parentElement;
+    if(wrap.querySelector(".sp-shoulder-ghost"))return;
+    var ghost=document.createElement("button");
+    ghost.type="button";ghost.className="sp-shoulder-ghost";
+    ghost.setAttribute("aria-label","Say hello to the shoulder ghost");
+    ghost.title="Say hello!";
+    ghost.innerHTML='<span aria-hidden="true"></span>';
+    wrap.appendChild(ghost);
+    var timer,pose=0;
+    ghost.addEventListener("click",function(){
+      pose=(pose+1)%3;ghost.dataset.pose=String(pose);
+      ghost.classList.remove("sp-shoulder-hop");void ghost.offsetWidth;ghost.classList.add("sp-shoulder-hop");
+      clearTimeout(timer);timer=setTimeout(function(){ghost.classList.remove("sp-shoulder-hop")},650);
+    });
+  }
+
   // HERO: convert the original oversized DESIGNER lettering into a small type lab.
   function mountKineticTitle() {
     var hero=document.getElementById("top");
@@ -1475,6 +1495,7 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
       mountWorkMenu();
       mountKineticTitle();
       mountToolOrbit();
+      mountShoulderGhost();
       mountAvailabilityBadge();
       mountFooterNote();
       mountFooterFarewell();

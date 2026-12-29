@@ -1571,3 +1571,48 @@ html.spikey-dark .sp-social-accent::after{background:#ff3935}
  .sp-social-display{font-size:clamp(32px,8vw,54px)}
 }
 @media(prefers-reduced-motion:reduce){.sp-option-a-contact>span:last-child{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Contact C — Sticker Desk. Existing React brief and submission logic are preserved. */
+#contact .sp-contact-desk-title{font:700 clamp(44px,5.3vw,79px)/.94 var(--font-display,Arial,sans-serif);letter-spacing:-.044em;word-spacing:.09em;color:var(--spikey-ink,#111);margin:0 0 clamp(32px,4.1vw,56px)}
+.sp-contact-desk-title>span{display:block}
+.sp-contact-desk-title em{font-style:normal;display:inline-block;position:relative;color:#d40201;transform-origin:left center;white-space:nowrap}
+.sp-contact-desk-title em::after{content:"";display:inline-block;width:.42em;height:.46em;margin-left:.03em;vertical-align:top;background:currentColor;clip-path:polygon(0 38%,15% 0,30% 4%,24% 40%,47% 12%,60% 20%,39% 51%,83% 35%,90% 51%,47% 70%,33% 74%,27% 59%,10% 58%);transform:translateY(-.13em)}
+.sp-contact-desk-title em:hover{animation:sp-clicks-pop .55s cubic-bezier(.22,.8,.28,1) both}
+html.spikey-dark .sp-contact-desk-title em{color:#ff3935}
+#contact .sp-contact-desk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:start}
+#contact .sp-contact-desk-aside,#contact .sp-contact-desk-form{grid-column:auto!important;min-width:0}
+.sp-contact-desk-aside{padding:0 clamp(0px,1vw,12px)}
+.sp-contact-desk-stage{height:clamp(190px,19vw,250px);width:100%;position:relative;isolation:isolate;touch-action:pan-y}
+.sp-contact-desk-ghost{--ghost-x:0px;--ghost-y:0px;position:absolute;top:calc(50% - 18px);left:50%;width:clamp(130px,13vw,180px);aspect-ratio:1;transform:translate(calc(-50% + var(--ghost-x)),calc(-50% + var(--ghost-y))) rotate(-8deg);border:1px dashed var(--spikey-ink,#111);padding:4px;display:block;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:2;transition:border-color .2s,box-shadow .2s}
+.sp-contact-desk-ghost.sp-ghost-grabbed{cursor:grabbing;border-color:#d40201;box-shadow:0 0 0 1px #d40201}
+.sp-contact-desk-ghost i{position:absolute;width:8px;height:8px;background:var(--spikey-paper,#fff);border:1px solid var(--spikey-ink,#111);pointer-events:none}
+.sp-contact-desk-ghost i:nth-of-type(1){top:-4px;left:-4px}.sp-contact-desk-ghost i:nth-of-type(2){top:-4px;right:-4px}.sp-contact-desk-ghost i:nth-of-type(3){bottom:-4px;left:-4px}.sp-contact-desk-ghost i:nth-of-type(4){bottom:-4px;right:-4px}
+.sp-contact-ghost-art{display:block;width:100%;height:100%;aspect-ratio:1;background:url('/work/spikey-studio/sticker-lab-sprites.webp') 50% 0%/300% 200% no-repeat;filter:drop-shadow(0 4px 3px #0003);pointer-events:none;transition:transform .2s ease}
+.sp-contact-desk-ghost[data-pose="1"] .sp-contact-ghost-art{background-position:100% 0%}
+.sp-contact-desk-ghost[data-pose="2"] .sp-contact-ghost-art{background-position:0% 100%}
+.sp-contact-desk-ghost:hover .sp-contact-ghost-art{transform:scale(1.04) rotate(3deg)}
+.sp-contact-desk-ghost.sp-ghost-pop .sp-contact-ghost-art{animation:sp-contact-ghost-pop .65s cubic-bezier(.24,.8,.32,1) both}
+@keyframes sp-contact-ghost-pop{0%,100%{transform:translateY(0) rotate(0) scale(1)}30%{transform:translateY(-15px) rotate(-8deg) scale(1.06)}65%{transform:translateY(3px) rotate(5deg) scale(.97)}}
+.sp-contact-desk-ghost:focus-visible,.sp-contact-ghost-reset:focus-visible{outline:2px solid #d40201;outline-offset:5px}
+.sp-contact-ghost-tools{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:13px;font:600 9px/1.3 var(--font-jetbrains,monospace);text-transform:uppercase;letter-spacing:.05em;color:var(--spikey-muted,#555)}
+.sp-contact-ghost-reset{border:1px solid var(--spikey-line,#ccc);border-radius:999px;background:none;padding:4px 8px;color:inherit;cursor:pointer}
+.sp-contact-ghost-reset:hover{color:#d40201;border-color:#d40201}
+#contact .sp-contact-desk-note{position:relative;width:88%;max-width:34ch;margin:24px auto 30px!important;padding:20px 19px;background:#f8f0dd;color:#171613!important;border-radius:2px;box-shadow:3px 8px 15px #0002;transform:rotate(-3deg);font-size:15px;line-height:1.6}
+.sp-contact-desk-note::before{content:"";position:absolute;left:50%;top:-9px;width:68px;height:18px;background:#d40201;transform:translateX(-50%) rotate(4deg);clip-path:polygon(2% 0,100% 3%,97% 100%,0 96%);opacity:.94}
+#contact .sp-contact-desk-aside>ul{margin-top:28px!important}
+#contact .sp-contact-desk-aside>ul li>div:nth-child(2){gap:8px}
+#contact .sp-contact-desk-aside>ul li a.group{flex-wrap:wrap}
+#contact .sp-contact-desk-aside>ul li a.group>span:first-child{width:100%}
+#contact .sp-contact-desk-aside>ul li:nth-child(2)>div:nth-child(2),#contact .sp-contact-desk-aside>ul li:nth-child(3)>div:nth-child(2){flex-wrap:wrap}
+#contact .sp-contact-desk-aside>ul li:nth-child(2)>div:nth-child(2)>span:first-child,#contact .sp-contact-desk-aside>ul li:nth-child(3)>div:nth-child(2)>span:first-child{width:100%}
+#contact .sp-contact-desk-form{border:1.5px solid #d40201!important;border-radius:18px!important;background:var(--spikey-paper,#fff)!important;box-shadow:0 12px 35px #d402010c!important;padding:clamp(22px,3vw,42px)!important}
+html.spikey-dark #contact .sp-contact-desk-form{background:#141413!important;border-color:#ff3935!important;box-shadow:0 18px 40px #0004!important}
+#contact .sp-contact-desk-form button[aria-pressed="true"]{background:#d40201!important;border-color:#d40201!important;color:#fff!important}
+#contact .sp-contact-desk-form button[aria-pressed="false"]:hover{border-color:#d40201!important;color:#d40201!important}
+html.spikey-dark #contact .sp-contact-desk-form button[aria-pressed="false"]:hover{color:#ff3935!important;border-color:#ff3935!important}
+#contact .sp-contact-desk-form button[type="submit"]{background:var(--spikey-ink,#111);color:var(--spikey-paper,#fff);font-weight:700}
+#contact .sp-contact-desk-form button[type="submit"]:hover{background:#d40201;color:white}
+#contact .sp-contact-desk-form button[type="submit"]:focus-visible{outline:2px solid #d40201;outline-offset:4px}
+@media(min-width:768px){#contact .sp-contact-desk-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,3vw,48px)}}
+@media(max-width:767px){#contact .sp-contact-desk-title{font-size:clamp(35px,8.9vw,64px);margin-bottom:25px}.sp-contact-desk-aside{display:flex;flex-direction:column}.sp-contact-desk-stage{height:220px}.sp-contact-desk-ghost{width:140px}#contact .sp-contact-desk-note{width:86%;max-width:38ch}#contact .sp-contact-desk-aside>ul{margin-top:0!important}}
+@media(prefers-reduced-motion:reduce){.sp-contact-desk-ghost,.sp-contact-ghost-art,.sp-contact-desk-title em{animation:none!important;transition:none!important}}

@@ -1518,6 +1518,88 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     if (contact) { contact.classList.add("sp-option-a-contact"); contact.setAttribute("aria-label","Let’s make something that clicks."); }
   }
 
+  function mountContactStickerDesk() {
+    var section = document.getElementById("contact");
+    var heading = section && section.querySelector("h2.sp-option-a-contact");
+    var form = section && section.querySelector("form");
+    if (!heading || !form || section.querySelector(".sp-contact-desk-stage")) return;
+    var aside = heading.parentElement;
+    var grid = form.parentElement;
+    if (aside.parentElement !== grid) return;
+    grid.classList.add("sp-contact-desk-grid");
+    aside.classList.add("sp-contact-desk-aside");
+    form.classList.add("sp-contact-desk-form");
+    heading.classList.add("sp-lettering-original");
+
+    var display = document.createElement("div");
+    display.className = "sp-contact-desk-title";
+    display.setAttribute("aria-hidden", "true");
+    display.innerHTML = '<span>LET’S MAKE</span><span>SOMETHING THAT <em>CLICKS.</em></span>';
+    grid.parentElement.insertBefore(display, grid);
+
+    var stage = document.createElement("div");
+    stage.className = "sp-contact-desk-stage";
+    stage.innerHTML = '<button class="sp-contact-desk-ghost" type="button" aria-label="SPIKEY ghost: click to change expression, drag or use arrow keys to move"><span class="sp-contact-ghost-art" aria-hidden="true"></span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></button><div class="sp-contact-ghost-tools"><span>Drag or tap the ghost</span><button type="button" class="sp-contact-ghost-reset" aria-label="Reset ghost position">↺ Reset</button></div>';
+    heading.insertAdjacentElement("afterend", stage);
+    var note = aside.querySelector(":scope > p");
+    if (note) note.classList.add("sp-contact-desk-note");
+    var ghost = stage.querySelector(".sp-contact-desk-ghost");
+    var reset = stage.querySelector(".sp-contact-ghost-reset");
+    var x = 0, y = 0, pose = 0, active = null, moved = false, timer, suppressClick = false;
+    function position() {
+      var maxX = Math.max(0, (stage.clientWidth - ghost.offsetWidth) / 2 - 12);
+      var maxY = Math.max(0, (stage.clientHeight - 42 - ghost.offsetHeight) / 2 - 8);
+      x = Math.max(-maxX, Math.min(maxX,x));
+      y = Math.max(-maxY, Math.min(maxY,y));
+      ghost.style.setProperty("--ghost-x",x+"px");
+      ghost.style.setProperty("--ghost-y",y+"px");
+    }
+    function react() {
+      pose = (pose+1)%3;
+      ghost.dataset.pose = String(pose);
+      ghost.classList.remove("sp-ghost-pop");
+      void ghost.offsetWidth;
+      ghost.classList.add("sp-ghost-pop");
+      clearTimeout(timer);
+      timer = setTimeout(function(){ghost.classList.remove("sp-ghost-pop");},680);
+    }
+    ghost.addEventListener("pointerdown",function(e){
+      if(e.button!==0)return;
+      moved=false;suppressClick=false;
+      active={id:e.pointerId,sx:e.clientX,sy:e.clientY,x:x,y:y};
+      ghost.setPointerCapture(e.pointerId);
+      ghost.classList.add("sp-ghost-grabbed");
+    });
+    ghost.addEventListener("pointermove",function(e){
+      if(!active||active.id!==e.pointerId)return;
+      var dx=e.clientX-active.sx,dy=e.clientY-active.sy;
+      if(Math.hypot(dx,dy)>5)moved=true;
+      if(moved){x=active.x+dx;y=active.y+dy;position();}
+    });
+    function end(e){
+      if(!active||active.id!==e.pointerId)return;
+      suppressClick=moved;active=null;
+      ghost.classList.remove("sp-ghost-grabbed");
+      if(ghost.hasPointerCapture(e.pointerId))ghost.releasePointerCapture(e.pointerId);
+    }
+    ghost.addEventListener("pointerup",end);
+    ghost.addEventListener("pointercancel",end);
+    ghost.addEventListener("lostpointercapture",end);
+    ghost.addEventListener("click",function(e){
+      if(suppressClick&&e.detail!==0){suppressClick=false;return;}
+      suppressClick=false;react();
+    });
+    ghost.addEventListener("keydown",function(e){
+      var d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+      if(!d&&e.key!=="Home")return;
+      e.preventDefault();
+      if(e.key==="Home"){x=0;y=0;}else{var n=e.shiftKey?20:8;x+=d[0]*n;y+=d[1]*n;}
+      position();
+    });
+    reset.addEventListener("click",function(){x=0;y=0;pose=0;ghost.dataset.pose="0";position();});
+    if("ResizeObserver" in window)new ResizeObserver(position).observe(stage);
+  }
+
   function init() {
     function mountAll() {
       mountWorkMenu();
@@ -1531,6 +1613,7 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
       mountStickerLab();
       mountServicesSection();
       mountOptionAHeadings();
+      mountContactStickerDesk();
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();

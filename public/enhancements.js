@@ -1087,11 +1087,7 @@
     var anchor = document.createElement("div");
     anchor.className = "sp-pin-anchor";
     anchor.innerHTML =
-      '<div class="sp-pin-title-top">' +
-      '<span class="sp-pin-word">SER</span>' +
-      '<span class="sp-pin-badge">01—11</span>' +
-      '</div>' +
-      '<span class="sp-pin-word">VICES</span>' +
+      '<h2 class="sp-pin-sticker-title"><img src="/work/spikey-studio/services-lettering.webp" alt="Services" decoding="async"></h2>' +
       '<p class="sp-pin-sub">Drag any polaroid · Click to inspect</p>';
 
     var masterPin = document.createElement("span");
@@ -1413,7 +1409,7 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     ];
 
     var wrap=document.createElement("div");wrap.className="sp-journey-deck";
-    wrap.innerHTML='<header class="sp-jheader"><h2 aria-label="JOURNEY"><svg class="sp-journey-filter" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><filter id="sp-journey-recolour" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 -1 0 0 0" result="redMask"/><feComponentTransfer in="redMask" result="solidMask"><feFuncA type="linear" slope="2.5" intercept="-0.15"/></feComponentTransfer><feComposite in="solidMask" in2="SourceAlpha" operator="in" result="safeMask"/><feFlood class="sp-journey-tint" flood-color="#d40201" result="newFill"/><feComposite in="newFill" in2="safeMask" operator="in" result="paint"/><feComposite in="paint" in2="SourceGraphic" operator="over"/></filter></defs></svg><img class="sp-journey-lettering sp-journey-letter-fill" src="/work/spikey-studio/journey-lettering.webp" alt="" decoding="async"></h2><button class="sp-journey-title-ghost" type="button" aria-label="Wave to the Journey ghost"><img src="/work/spikey-studio/journey-hug-ghost.webp" alt="" decoding="async"><span aria-hidden="true"></span></button></header><div class="sp-deck-stage"><svg class="sp-deck-orbit" aria-hidden="true"><path class="sp-deck-orbit-guide" fill="none" pathLength="100"></path><path class="sp-deck-orbit-spin" fill="none" pathLength="100"></path></svg><div class="sp-deck-cards" role="group" aria-label="Collectible career cards"></div><div class="sp-deck-ghost-track"><button type="button" class="sp-deck-ghost" aria-label="Wave to the SPIKEY ghost"></button></div></div><div class="sp-deck-picker" role="group" aria-label="Select a career card"></div><div class="sp-deck-controls"><button type="button" class="sp-deck-prev" aria-label="Previous card">←</button><button type="button" class="sp-deck-flip">↻ Flip card</button><button type="button" class="sp-deck-next" aria-label="Next card">→</button></div><p class="sp-deck-hint">Select a card, then flip to reveal the story.</p>';
+    wrap.innerHTML='<header class="sp-jheader"><h2 aria-label="JOURNEY"><svg class="sp-journey-filter" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><filter id="sp-journey-recolour" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 -1 0 0 0" result="redMask"/><feComponentTransfer in="redMask" result="solidMask"><feFuncA type="linear" slope="2.5" intercept="-0.15"/></feComponentTransfer><feComposite in="solidMask" in2="SourceAlpha" operator="in" result="safeMask"/><feFlood class="sp-journey-tint" flood-color="#d40201" result="newFill"/><feComposite in="newFill" in2="safeMask" operator="in" result="paint"/><feComposite in="paint" in2="SourceGraphic" operator="over"/></filter></defs></svg><img class="sp-journey-lettering sp-journey-letter-fill" src="/work/spikey-studio/journey-lettering-noborder.webp" alt="" decoding="async"></h2><button class="sp-journey-title-ghost" type="button" aria-label="Wave to the Journey ghost"><img src="/work/spikey-studio/journey-hug-ghost.webp" alt="" decoding="async"><span aria-hidden="true"></span></button></header><div class="sp-deck-stage"><svg class="sp-deck-orbit" aria-hidden="true"><path class="sp-deck-orbit-guide" fill="none" pathLength="100"></path><path class="sp-deck-orbit-spin" fill="none" pathLength="100"></path></svg><div class="sp-deck-cards" role="group" aria-label="Collectible career cards"></div><div class="sp-deck-ghost-track"><button type="button" class="sp-deck-ghost" aria-label="Wave to the SPIKEY ghost"></button></div></div><div class="sp-deck-picker" role="group" aria-label="Select a career card"></div><div class="sp-deck-controls"><button type="button" class="sp-deck-prev" aria-label="Previous card">←</button><button type="button" class="sp-deck-flip">↻ Flip card</button><button type="button" class="sp-deck-next" aria-label="Next card">→</button></div><p class="sp-deck-hint">Select a card, then flip to reveal the story.</p>';
     var cards=wrap.querySelector(".sp-deck-cards"),picker=wrap.querySelector(".sp-deck-picker"),flip=wrap.querySelector(".sp-deck-flip");
     var cardButtons=[],pickButtons=[],active=2,flipped=false;
     var shortNames=["Freelancing","Nexolt","Mediagarh","GameWise"];
@@ -1506,6 +1502,23 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     });
   }
 
+  function mountStickerSectionHeadings() {
+    [
+      { selector: "#social h2", asset: "social-lettering.webp", className: "sp-social-lettering" },
+      { selector: "#contact h2", asset: "contact-lettering.webp", className: "sp-contact-lettering" }
+    ].forEach(function (config) {
+      var heading = document.querySelector(config.selector);
+      if (!heading || heading.nextElementSibling?.classList.contains(config.className)) return;
+      var lettering = document.createElement("img");
+      lettering.className = "sp-section-lettering " + config.className;
+      lettering.src = "/work/spikey-studio/" + config.asset;
+      lettering.alt = "";
+      lettering.decoding = "async";
+      heading.classList.add("sp-lettering-original");
+      heading.insertAdjacentElement("afterend", lettering);
+    });
+  }
+
   function init() {
     function mountAll() {
       mountWorkMenu();
@@ -1518,6 +1531,7 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
       mountSpikeyBranding();
       mountStickerLab();
       mountServicesSection();
+      mountStickerSectionHeadings();
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();

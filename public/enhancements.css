@@ -1495,3 +1495,15 @@ html.sp-heading-custom #journey .sp-journey-lettering{filter:url(#sp-journey-rec
 }
 #journey .sp-journey-deck .sp-jheader{width:min(68%,890px)}
 @media(max-width:760px){#journey .sp-journey-deck .sp-jheader{width:92%}}
+
+/* Borderless SPIKEY display lettering, shared across the chosen headings. */
+.sp-lettering-original{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.sp-section-lettering{display:block;height:auto;max-width:100%;object-fit:contain;object-position:left center;margin:0 0 1rem;filter:drop-shadow(0 2px 1px #0002)}
+.sp-social-lettering{width:min(100%,900px)}
+.sp-contact-lettering{width:min(100%,500px)}
+.sp-pin-anchor{width:min(100%,340px);transform:rotate(-3deg)}
+.sp-pin-sticker-title{margin:0;line-height:1;width:100%}
+.sp-pin-sticker-title img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 1px #0002)}
+.sp-pushpin--master{left:5%;top:90%}
+@media(min-width:960px){.sp-pin-anchor{width:27%;max-width:340px}.sp-pin-controls{top:23%}}
+@media(max-width:600px){.sp-social-lettering{width:100%}.sp-contact-lettering{width:min(100%,380px)}.sp-pin-anchor{width:min(88%,320px)}}

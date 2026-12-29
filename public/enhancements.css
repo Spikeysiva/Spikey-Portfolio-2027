@@ -1507,3 +1507,8 @@ html.sp-heading-custom #journey .sp-journey-lettering{filter:url(#sp-journey-rec
 .sp-pushpin--master{left:5%;top:90%}
 @media(min-width:960px){.sp-pin-anchor{width:27%;max-width:340px}.sp-pin-controls{top:23%}}
 @media(max-width:600px){.sp-social-lettering{width:100%}.sp-contact-lettering{width:min(100%,380px)}.sp-pin-anchor{width:min(88%,320px)}}
+/* Give the heading intrinsic space before its image loads and keep threads away from the lettering. */
+.sp-pin-sticker-title img{aspect-ratio:720/170}
+.sp-pin-anchor{z-index:7}
+.sp-pushpin--master{left:94%;top:86%}
+@media(min-width:960px){.sp-pin-anchor{z-index:7}}

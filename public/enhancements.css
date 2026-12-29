@@ -1477,3 +1477,21 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
  #journey .sp-deck-stage{margin-top:-4px}
 }
 @media(prefers-reduced-motion:reduce){.sp-journey-title-ghost,.sp-journey-title-ghost img,.sp-journey-title-ghost span,.sp-journey-letter-fill{transition:none!important;animation:none!important}}
+
+/* Approved rounded sticker wordmark, compact and visually connected to the orbit. */
+#journey .sp-journey-deck .sp-jheader{width:min(77%,980px);max-width:none;aspect-ratio:auto;height:auto;margin:0 auto;align-items:center;padding:0}
+#journey .sp-journey-deck .sp-jheader h2{width:87%;margin-left:0;flex:none}
+.sp-journey-filter{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.sp-journey-lettering{height:auto;width:100%;display:block;object-fit:contain}
+.sp-journey-tint{flood-color:var(--sp-heading-color,#d40201)}
+html.sp-heading-custom #journey .sp-journey-lettering{filter:url(#sp-journey-recolour) drop-shadow(0 3px 2px #0003)}
+.sp-journey-title-ghost{width:24%;right:-1.5%;top:49%}
+#journey .sp-deck-stage{margin-top:clamp(-84px,-5.8cqw,-35px)}
+@media(max-width:760px){
+ #journey .sp-journey-deck .sp-jheader{width:95%;height:auto;aspect-ratio:auto;margin:0 auto}
+ #journey .sp-journey-deck .sp-jheader h2{width:86%}
+ .sp-journey-title-ghost{width:25%;right:-2%}
+ #journey .sp-deck-stage{margin-top:-30px}
+}
+#journey .sp-journey-deck .sp-jheader{width:min(68%,890px)}
+@media(max-width:760px){#journey .sp-journey-deck .sp-jheader{width:92%}}

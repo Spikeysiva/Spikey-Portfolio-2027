@@ -1415,3 +1415,28 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
 .sp-deck-picker,.sp-deck-controls,.sp-deck-hint{position:relative;z-index:2}
 .sp-deck-ghost{left:0;bottom:-1%;width:clamp(70px,13cqw,150px)}
 @media(max-width:760px){.sp-deck-ring{width:86%;top:46%}.sp-deck-ghost{width:clamp(65px,17cqw,100px);bottom:-1%;left:0}}
+
+/* Clear directional orbit: animated red segments and a mascot on the same path. */
+#journey .sp-journey-deck .sp-jheader{position:relative;padding-bottom:clamp(116px,11vw,178px);margin-bottom:0}
+#journey .sp-journey-deck .sp-deck-ribbon{position:absolute;left:-3%;bottom:19%;margin:0;transform:rotate(-20deg);transform-origin:50% 50%;white-space:nowrap}
+.sp-deck-orbit{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible;stroke-linecap:round;stroke-width:clamp(10px,1.75cqw,22px)}
+.sp-deck-orbit-guide{stroke:#d40201;opacity:.18}
+.sp-deck-orbit-spin{stroke:#e30909;stroke-dasharray:19 6;stroke-dashoffset:0;animation:sp-orbit-dashes 10s linear infinite;animation-play-state:paused}
+.sp-deck-ghost-track{position:absolute;top:0;left:0;width:clamp(68px,9cqw,110px);aspect-ratio:1;z-index:9;offset-rotate:0deg;offset-anchor:center;offset-distance:0%;animation:sp-orbit-ghost 10s linear infinite;animation-play-state:paused;pointer-events:none}
+.sp-deck-ghost-track>.sp-deck-ghost{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;aspect-ratio:1}
+.sp-deck-visible .sp-deck-orbit-spin,.sp-deck-visible .sp-deck-ghost-track{animation-play-state:running}
+@keyframes sp-orbit-dashes{to{stroke-dashoffset:-100}}
+@keyframes sp-orbit-ghost{0%{offset-distance:0%}100%{offset-distance:100%}}
+/* Put the ghost behind the cards on the far half of the loop. */
+.sp-deck-ghost-track{animation-name:sp-orbit-ghost,sp-orbit-depth;animation-duration:10s,10s;animation-timing-function:linear,steps(1,end);animation-iteration-count:infinite,infinite}
+@keyframes sp-orbit-depth{0%,100%{z-index:9}24%{z-index:0}74%{z-index:9}}
+@media(max-width:760px){
+ #journey .sp-journey-deck .sp-jheader{padding-bottom:78px}
+ #journey .sp-journey-deck .sp-deck-ribbon{left:0;bottom:16%;transform:rotate(-13deg)}
+ .sp-deck-ghost-track{width:clamp(51px,14cqw,83px)}
+ .sp-deck-orbit{stroke-width:clamp(8px,2.4cqw,14px)}
+}
+@media(prefers-reduced-motion:reduce){.sp-deck-orbit-spin,.sp-deck-ghost-track{animation:none!important}}
+.sp-deck-stage{min-height:clamp(360px,54cqw,720px)}
+@keyframes sp-orbit-depth{0%,100%{z-index:9}24%{z-index:-1}74%{z-index:9}}
+@media(max-width:760px){.sp-deck-stage{min-height:clamp(350px,86cqw,550px)}}

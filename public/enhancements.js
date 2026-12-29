@@ -1413,7 +1413,7 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     ];
 
     var wrap=document.createElement("div");wrap.className="sp-journey-deck";
-    wrap.innerHTML='<header class="sp-jheader"><h2>JOURNEY</h2><p class="sp-deck-ribbon">COLLECTIBLE CARDS</p></header><div class="sp-deck-stage"><div class="sp-deck-ring" aria-hidden="true"><span></span></div><div class="sp-deck-cards" role="group" aria-label="Collectible career cards"></div><button type="button" class="sp-deck-ghost" aria-label="Wave to the SPIKEY ghost"></button></div><div class="sp-deck-picker" role="group" aria-label="Select a career card"></div><div class="sp-deck-controls"><button type="button" class="sp-deck-prev" aria-label="Previous card">←</button><button type="button" class="sp-deck-flip">↻ Flip card</button><button type="button" class="sp-deck-next" aria-label="Next card">→</button></div><p class="sp-deck-hint">Select a card, then flip to reveal the story.</p>';
+    wrap.innerHTML='<header class="sp-jheader"><h2>JOURNEY</h2><p class="sp-deck-ribbon">COLLECTIBLE CARDS</p></header><div class="sp-deck-stage"><svg class="sp-deck-orbit" aria-hidden="true"><path class="sp-deck-orbit-guide" fill="none" pathLength="100"></path><path class="sp-deck-orbit-spin" fill="none" pathLength="100"></path></svg><div class="sp-deck-cards" role="group" aria-label="Collectible career cards"></div><div class="sp-deck-ghost-track"><button type="button" class="sp-deck-ghost" aria-label="Wave to the SPIKEY ghost"></button></div></div><div class="sp-deck-picker" role="group" aria-label="Select a career card"></div><div class="sp-deck-controls"><button type="button" class="sp-deck-prev" aria-label="Previous card">←</button><button type="button" class="sp-deck-flip">↻ Flip card</button><button type="button" class="sp-deck-next" aria-label="Next card">→</button></div><p class="sp-deck-hint">Select a card, then flip to reveal the story.</p>';
     var cards=wrap.querySelector(".sp-deck-cards"),picker=wrap.querySelector(".sp-deck-picker"),flip=wrap.querySelector(".sp-deck-flip");
     var cardButtons=[],pickButtons=[],active=2,flipped=false;
     var shortNames=["Freelancing","Nexolt","Mediagarh","GameWise"];
@@ -1447,6 +1447,24 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     ghost.addEventListener("click",function(){pose=(pose+1)%3;ghost.dataset.pose=String(pose);ghost.classList.remove("is-hopping");void ghost.offsetWidth;ghost.classList.add("is-hopping")});
     section.appendChild(wrap);section.classList.remove("sp-journey-scrapbook");section.classList.add("sp-journey-collectibles");
     select(2,false);
+    // Both the moving dashes and the ghost follow this exact responsive ellipse.
+    var stage=wrap.querySelector(".sp-deck-stage"),orbit=wrap.querySelector(".sp-deck-orbit"),ghostTrack=wrap.querySelector(".sp-deck-ghost-track");
+    function layoutOrbit(){
+      var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+      var mobile=w<700,angle=-19,rad=angle*Math.PI/180,rx=w*(mobile?.41:.45);
+      var ghostRadius=ghostTrack.offsetWidth/2,ryMax=Math.max(32,h/2-ghostRadius-14);
+      var ry=Math.min(rx*(mobile?.82:.58),Math.sqrt(Math.max(900,ryMax*ryMax-Math.pow(rx*Math.sin(rad),2)))/Math.cos(rad));
+      var cx=w/2,cy=h/2;
+      function point(t){return [cx+rx*Math.cos(t)*Math.cos(rad)-ry*Math.sin(t)*Math.sin(rad),cy+rx*Math.cos(t)*Math.sin(rad)+ry*Math.sin(t)*Math.cos(rad)].map(function(n){return n.toFixed(2)}).join(" ")}
+      var start=point(Math.PI*.67),opposite=point(Math.PI*1.67),arc=" A "+rx.toFixed(2)+" "+ry.toFixed(2)+" "+angle+" 0 1 ";
+      var d="M "+start+arc+opposite+arc+start+" Z";
+      orbit.setAttribute("viewBox","0 0 "+w+" "+h);
+      orbit.querySelectorAll("path").forEach(function(path){path.setAttribute("d",d)});
+      ghostTrack.style.offsetPath='path("'+d+'")';
+    }
+    layoutOrbit();
+    if("ResizeObserver" in window){var orbitObserver=new ResizeObserver(layoutOrbit);orbitObserver.observe(stage);}
+    else window.addEventListener("resize",layoutOrbit,{passive:true});
     if("IntersectionObserver" in window){
       var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){wrap.classList.toggle("sp-deck-visible",entry.isIntersecting)})},{threshold:0.04});
       observer.observe(wrap.querySelector(".sp-deck-stage"));

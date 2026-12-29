@@ -6,23 +6,83 @@
 <meta name="description" content="Get to know Spikey, a graphic designer based in Chennai, and explore his creative journey.">
 <link rel="icon" href="/favicon.ico">
 <script>try{if(localStorage.getItem('spikey-theme')==='dark')document.documentElement.classList.add('spikey-dark');var c=localStorage.getItem('spikey-title-color');if(/^#[0-9a-f]{6}$/i.test(c||'')){document.documentElement.classList.add('sp-heading-custom');document.documentElement.style.setProperty('--sp-heading-color',c)}}catch(e){}</script>
-<link rel="stylesheet" href="/features/portfolio.css"><link rel="stylesheet" href="/works/work.css"><link rel="stylesheet" href="/enhancements.css"><link rel="stylesheet" href="/about/about.css">
-<script type="module" src="/features/portfolio.js"></script><script defer src="/enhancements.js"></script>
+<link rel="stylesheet" href="/features/portfolio.css"><link rel="stylesheet" href="/works/work.css"><link rel="stylesheet" href="/enhancements.css"><link rel="stylesheet" href="/about/about.css?v=canvas1">
+<script type="module" src="/features/portfolio.js"></script><script defer src="/about/about.js?v=canvas1"></script>
 </head>
 <body class="sp-about-page">
 <nav class="work-nav" aria-label="Main navigation"><div class="nav-inner"><a href="/" class="home-link" aria-label="Back to portfolio">spikey<span>.</span></a><div class="nav-links"><a href="/">Home</a><a href="/about/" aria-current="page">About</a><a href="/works/">Work</a><a href="/#play-store">Services</a><a href="/#contact">Contact</a></div><a class="back-link" href="/">← Home</a></div></nav>
 <main class="sp-about-main">
-<section class="sp-about-hero" aria-labelledby="about-heading">
-  <div class="sp-about-intro">
-    <p class="work-kicker"><span>SPIKEY / ABOUT ME</span><span>CHENNAI, INDIA</span></p>
-    <h1 id="about-heading">ABOUT<span>.</span></h1>
-    <p class="sp-about-lead">Hey, I’m <strong>Spikey.</strong> A graphic designer based in Chennai, Tamil Nadu, with experience in visual identity, social media campaigns, branding and game creatives.</p>
-    <p class="sp-about-copy">I cook up visuals that click — whether it’s a chill idea or a wild one. Here’s a look at how my creative journey has evolved.</p>
-    <a class="sp-about-jump" href="#journey">Explore my journey <span aria-hidden="true">↓</span></a>
+<section class="studio-canvas" aria-labelledby="about-heading" id="about-canvas">
+  <div class="canvas-ruler canvas-ruler-top" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>600</span><span>800</span><span>1000</span><span>1200</span></div>
+  <div class="canvas-ruler canvas-ruler-side" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>600</span></div>
+  <div class="canvas-heading">
+    <div class="canvas-name-block"><p class="canvas-kicker">ABOUT ME <span>✳</span> Chennai, India</p><h1 id="about-heading">Spikey<span>.</span></h1><p class="canvas-role">GRAPHIC DESIGNER <span>✦</span> 2D MOTION</p></div>
+    <div class="canvas-motto" data-move="motto"><button type="button" class="note-grip" aria-label="Move design motto"></button><span class="paper-tape"></span><p>Design that<br>clicks.</p><span class="motto-star">✳</span></div>
   </div>
-  <figure class="sp-about-portrait"><img src="/work/portrait-cut/01.webp" alt="Spikey, graphic designer" width="550" height="550"><figcaption>THAT'S ME <span>✦</span></figcaption></figure>
+  <div class="canvas-layout">
+    <aside class="canvas-left">
+      <div class="canvas-note" data-move="skills">
+        <span class="paper-tape"></span><button type="button" class="note-grip" aria-label="Move skills note"></button>
+        <h2>What I do</h2>
+        <ul><li>Visual identity</li><li>Social media creatives</li><li>Packaging design</li><li>Game visuals</li><li>2D motion &amp; illustration</li></ul>
+      </div>
+      <div class="canvas-intro" data-layer="notes">
+        <p>Hey, I’m <strong>Spikey.</strong> A graphic designer based in Chennai, creating visual identities, campaigns, packaging and game creatives.</p>
+        <a href="#journey" class="canvas-jump">My creative journey <span>↓</span></a>
+      </div>
+      <div class="hand-note" aria-hidden="true" data-layer="notes">Stay curious.<br><span>Keep creating!</span> ↗</div>
+    </aside>
+    <div class="canvas-art">
+      <div class="canvas-toolbar" role="group" aria-label="Canvas drawing tools">
+        <button type="button" data-tool="select" aria-pressed="true" title="Select and move notes" aria-label="Select tool">➤</button>
+        <button type="button" data-tool="pen" aria-pressed="false" title="Draw on the canvas" aria-label="Pen tool">✎</button>
+        <button type="button" data-toggle="guides" aria-pressed="true" title="Toggle guides" aria-label="Toggle guides">▧</button>
+        <button type="button" data-tool="clear" title="Clear doodles" aria-label="Clear doodles">⌫</button>
+      </div>
+      <div class="canvas-portrait-stage">
+        <div class="canvas-brush" aria-hidden="true"></div>
+        <div class="portrait-outline" data-layer="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><span>PORTRAIT / 01</span></div>
+        <figure class="canvas-portrait"><img src="/work/portrait-cut/01.webp" alt="Spikey, graphic designer" width="1080" height="1440" fetchpriority="high"></figure>
+        <div class="canvas-thats-me" data-layer="notes" aria-hidden="true">that's me <span>↙</span></div>
+        <button class="canvas-ghost" type="button" aria-label="Play with the SPIKEY ghost" data-layer="ghost" title="Tap to change expression"><span></span></button>
+        <canvas id="studio-draw" aria-label="Draw with the pen tool"></canvas>
+        <div class="canvas-tag" aria-hidden="true">✦ <span>CREATE</span></div>
+      </div>
+      <div class="canvas-tool-hint" aria-live="polite">Select tool · drag taped notes</div>
+    </div>
+    <aside class="canvas-right">
+      <div class="studio-panel layer-panel">
+        <header><span>◈</span><h2>Studio layers</h2><span class="panel-dots" aria-hidden="true">•••</span></header>
+        <button type="button" data-layer-toggle="ghost" aria-pressed="true"><span>◉</span> Ghost sticker <span class="layer-state">ON</span></button>
+        <button type="button" data-layer-toggle="notes" aria-pressed="true"><span>◉</span> Scribbles &amp; bio <span class="layer-state">ON</span></button>
+        <button type="button" data-layer-toggle="guides" aria-pressed="true"><span>◉</span> Canvas guides <span class="layer-state">ON</span></button>
+        <button type="button" class="reset-canvas">↻ Reset canvas</button>
+      </div>
+      <div class="studio-panel palette-panel">
+        <header><span>●</span><h2>Studio palette</h2></header>
+        <div class="canvas-colors" role="group" aria-label="Canvas accent color">
+          <button type="button" data-color="#d40201" style="--swatch:#d40201" aria-label="Red" aria-pressed="true"></button><button type="button" data-color="#2854d4" style="--swatch:#2854d4" aria-label="Blue" aria-pressed="false"></button><button type="button" data-color="#b2d000" style="--swatch:#b2d000" aria-label="Lime" aria-pressed="false"></button><button type="button" data-color="#252525" style="--swatch:#252525" aria-label="Ink" aria-pressed="false"></button>
+        </div><p>Accent <span id="accent-value">#D40201</span></p>
+      </div>
+      <div class="canvas-mini-work" data-move="preview"><button type="button" class="note-grip" aria-label="Move project preview"></button><span class="paper-tape"></span><a href="/works/"><img src="/work/spikey-studio/ghost-wordmark.webp" alt="SPIKEY studio brand identity" width="1536" height="1024"><span>Currently creating <b>↗</b></span></a></div>
+    </aside>
+  </div>
+  <div class="canvas-footer"><span>SPIKEY / CREATIVE WORKSPACE</span><span>DRAG · DRAW · EXPLORE</span></div>
 </section>
-<section id="journey" aria-label="Creative journey"><noscript><h2>Journey</h2><p>2021–2023 · Freelancing &amp; Learning</p><p>2023–2024 · Nexolt Visuals</p><p>Jan–Dec 2025 · Mediagarh</p><p>Dec 2025–Present · Capsitech / GameWise</p></noscript></section>
+
+<section id="journey" class="film-journey" aria-labelledby="film-heading">
+  <header class="film-header"><div><p class="film-kicker">2021 — PRESENT</p><h2 id="film-heading">JOURNEY<span>.</span></h2></div><div class="film-annotation">A few frames from<br>my creative story. <span>↘</span></div><button class="film-ghost" type="button" aria-label="Wave to the journey ghost"><span></span></button></header>
+  <div class="film-outer">
+    <div class="film-strip" tabindex="0" role="group" aria-label="Career film strip, scroll to browse">
+      <button class="film-frame" type="button" data-frame="0" aria-pressed="true"><span class="film-frame-top">01 <b>2021–2023</b></span><img src="/work/natural-purely/01.webp" alt="Natural Purely packaging artwork" width="600" height="400" loading="lazy"><span class="film-frame-name">Freelancing &amp; Learning</span></button>
+      <button class="film-frame" type="button" data-frame="1" aria-pressed="false"><span class="film-frame-top">02 <b>2023–2024</b></span><img src="/journey/nexolt.webp" alt="Nexolt career milestone illustration" width="600" height="400" loading="lazy"><span class="film-frame-name">Nexolt Visuals</span></button>
+      <button class="film-frame" type="button" data-frame="2" aria-pressed="false"><span class="film-frame-top">03 <b>JAN–DEC 2025</b></span><img src="/work/izee-print/02.webp" alt="IZee print campaign" width="600" height="400" loading="lazy"><span class="film-frame-name">Mediagarh</span></button>
+      <button class="film-frame" type="button" data-frame="3" aria-pressed="false"><span class="film-frame-top">04 <b>DEC 2025–PRESENT</b></span><img src="/work/game-banners/01.webp" alt="Arctic Waddle game artwork" width="600" height="400" loading="lazy"><span class="film-frame-name">Capsitech / GameWise</span></button>
+    </div>
+  </div>
+  <div class="film-controls"><span class="film-count"><b>01</b> / 04</span><div class="film-progress" aria-hidden="true"><span></span></div><div class="film-arrows"><button class="film-prev" type="button" aria-label="Previous career milestone">←</button><button class="film-next" type="button" aria-label="Next career milestone">→</button></div></div>
+  <article class="film-detail" aria-live="polite"><div><p class="film-date">2021–2023</p><h3>Freelancing &amp; Learning</h3><p class="film-tags">Packaging · Amazon listings · Gaming thumbnails</p></div><p class="film-description">Packaging for Natural Purely, Amazon product design for Zapiq and thumbnails for gaming creators including 8Bit Mafia, 8Bit Luci, Yeah Noob Gamer and Nexolt.</p></article>
+</section>
 <div class="work-end sp-about-end"><a href="/works/">Explore the projects <strong>See my work <span>↗</span></strong></a><a href="/#contact" class="to-top">Let’s make something that clicks ↗</a></div>
 </main>
 <footer class="work-footer"><span>© SPIKEY 2027</span><a href="/#contact">Contact me</a><a href="/">Back to portfolio ↗</a></footer>

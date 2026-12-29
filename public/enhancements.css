@@ -1454,3 +1454,26 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
 /* Tuck the diagonal heading closer to the leading card, as marked. */
 #journey .sp-journey-deck .sp-jheader h2{bottom:clamp(-116px,-8.5cqw,-48px)}
 @media(max-width:760px){#journey .sp-journey-deck .sp-jheader h2{bottom:-12px}}
+
+/* Hand-drawn Journey sticker lettering; live palette fill and a separate interactive mascot. */
+#journey .sp-journey-deck .sp-jheader{display:flex;align-items:center;justify-content:center;width:100%;max-width:1250px;height:auto;aspect-ratio:4.35;padding:0;margin:0 auto 0;position:relative;isolation:isolate;z-index:3}
+#journey .sp-journey-deck .sp-jheader h2{position:relative;left:auto;bottom:auto;width:86%;height:auto;flex:none;margin:0 auto 0 0;transform:none;font-size:0;line-height:1;overflow:visible}
+.sp-journey-lettering{display:block;overflow:visible;width:100%;height:auto;filter:drop-shadow(0 4px 2px #0003)}
+.sp-journey-letter-fill{fill:var(--sp-heading-color,#d40201);transition:fill .22s ease}
+.sp-journey-title-ghost{position:absolute;z-index:2;right:-1%;top:50%;transform:translateY(-50%) rotate(4deg);width:22%;aspect-ratio:1;display:block;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;transition:transform .26s ease;filter:drop-shadow(0 3px 2px #0003)}
+.sp-journey-title-ghost img,.sp-journey-title-ghost span{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .15s ease}
+.sp-journey-title-ghost span{background:url('/work/spikey-studio/sticker-lab-sprites.webp') 50% 0%/300% 200% no-repeat;opacity:0}
+.sp-journey-title-ghost:hover{transform:translateY(-56%) rotate(-5deg) scale(1.05)}
+.sp-journey-title-ghost:focus-visible{outline:3px solid #d40201;outline-offset:4px;border-radius:35%}
+.sp-journey-title-ghost.is-waving{animation:sp-title-ghost-wave 1s cubic-bezier(.2,.72,.36,1) both}
+.sp-journey-title-ghost.is-waving img{opacity:0}
+.sp-journey-title-ghost.is-waving span{opacity:1}
+@keyframes sp-title-ghost-wave{0%,100%{transform:translateY(-50%) rotate(4deg)}25%{transform:translateY(-75%) rotate(-12deg) scale(1.08)}55%{transform:translateY(-58%) rotate(9deg)}75%{transform:translateY(-63%) rotate(-7deg)}}
+#journey .sp-deck-stage{margin-top:clamp(-24px,-1.7cqw,-8px)}
+@media(max-width:760px){
+ #journey .sp-journey-deck .sp-jheader{aspect-ratio:3.85;height:auto;margin:0 auto 4px;padding:0}
+ #journey .sp-journey-deck .sp-jheader h2{width:86%;left:auto;bottom:auto;transform:none}
+ .sp-journey-title-ghost{width:24%;right:-2%}
+ #journey .sp-deck-stage{margin-top:-4px}
+}
+@media(prefers-reduced-motion:reduce){.sp-journey-title-ghost,.sp-journey-title-ghost img,.sp-journey-title-ghost span,.sp-journey-letter-fill{transition:none!important;animation:none!important}}

@@ -550,7 +550,7 @@
     var field=document.createElement("label");field.className="sp-type-field";field.textContent="Edit type";
     var input=document.createElement("input");input.type="text";input.maxLength=16;input.value="DESIGNER";input.autocomplete="off";input.setAttribute("aria-label","Edit kinetic headline text");
     field.appendChild(input);tools.appendChild(field);
-    var palette=document.createElement("div");palette.className="sp-type-colors";palette.setAttribute("role","group");palette.setAttribute("aria-label","Designer, Journey and footer colours");palette.title="Changes Designer, Journey and the footer marquee";
+    var palette=document.createElement("div");palette.className="sp-type-colors";palette.setAttribute("role","group");palette.setAttribute("aria-label","Designer, Journey and footer colours");palette.title="Changes Designer, Journey and the footer sticker";
     var currentColor="auto",storedColor="auto";
     try{storedColor=localStorage.getItem("spikey-title-color")||"auto";}catch(_){}
     if(storedColor!=="auto"&&!/^#[0-9a-f]{6}$/i.test(storedColor))storedColor="auto";
@@ -580,7 +580,7 @@
     var custom=document.createElement("label");custom.className="sp-type-custom";custom.title="Custom title colour";custom.textContent="+";
     var color=document.createElement("input");color.type="color";color.value="#d40201";color.setAttribute("aria-label","Choose custom title colour");custom.appendChild(color);
     color.addEventListener("input",function(){setColor(color.value);custom.style.setProperty("--picked",color.value);});
-    palette.appendChild(custom);var paletteLabel=document.createElement("span");paletteLabel.className="sp-type-palette-label";paletteLabel.textContent="Titles";paletteLabel.title="Applies to Designer, Journey and the footer marquee";tools.appendChild(paletteLabel);tools.appendChild(palette);
+    palette.appendChild(custom);var paletteLabel=document.createElement("span");paletteLabel.className="sp-type-palette-label";paletteLabel.textContent="Titles";paletteLabel.title="Applies to Designer, Journey and the footer sticker";tools.appendChild(paletteLabel);tools.appendChild(palette);
     var reset=document.createElement("button");reset.type="button";reset.className="sp-type-reset";reset.textContent="Reset";reset.title="Reset text, colour and letter positions";
     tools.appendChild(reset);
     var hint=document.createElement("span");hint.className="sp-type-hint";hint.textContent="Drag the letters";tools.appendChild(hint);
@@ -1370,6 +1370,87 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     }
   }
 
+  // A single responsive scrapbook path. Real portfolio artwork replaces generic boxes.
+  function mountJourneyScrapbook(){
+    var section=document.getElementById("journey");
+    if(!section||section.querySelector(".sp-scrapbook"))return;
+    var stages=[
+      {date:"2021–2023",title:"Freelancing & Learning",tags:"Packaging · Amazon listings · Gaming thumbnails",description:"Packaging for Natural Purely, Amazon product design for Zapiq and thumbnails for gaming creators including 8Bit Mafia, 8Bit Luci, Yeah Noob Gamer and Nexolt.",photos:[["/work/natural-purely/01.webp","Natural Purely packaging artwork"],["/work/natural-purely/02.webp","Natural Purely packaging artwork"]]},
+      {date:"2023–2024",title:"Nexolt Visuals",tags:"Social campaigns · Branding",description:"Part-time / remote. Created social media campaigns and branding materials for clients.",photos:[["/journey/nexolt.webp","Nexolt career milestone illustration"]],note:"PART TIME / REMOTE"},
+      {date:"JAN–DEC 2025",title:"Mediagarh",tags:"Print · Ads · Brand manuals",description:"Handled client projects across print, social, ads and brand manuals. Recognised with a company-sponsored trip to Malaysia for outstanding performance.",photos:[["/work/izee-print/02.webp","IZee print campaign"],["/work/brand-manuals/01.webp","Brand manual portfolio artwork"]],stamp:true},
+      {date:"DEC 2025–PRESENT",title:"Capsitech / GameWise",tags:"Play Store creatives · Game icons · UI visuals",description:"Designing game icons, Play Store creatives, UI visuals, branding and marketing materials for mobile games.",photos:[["/work/game-banners/01.webp","Arctic Waddle store artwork"],["/work/app-icons/05.webp","GameWise mobile game icon"]]}
+    ];
+    var book=document.createElement("div");book.className="sp-scrapbook";
+    book.innerHTML='<header class="sp-jheader"><h2>JOURNEY</h2><p>MY CREATIVE JOURNEY<br>A PATH OF DESIGN, EXPLORATION AND GROWTH.</p></header><div class="sp-jtimeline"><svg class="sp-jpath" aria-hidden="true"><path class="sp-jguide" fill="none"/><path class="sp-jprogress" fill="none"/></svg><span class="sp-jghost" aria-hidden="true"></span><div class="sp-jnow"><span class="sp-jpin" aria-hidden="true">●</span><strong>NOW</strong></div></div>';
+    var timeline=book.querySelector(".sp-jtimeline"),now=book.querySelector(".sp-jnow");
+    stages.forEach(function(stage,i){
+      var row=document.createElement("article");row.className="sp-jrow "+(i%2?"sp-jleft":"sp-jright");
+      var content=document.createElement("div");content.className="sp-jcard";
+      var top=document.createElement("div");top.className="sp-jheading";
+      var point=document.createElement("span");point.className="sp-jpoint";point.setAttribute("aria-hidden","true");
+      var date=document.createElement("span");date.className="sp-jdate";date.textContent=stage.date;
+      var title=document.createElement("h3");title.textContent=stage.title;
+      var tags=document.createElement("p");tags.className="sp-jtags";tags.textContent=stage.tags;
+      top.append(point,date,title,tags);
+      var collage=document.createElement("div");collage.className="sp-jcollage";
+      stage.photos.forEach(function(photo){var figure=document.createElement("figure");figure.className="sp-jphoto";var img=document.createElement("img");img.src=photo[0];img.alt=photo[1];img.loading="lazy";img.decoding="async";figure.appendChild(img);collage.appendChild(figure);});
+      if(stage.note){var note=document.createElement("div");note.className="sp-jpaper-note";note.textContent=stage.note;collage.appendChild(note);}
+      if(stage.stamp){var stamp=document.createElement("div");stamp.className="sp-jstamp";stamp.innerHTML='<strong>MALAYSIA</strong><span>✈</span><small>PERFORMANCE<br>RECOGNITION · 2025</small>';collage.appendChild(stamp);}
+      var desc=document.createElement("p");desc.className="sp-jdesc";desc.textContent=stage.description;
+      content.append(top,collage,desc);row.appendChild(content);timeline.insertBefore(row,now);
+    });
+    section.appendChild(book);section.classList.add("sp-journey-scrapbook");
+    var svg=timeline.querySelector("svg"),base=svg.querySelector(".sp-jguide"),progress=svg.querySelector(".sp-jprogress"),ghost=timeline.querySelector(".sp-jghost");
+    var length=0,frame=0,reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    function layout(){
+      if(!section.isConnected)return;
+      var b=timeline.getBoundingClientRect(),w=timeline.clientWidth,h=timeline.clientHeight;
+      if(!w||!h)return;
+      svg.setAttribute("viewBox","0 0 "+w+" "+h);
+      var mobile=w<700;
+      function center(el){var r=el.getBoundingClientRect();return {x:r.left+r.width/2-b.left,y:r.top+r.height/2-b.top};}
+      var points=[{x:mobile?20:w*.18,y:0}].concat(Array.from(timeline.querySelectorAll(".sp-jpoint")).map(center),[center(now.querySelector(".sp-jpin"))]);
+      var d="M"+points[0].x+" "+points[0].y;
+      for(var i=1;i<points.length;i++){
+        var a=points[i-1],z=points[i],dy=z.y-a.y;
+        var x1=mobile?Math.max(7,a.x-14):a.x+(i%2?-.12:.12)*w;
+        var x2=mobile?Math.max(7,z.x-14):z.x+(i%2?.09:-.12)*w;
+        d+=" C"+x1+" "+(a.y+dy*.45)+" "+x2+" "+(z.y-dy*.45)+" "+z.x+" "+z.y;
+      }
+      base.setAttribute("d",d);progress.setAttribute("d",d);length=progress.getTotalLength();
+      progress.style.strokeDasharray=String(length);update();
+    }
+    function update(){
+      frame=0;
+      if(!section.isConnected||!length)return;
+      var b=timeline.getBoundingClientRect(),p=reduced.matches?1:Math.max(0,Math.min(1,(window.innerHeight*.58-b.top)/Math.max(1,b.height-window.innerHeight*.12)));
+      progress.style.strokeDashoffset=String(length*(1-p));
+      var pos=progress.getPointAtLength(p*length);
+      ghost.style.left=pos.x+"px";ghost.style.top=pos.y+"px";
+    }
+    function queue(){if(!frame&&section.isConnected)frame=requestAnimationFrame(update);}
+    window.addEventListener("scroll",queue,{passive:true});window.addEventListener("resize",layout,{passive:true});
+    if("ResizeObserver" in window){var ro=new ResizeObserver(layout);ro.observe(timeline);}
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+    requestAnimationFrame(layout);
+  }
+
+  // F — a die-cut goodbye sticker, plus useful links and a responsive mascot.
+  function mountFooterFarewell(){
+    var footer=document.querySelector("#contact footer");
+    if(!footer||footer.querySelector(".sp-farewell"))return;
+    var old=footer.firstElementChild;
+    if(!old)return;old.classList.add("sp-old-marquee");
+    var wrap=document.createElement("div");wrap.className="sp-farewell";
+    wrap.innerHTML='<div class="sp-farewell-art"><h2 class="sp-farewell-title" aria-label="Until next time."><span data-text="UNTIL">UNTIL</span><span data-text="NEXT TIME.">NEXT TIME.</span></h2><button type="button" class="sp-farewell-ghost" aria-label="Wave goodbye to the SPIKEY ghost" title="Wave goodbye!"><span aria-hidden="true"></span></button></div><div class="sp-farewell-bar"><a class="sp-farewell-logo" href="#top">spikey<span>.</span></a><div class="sp-farewell-links"><a href="/works/">Work</a><a href="#contact">Contact</a><a href="#top">Top ↑</a></div></div>';
+    footer.insertBefore(wrap,old);footer.classList.add("sp-farewell-ready");
+    var ghost=wrap.querySelector(".sp-farewell-ghost"),delay;
+    ghost.addEventListener("click",function(){
+      ghost.classList.remove("is-waving");void ghost.offsetWidth;ghost.classList.add("is-waving");
+      ghost.dataset.pose="wink";clearTimeout(delay);delay=setTimeout(function(){delete ghost.dataset.pose;ghost.classList.remove("is-waving")},950);
+    });
+  }
+
   function mountWorkMenu(){
     document.querySelectorAll('nav a[href="#work"]').forEach(function(link){
       if(link.textContent.trim().toLowerCase()==="work"||link.textContent.trim().toLowerCase()==="works"){
@@ -1379,20 +1460,20 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
   }
 
   function init() {
-    window.addEventListener("resize",mountJourneyPen,{passive:true});
     function mountAll() {
       mountWorkMenu();
       mountKineticTitle();
       mountToolOrbit();
       mountAvailabilityBadge();
       mountFooterNote();
+      mountFooterFarewell();
       mountSpikeyBranding();
       mountStickerLab();
       mountServicesSection();
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();
-      mountJourneyPen();
+      mountJourneyScrapbook();
     }
     // Mount after the original compiled React page has hydrated. If hydration
     // replaces a generated element, restore only the missing enhancement.

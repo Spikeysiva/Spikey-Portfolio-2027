@@ -44,3 +44,32 @@ body nav.fixed > div:has(>a[href="#top"]) > div:last-child{grid-column:3;justify
 /* Same celestial theme switch as the main website, without the logo text. */
 #sp-studio-gate .sg-theme {position:absolute;top:clamp(22px,4vh,45px);right:clamp(22px,8vw,140px);z-index:3}
 #sp-studio-gate .sg-theme:focus-visible {outline:2px solid var(--gate-accent);outline-offset:5px}
+
+
+/* A — design ribbon entry. The ghost and the CTA have independent actions. */
+#sp-studio-gate{background-image:linear-gradient(var(--gate-dot) 1px,transparent 1px),linear-gradient(90deg,var(--gate-dot) 1px,transparent 1px);background-size:44px 44px}
+#sp-studio-gate .sg-central{width:100%;max-width:none;margin:0;gap:clamp(20px,3vh,32px)}
+#sp-studio-gate .sg-welcome{font:600 clamp(10px,1.1vw,14px)/1.2 var(--font-jetbrains,monospace);letter-spacing:.18em;color:var(--gate-muted);margin:0 0 4px}
+#sp-studio-gate .sg-welcome span{color:var(--gate-accent);margin-left:8px}
+#sp-studio-gate .sg-art{padding-top:clamp(94px,15vh,158px);width:100%;isolation:isolate}
+#sp-studio-gate .sg-mascot{position:absolute;z-index:1;top:0;left:26%;width:clamp(148px,18vw,245px);aspect-ratio:1;background:none;border:0;padding:0;transform:translate(-50%,-7%);cursor:pointer;transition:filter .2s}
+#sp-studio-gate .sg-mascot-sprite{display:block;width:100%;height:100%;background:url('/work/spikey-studio/sticker-lab-sprites.webp') 50% 0%/300% 200% no-repeat;filter:drop-shadow(0 3px 2px #0003);animation:sg-peek 2.6s ease-in-out infinite;pointer-events:none}
+#sp-studio-gate .sg-mascot[data-pose=wink] .sg-mascot-sprite{background-position:0% 100%}
+#sp-studio-gate .sg-mascot:hover .sg-mascot-sprite{animation-play-state:paused;translate:0 -8px}
+#sp-studio-gate .sg-mascot.sg-wave .sg-mascot-sprite{animation:sg-wave .65s ease both}
+#sp-studio-gate .sg-mascot:focus-visible{outline:2px dashed var(--gate-accent);outline-offset:0;border-radius:25%}
+#sp-studio-gate .sg-ribbon{position:relative;z-index:2;width:106%;margin-left:-3%;display:flex;justify-content:center;background:#d40201;color:#fff;transform:rotate(-3deg);box-shadow:0 6px 0 #151411;overflow:hidden;padding:clamp(19px,3.2vw,48px) 0;transition:transform .35s ease;pointer-events:none}
+#sp-studio-gate .sg-ribbon-title{font-family:var(--font-display,Arial,sans-serif);font-weight:700;font-style:italic;white-space:nowrap;margin:0;font-size:clamp(24px,7.4vw,116px);letter-spacing:-.048em;line-height:1;display:flex;gap:.16em;align-items:center;justify-content:center;animation:sg-ribbon-in .7s cubic-bezier(.18,.85,.3,1) both}
+#sp-studio-gate .sg-outline{-webkit-text-fill-color:transparent;-webkit-text-stroke:1.7px white}
+#sp-studio-gate .sg-chevron{font:400 1em/.9 Arial,sans-serif;margin-inline:.06em;animation:sg-chevron 1.8s ease-in-out infinite alternate}
+#sp-studio-gate .sg-kicker{margin:14px 0 0}
+#sp-studio-gate .sg-button{background:var(--gate-ink);color:var(--gate-paper);box-shadow:0 4px 0 color-mix(in srgb,var(--gate-ink) 35%,transparent)}
+#sp-studio-gate .sg-button span{background:#d40201;color:white;border-radius:50%;font-size:16px}
+#sp-studio-gate .sg-button:hover:not(:disabled){background:#d40201;color:white;border-color:#d40201;transform:translateY(-2px)}
+@keyframes sg-peek{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -9px;rotate:3deg}}
+@keyframes sg-wave{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-28px) rotate(-10deg)}70%{transform:translateY(-12px) rotate(8deg)}}
+@keyframes sg-ribbon-in{from{translate:-12% 0;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes sg-chevron{from{translate:-4px 0;opacity:.7}to{translate:4px 0;opacity:1}}
+@media(max-width:600px){#sp-studio-gate .sg-central{gap:24px}#sp-studio-gate .sg-art{padding-top:90px}#sp-studio-gate .sg-mascot{width:148px;left:34%}#sp-studio-gate .sg-ribbon-title{font-size:clamp(20px,7vw,46px)}#sp-studio-gate .sg-outline{-webkit-text-stroke:1px white}#sp-studio-gate .sg-ribbon{padding:22px 0}#sp-studio-gate .sg-kicker{margin-top:5px}}
+@media(max-height:450px){#sp-studio-gate .sg-central{gap:9px}#sp-studio-gate .sg-art{padding-top:55px}#sp-studio-gate .sg-mascot{width:100px}#sp-studio-gate .sg-ribbon{padding:12px 0}#sp-studio-gate .sg-ribbon-title{font-size:clamp(20px,6vw,55px)}#sp-studio-gate .sg-kicker{margin-top:2px}}
+@media(prefers-reduced-motion:reduce){#sp-studio-gate .sg-mascot-sprite,#sp-studio-gate .sg-ribbon-title,#sp-studio-gate .sg-chevron{animation:none!important;transition:none}}

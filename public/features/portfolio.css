@@ -121,3 +121,21 @@ html.spikey-dark #work div.bg-white:is([class~="rounded-[28px]"],[class~="rounde
   .spikey-controls *,.spikey-print-host *{animation:none!important;transition:none!important}
   .spikey-reveal .spikey-print-card,.spikey-reveal .spikey-print-header{opacity:1;transform:none}.spikey-reveal .spikey-spine-pillar{transform:none}
 }
+
+
+/* SPIKEY mascot controls, shared by home, entry and the work gallery. */
+.spikey-controls{border:1.5px solid var(--spikey-ink);box-shadow:3px 3px 0 var(--spikey-line);padding:5px;gap:5px}
+.spikey-theme{--switch-w:78px;--switch-h:37px;box-sizing:border-box;width:var(--switch-w);height:var(--switch-h);border:1.7px solid #111;border-radius:999px;background:#f8f4ea;box-shadow:2px 2px 0 #111;overflow:visible;padding:0;isolation:isolate}
+.spikey-theme[aria-checked=true]{background:#232220;border-color:#f5f1e8;box-shadow:2px 2px 0 #d40201}
+.spikey-theme .spikey-stars,.spikey-theme .spikey-cloud,.spikey-theme .spikey-knob svg{display:none}
+.spikey-theme::after{content:"☀";position:absolute;right:7px;top:50%;translate:0 -50%;font:700 18px/1 Arial,sans-serif;color:#d40201}
+.spikey-theme[aria-checked=true]::after{content:"☾";left:8px;right:auto;color:#f5f1e8}
+.spikey-theme .spikey-knob{top:50%;left:2px;width:calc(var(--switch-h) - 2px);height:calc(var(--switch-h) - 2px);border:0;background:transparent;box-shadow:none;translate:0 -50%;border-radius:0;transform:none;overflow:visible;transition:transform .34s cubic-bezier(.22,1.55,.4,1)}
+.spikey-theme .spikey-knob::after{content:"";position:absolute;inset:-5px;background:url('/work/spikey-studio/sticker-lab-sprites.webp') 50% 0%/300% 200% no-repeat;filter:drop-shadow(0 1px 1px #0005)}
+.spikey-theme[aria-checked=true] .spikey-knob{width:calc(var(--switch-h) - 2px);background:transparent;transform:translateX(calc(var(--switch-w) - var(--switch-h) - 2px))}
+.spikey-theme:active .spikey-knob{width:calc(var(--switch-h) - 2px);transform:scale(.88)}
+.spikey-theme[aria-checked=true]:active .spikey-knob{transform:translateX(calc(var(--switch-w) - var(--switch-h) - 2px)) scale(.88)}
+.spikey-sound{height:35px;width:35px;border:1.4px solid var(--spikey-ink);background:transparent;color:var(--spikey-ink)}
+.spikey-sound[aria-pressed=true]{background:#d40201;color:#fff;border-color:#d40201}
+.spikey-sound[aria-pressed=false]:hover{background:var(--spikey-surface);color:var(--spikey-signal)}
+@media(max-width:720px){.spikey-theme{--switch-w:66px;--switch-h:32px}.spikey-sound{width:32px;height:32px}.spikey-theme::after{font-size:15px}}

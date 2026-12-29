@@ -38,7 +38,13 @@
     gate = document.createElement('dialog');
     gate.id = 'sp-studio-gate';
     gate.setAttribute('aria-labelledby','sg-title');
-    gate.innerHTML = '<div class="sg-central"><div class="sg-art"><span class="sg-year">2027</span><h1 id="sg-title" class="sg-title"><span class="sg-line"><span class="sg-sticker">WELCOME</span><span class="sg-to-my">TO MY</span></span><span class="sg-main">PORTFOLIO</span></h1><p class="sg-kicker">GRAPHIC DESIGN / 2D MOTION</p></div><button class="sg-button" type="button" disabled>Enter studio <span aria-hidden="true">↗</span></button></div><div class="sg-footer"><span class="sg-label">[ SPIKEY ]</span><div class="sg-track"><div class="sg-fill"><span class="sg-ghost" aria-hidden="true"></span></div></div><span class="sg-label">spikey.portfolio <span class="sg-percent" aria-live="polite">0%</span></span></div>';
+    gate.innerHTML = '<div class="sg-central"><p class="sg-welcome">WELCOME TO MY PORTFOLIO <span>2027</span></p><div class="sg-art"><button type="button" class="sg-mascot" aria-label="Wave to the SPIKEY ghost"><span class="sg-mascot-sprite" aria-hidden="true"></span></button><div class="sg-ribbon"><h1 id="sg-title" class="sg-ribbon-title"><span class="sg-chevron" aria-hidden="true">»</span> DESIGN <span class="sg-outline">THAT</span> CLICKS <span class="sg-chevron" aria-hidden="true">»</span></h1></div></div><p class="sg-kicker">GRAPHIC DESIGN / 2D MOTION</p><button class="sg-button" type="button" disabled>Enter studio <span aria-hidden="true">↗</span></button></div><div class="sg-footer"><span class="sg-label">[ SPIKEY ]</span><div class="sg-track"><div class="sg-fill"><span class="sg-ghost" aria-hidden="true"></span></div></div><span class="sg-label">spikey.portfolio <span class="sg-percent" aria-live="polite">0%</span></span></div>';
+    var mascot = gate.querySelector('.sg-mascot'), poseTimer;
+    mascot.addEventListener('click',function(){
+      mascot.classList.remove('sg-wave'); void mascot.offsetWidth; mascot.classList.add('sg-wave');
+      mascot.dataset.pose = 'wink'; clearTimeout(poseTimer);
+      poseTimer=setTimeout(function(){delete mascot.dataset.pose;mascot.classList.remove('sg-wave')},950);
+    });
     var theme = document.createElement('button');
     theme.className = 'spikey-theme sg-theme';
     theme.type = 'button';

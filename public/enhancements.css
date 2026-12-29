@@ -1540,3 +1540,6 @@ html.sp-heading-custom #journey .sp-journey-lettering{filter:url(#sp-journey-rec
  .sp-option-a-social{font-size:clamp(30px,7.5vw,52px)!important}
  .sp-pin-sticker-title{font-size:clamp(32px,6.8vw,48px)}
 }
+/* Maintain clear word spacing in the condensed display face. */
+.sp-option-a-social,.sp-option-a-contact{word-spacing:.12em}
+@media(min-width:960px){.sp-pin-sticker-title{font-size:clamp(39px,4.05vw,57px)}}

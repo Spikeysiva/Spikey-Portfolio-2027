@@ -1506,7 +1506,7 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     var social = document.querySelector("#social h2");
     if (social) social.classList.add("sp-option-a-social");
     var contact = document.querySelector("#contact h2");
-    if (contact) contact.classList.add("sp-option-a-contact");
+    if (contact) { contact.classList.add("sp-option-a-contact"); contact.setAttribute("aria-label","Let’s make something that clicks."); }
   }
 
   function init() {

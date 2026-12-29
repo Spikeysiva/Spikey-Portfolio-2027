@@ -1370,9 +1370,18 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     }
   }
 
+  function mountWorkMenu(){
+    document.querySelectorAll('nav a[href="#work"]').forEach(function(link){
+      if(link.textContent.trim().toLowerCase()==="work"||link.textContent.trim().toLowerCase()==="works"){
+        link.href="/works/";
+      }
+    });
+  }
+
   function init() {
     window.addEventListener("resize",mountJourneyPen,{passive:true});
     function mountAll() {
+      mountWorkMenu();
       mountKineticTitle();
       mountToolOrbit();
       mountAvailabilityBadge();

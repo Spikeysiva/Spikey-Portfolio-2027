@@ -1326,3 +1326,10 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
 #journey .sp-jheader{margin-bottom:clamp(62px,6vw,90px)}
 #contact footer.sp-farewell-ready{padding-bottom:68px}
 @media(max-width:760px){#journey .sp-jheader{margin-bottom:46px}#contact footer.sp-farewell-ready{padding-bottom:64px}}
+
+/* Replace the obsolete disconnected-WiFi monitor with a matching ghost sticker. */
+.sp-branding-adapted .sp-brand-intro-copy-hidden{display:none!important}
+.sp-branding-adapted .sp-brand-mini-ghost{width:clamp(78px,11vw,150px)!important;aspect-ratio:1;display:grid;place-items:center;transform:rotate(8deg);filter:drop-shadow(0 4px 3px #0002)}
+.sp-branding-adapted .sp-brand-mini-ghost span{display:block;width:100%;height:100%;background:url('/work/spikey-studio/sticker-lab-sprites.webp') 100% 0%/300% 200% no-repeat;transition:transform .25s ease}
+.sp-branding-adapted .sp-brand-mini-ghost:hover span{transform:rotate(-8deg) scale(1.08)}
+@media(prefers-reduced-motion:reduce){.sp-branding-adapted .sp-brand-mini-ghost span{transition:none}}

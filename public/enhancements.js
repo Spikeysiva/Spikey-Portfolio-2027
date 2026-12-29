@@ -835,6 +835,17 @@
       ["Facial expression inspired by the Toothless character","Spikey in offline mode"],
       ["logo final ↑","logo final ↑"]
     ].forEach(function(pair){replaceText(pair[0],pair[1]);});
+    // Clean up the legacy intro ornament without changing the surrounding branding layout.
+    article.querySelectorAll("p").forEach(function(p){
+      if(p.textContent.trim().indexOf("A collection of ideas, visuals and creative explorations")===0)p.classList.add("sp-brand-intro-copy-hidden");
+    });
+    var oldWifi=article.querySelector('path[d^="M2 9a15 15"]');
+    if(oldWifi){
+      var mini=oldWifi.closest("svg").parentElement.parentElement.parentElement;
+      mini.classList.add("sp-brand-mini-ghost");
+      mini.replaceChildren(document.createElement("span"));
+      mini.setAttribute("aria-hidden","true");
+    }
     function swap(img,file,alt,width,height){
       if(!img)return;
       img.removeAttribute("srcset");img.removeAttribute("sizes");

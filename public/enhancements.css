@@ -1242,3 +1242,21 @@ html.spikey-dark #journey :is(div[class~="bg-[#fbf8f1]"],div[class~="bg-[#fbf8f1
  #journey div.absolute.origin-bottom:has(>img[src*="/journey/"]){padding:4px 6px 9px;box-shadow:2px 3px 0 #1112}
  #journey div.absolute.origin-bottom:has(>img[src*="/journey/"])::before{top:-5px}
 }
+
+/* A shared title palette: colour affects visible section typography only.
+   Removing the state class restores the original section and theme colours. */
+.sp-type-palette-label{font:600 10px/1 var(--font-jetbrains,ui-monospace,monospace);color:var(--spikey-muted);white-space:nowrap}
+html.sp-heading-custom body #top p.text-center.font-display,
+html.sp-heading-custom body :is(#journey,#work,#contact) h2,
+html.sp-heading-custom body :is(#journey,#work,#contact) h2 span,
+html.sp-heading-custom body .sp-pin-board .sp-pin-word,
+html.sp-heading-custom body #work :is(#krotox,#capsibug) p[aria-hidden="true"][class*="tracking-[-0.01em]"],
+html.sp-heading-custom body #work .sp-branding-adapted #krotox p[aria-hidden="true"][class*="tracking-[-0.01em]"]{
+  color:var(--sp-heading-color)!important;
+  -webkit-text-fill-color:var(--sp-heading-color);
+}
+html.sp-heading-custom body #work :is(#krotox,#capsibug) p[aria-hidden="true"][class*="tracking-[-0.01em]"],
+html.sp-heading-custom body #work .sp-branding-adapted #krotox p[aria-hidden="true"][class*="tracking-[-0.01em]"]{
+  text-shadow:0 0 22px color-mix(in srgb,var(--sp-heading-color) 36%,transparent)!important;
+}
+@media(max-width:425px){.sp-type-palette-label{display:none}}

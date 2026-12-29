@@ -9,7 +9,6 @@ html[data-sp-entry="locked"]:not(:has(#sp-studio-gate[open]))::before{content:""
 html.spikey-dark #sp-studio-gate{--gate-paper:#131211;--gate-ink:#f5ebde;--gate-dot:#ffffff13;--gate-accent:#ff5a57;--gate-muted:#bdb3a9}
 html.spikey-dark[data-sp-entry="locked"]:not(:has(#sp-studio-gate[open]))::before{background:#131211}
 #sp-studio-gate::backdrop{background:var(--gate-paper)}
-#sp-studio-gate::before{content:"spikey.";position:absolute;top:clamp(22px,4vh,45px);left:clamp(22px,8vw,140px);color:var(--gate-ink);font:800 clamp(23px,2.3vw,32px)/1 var(--font-display,Arial,sans-serif);letter-spacing:-.06em}
 #sp-studio-gate .sg-central{position:relative;display:flex;flex-direction:column;align-items:center;width:min(90vw,850px);margin-top:-4vh;text-align:center;gap:48px}
 #sp-studio-gate .sg-art{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
 #sp-studio-gate .sg-year{position:absolute;top:-25px;left:2%;font:700 12px/1 var(--font-jetbrains,monospace);color:var(--gate-accent);letter-spacing:.08em}
@@ -41,3 +40,7 @@ body nav.fixed > div:has(>a[href="#top"]){display:grid!important;grid-template-c
 body nav.fixed > div:has(>a[href="#top"]) > ul{grid-column:2;justify-self:center}
 body nav.fixed > div:has(>a[href="#top"]) > div:last-child{grid-column:3;justify-self:end}
 @media(max-width:620px){body nav.fixed > div:has(>a[href="#top"]){grid-template-columns:minmax(0,1fr) auto}body nav.fixed > div:has(>a[href="#top"])>ul{grid-column:1}body nav.fixed > div:has(>a[href="#top"])>div:last-child{grid-column:2}}
+
+/* Same celestial theme switch as the main website, without the logo text. */
+#sp-studio-gate .sg-theme {position:absolute;top:clamp(22px,4vh,45px);right:clamp(22px,8vw,140px);z-index:3}
+#sp-studio-gate .sg-theme:focus-visible {outline:2px solid var(--gate-accent);outline-offset:5px}

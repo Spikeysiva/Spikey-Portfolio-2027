@@ -550,26 +550,37 @@
     var field=document.createElement("label");field.className="sp-type-field";field.textContent="Edit type";
     var input=document.createElement("input");input.type="text";input.maxLength=16;input.value="DESIGNER";input.autocomplete="off";input.setAttribute("aria-label","Edit kinetic headline text");
     field.appendChild(input);tools.appendChild(field);
-    var palette=document.createElement("div");palette.className="sp-type-colors";palette.setAttribute("role","group");palette.setAttribute("aria-label","Headline colour");
-    var currentColor="auto";
+    var palette=document.createElement("div");palette.className="sp-type-colors";palette.setAttribute("role","group");palette.setAttribute("aria-label","All section title colours");palette.title="Changes titles throughout the portfolio";
+    var currentColor="auto",storedColor="auto";
+    try{storedColor=localStorage.getItem("spikey-title-color")||"auto";}catch(_){}
+    if(storedColor!=="auto"&&!/^#[0-9a-f]{6}$/i.test(storedColor))storedColor="auto";
     var choices=[["Default","auto"],["Red","#d40201"],["Blue","#3157d8"],["Lime","#b7d52c"]];
     var swatches=[];
     var row=document.createElement("div");row.className="sp-type-canvas";row.setAttribute("role","group");row.setAttribute("aria-label","Interactive lettering. Drag letters, or focus one and use arrow keys.");
     function setColor(value){
       currentColor=value;
-      if(value==="auto")row.style.removeProperty("--type-color");else row.style.setProperty("--type-color",value);
+      var root=document.documentElement;
+      root.classList.toggle("sp-heading-custom",value!=="auto");
+      if(value==="auto"){
+        row.style.removeProperty("--type-color");
+        root.style.removeProperty("--sp-heading-color");
+      }else{
+        row.style.setProperty("--type-color",value);
+        root.style.setProperty("--sp-heading-color",value);
+      }
+      try{localStorage.setItem("spikey-title-color",value);}catch(_){}
       swatches.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.color===value));});
     }
     choices.forEach(function(choice){
       var b=document.createElement("button");b.type="button";b.className="sp-type-swatch";b.dataset.color=choice[1];
       if(choice[1]!=="auto")b.style.setProperty("--swatch",choice[1]);
-      b.setAttribute("aria-label",choice[0]+" headline colour");b.title=choice[0];b.addEventListener("click",function(){setColor(choice[1]);});
+      b.setAttribute("aria-label",choice[0]+" title colour");b.title=choice[0];b.addEventListener("click",function(){setColor(choice[1]);});
       palette.appendChild(b);swatches.push(b);
     });
-    var custom=document.createElement("label");custom.className="sp-type-custom";custom.title="Custom headline colour";custom.textContent="+";
-    var color=document.createElement("input");color.type="color";color.value="#d40201";color.setAttribute("aria-label","Choose custom headline colour");custom.appendChild(color);
+    var custom=document.createElement("label");custom.className="sp-type-custom";custom.title="Custom title colour";custom.textContent="+";
+    var color=document.createElement("input");color.type="color";color.value="#d40201";color.setAttribute("aria-label","Choose custom title colour");custom.appendChild(color);
     color.addEventListener("input",function(){setColor(color.value);custom.style.setProperty("--picked",color.value);});
-    palette.appendChild(custom);tools.appendChild(palette);
+    palette.appendChild(custom);var paletteLabel=document.createElement("span");paletteLabel.className="sp-type-palette-label";paletteLabel.textContent="Titles";paletteLabel.title="Applies to all section titles";tools.appendChild(paletteLabel);tools.appendChild(palette);
     var reset=document.createElement("button");reset.type="button";reset.className="sp-type-reset";reset.textContent="Reset";reset.title="Reset text, colour and letter positions";
     tools.appendChild(reset);
     var hint=document.createElement("span");hint.className="sp-type-hint";hint.textContent="Drag the letters";tools.appendChild(hint);
@@ -634,7 +645,8 @@
     reset.addEventListener("click",function(){input.value="DESIGNER";custom.style.removeProperty("--picked");color.value="#d40201";setColor("auto");rebuild();});
     window.addEventListener("resize",fit,{passive:true});
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-    setColor("auto");rebuild();
+    if(storedColor!=="auto"&&!choices.some(function(choice){return choice[1]===storedColor;})){color.value=storedColor;custom.style.setProperty("--picked",storedColor);}
+    setColor(storedColor);rebuild();
   }
 
   // Compact, theme-aware availability tag replaces the original large status card.

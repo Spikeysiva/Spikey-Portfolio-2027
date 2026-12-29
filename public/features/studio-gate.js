@@ -39,6 +39,29 @@
     gate.id = 'sp-studio-gate';
     gate.setAttribute('aria-labelledby','sg-title');
     gate.innerHTML = '<div class="sg-central"><div class="sg-art"><span class="sg-year">2027</span><h1 id="sg-title" class="sg-title"><span class="sg-line"><span class="sg-sticker">WELCOME</span><span class="sg-to-my">TO MY</span></span><span class="sg-main">PORTFOLIO</span></h1><p class="sg-kicker">GRAPHIC DESIGN / 2D MOTION</p></div><button class="sg-button" type="button" disabled>Enter studio <span aria-hidden="true">↗</span></button></div><div class="sg-footer"><span class="sg-label">[ SPIKEY ]</span><div class="sg-track"><div class="sg-fill"><span class="sg-ghost" aria-hidden="true"></span></div></div><span class="sg-label">spikey.portfolio <span class="sg-percent" aria-live="polite">0%</span></span></div>';
+    var theme = document.createElement('button');
+    theme.className = 'spikey-theme sg-theme';
+    theme.type = 'button';
+    theme.setAttribute('role','switch');
+    theme.dataset.soundCustom = 'true';
+    theme.innerHTML = `<svg class="spikey-stars" viewBox="0 0 40 24" aria-hidden="true"><path d="M10 4 11.4 8 15.5 9.4 11.4 10.8 10 15 8.6 10.8 4.5 9.4 8.6 8Z" fill="#f9c74e"/><circle cx="22" cy="6.5" r="1.4" fill="#fff"/><circle cx="19" cy="17.5" r="1.2" fill="#a9e6ff"/></svg><svg class="spikey-cloud" viewBox="0 0 40 24" aria-hidden="true"><path d="M10 18H29C32 18 34 15.8 34 13.3C34 11 32.2 9.2 30 9C29.1 6.2 26.5 4.4 23.4 4.4C19.7 4.4 16.8 7.2 16.5 10.7C13.7 10.9 11.5 13 11.5 15.6C11.5 16.5 11.8 17.3 12.2 18Z" fill="#fffdf7" stroke="#111215" stroke-width="1.4"/></svg><span class="spikey-knob"><svg class="spikey-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="white"/>${[0,45,90,135,180,225,270,315].map(deg=>'<line x1="12" y1="3.4" x2="12" y2="5.4" stroke="white" stroke-width="1.9" stroke-linecap="round" transform="rotate('+deg+' 12 12)"/>').join('')}</svg><svg class="spikey-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#111215" d="M15.5 15.2A6.2 6.2 0 0 1 8.8 6.4A6.4 6.4 0 1 0 17.6 14.5A6.2 6.2 0 0 1 15.5 15.2Z"/><circle cx="15.8" cy="8.2" r="1.2" fill="#111215" opacity=".55"/></svg></span>`;
+    function renderTheme(){
+      var dark=root.classList.contains('spikey-dark');
+      theme.setAttribute('aria-checked',String(dark));
+      theme.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' mode');
+      theme.title=theme.getAttribute('aria-label');
+    }
+    theme.addEventListener('click',function(){
+      var dark=!root.classList.contains('spikey-dark');
+      root.classList.toggle('spikey-dark',dark);
+      try{localStorage.setItem('spikey-theme',dark?'dark':'light');}catch(_){}
+      renderTheme();
+      window.dispatchEvent(new CustomEvent('spikey:theme-change',{detail:{dark:dark}}));
+    });
+    window.addEventListener('spikey:theme-change',renderTheme);
+    gate.addEventListener('close',function(){window.removeEventListener('spikey:theme-change',renderTheme);},{once:true});
+    gate.prepend(theme);
+    renderTheme();
     var button = gate.querySelector('.sg-button'), fill = gate.querySelector('.sg-fill'), percent = gate.querySelector('.sg-percent');
     button.addEventListener('click',unlock);
     gate.addEventListener('cancel',function(e){e.preventDefault()});

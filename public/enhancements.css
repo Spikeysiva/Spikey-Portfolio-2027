@@ -1451,3 +1451,6 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
  #journey .sp-journey-deck .sp-jheader{height:clamp(130px,32cqw,230px)}
  #journey .sp-journey-deck .sp-jheader h2{font-size:clamp(48px,15cqw,100px);left:1%;bottom:0;transform:rotate(-18deg)}
 }
+/* Tuck the diagonal heading closer to the leading card, as marked. */
+#journey .sp-journey-deck .sp-jheader h2{bottom:clamp(-116px,-8.5cqw,-48px)}
+@media(max-width:760px){#journey .sp-journey-deck .sp-jheader h2{bottom:-12px}}

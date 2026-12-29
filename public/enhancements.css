@@ -1543,3 +1543,31 @@ html.sp-heading-custom #journey .sp-journey-lettering{filter:url(#sp-journey-rec
 /* Maintain clear word spacing in the condensed display face. */
 .sp-option-a-social,.sp-option-a-contact{word-spacing:.12em}
 @media(min-width:960px){.sp-pin-sticker-title{font-size:clamp(39px,4.05vw,57px)}}
+
+/* Final editorial pass: confident hierarchy, generous spacing, playful details. */
+#journey .sp-journey-deck .sp-jheader{padding-right:clamp(42px,9cqw,110px);margin:0 auto 0}
+#journey .sp-journey-deck .sp-jheader h2{font-size:clamp(42px,12.5cqw,164px);letter-spacing:-.05em}
+.sp-journey-title-ghost{width:clamp(67px,13cqw,157px);right:-1%;top:47%}
+#journey .sp-deck-stage{margin-top:clamp(-34px,-2.5cqw,-12px)}
+
+.sp-social-display{font:700 clamp(37px,5.6vw,84px)/.94 var(--font-display,Arial,sans-serif);color:var(--spikey-ink,#111);letter-spacing:-.04em;word-spacing:.09em;margin:0 0 .12em;max-width:100%;overflow:visible}
+.sp-social-display>span{display:inline-block}
+.sp-social-accent{color:#d40201;position:relative;white-space:nowrap}
+.sp-social-accent::after{content:"";display:inline-block;width:.37em;height:.43em;margin-left:.06em;vertical-align:top;background:#d40201;clip-path:polygon(0 38%,15% 0,30% 4%,24% 40%,47% 12%,60% 20%,39% 51%,83% 35%,90% 51%,47% 70%,33% 74%,27% 59%,10% 58%);transform:translateY(-.12em);pointer-events:none}
+.sp-pin-sticker-title{transform:rotate(-4deg);transform-origin:left center;letter-spacing:-.045em}
+.sp-pin-sub{margin-top:18px}
+@media(min-width:960px){.sp-pin-sticker-title{font-size:clamp(40px,4.2vw,59px)}}
+.sp-option-a-contact>span:last-child{transform-origin:left center;transition:transform .28s cubic-bezier(.2,.8,.25,1.35)}
+.sp-option-a-contact>span:last-child:hover{animation:sp-clicks-pop .55s cubic-bezier(.22,.8,.28,1) both}
+.sp-option-a-contact>span:last-child:active{transform:scale(.96)}
+@keyframes sp-clicks-pop{0%,100%{transform:translateY(0) rotate(0) scale(1)}32%{transform:translateY(-6px) rotate(-3deg) scale(1.07)}64%{transform:translateY(1px) rotate(1deg) scale(.99)}}
+html.spikey-dark .sp-social-accent,html.spikey-dark .sp-option-a-contact>span:last-child{color:#ff3935}
+html.spikey-dark .sp-social-accent::after{background:#ff3935}
+@media(max-width:760px){
+ #journey .sp-journey-deck .sp-jheader{padding-right:clamp(38px,10cqw,65px);margin:0 auto 8px}
+ #journey .sp-journey-deck .sp-jheader h2{font-size:clamp(33px,12.2cqw,89px)}
+ .sp-journey-title-ghost{width:clamp(55px,15cqw,90px);right:-1%}
+ #journey .sp-deck-stage{margin-top:-4px}
+ .sp-social-display{font-size:clamp(32px,8vw,54px)}
+}
+@media(prefers-reduced-motion:reduce){.sp-option-a-contact>span:last-child{animation:none!important;transition:none!important;transform:none!important}}

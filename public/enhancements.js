@@ -1504,7 +1504,16 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
 
   function mountOptionAHeadings() {
     var social = document.querySelector("#social h2");
-    if (social) social.classList.add("sp-option-a-social");
+    if (social) {
+      social.classList.add("sp-option-a-social", "sp-lettering-original");
+      if (!social.nextElementSibling?.classList.contains("sp-social-display")) {
+        var display = document.createElement("div");
+        display.className = "sp-social-display";
+        display.setAttribute("aria-hidden", "true");
+        display.innerHTML = '<span>SOCIAL MEDIA</span> <span class="sp-social-accent">CREATIVE</span>';
+        social.insertAdjacentElement("afterend", display);
+      }
+    }
     var contact = document.querySelector("#contact h2");
     if (contact) { contact.classList.add("sp-option-a-contact"); contact.setAttribute("aria-label","Let’s make something that clicks."); }
   }

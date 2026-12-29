@@ -67,3 +67,7 @@ The middleware adapter is staged in `server/vercel-middleware.js` and is not ena
 - `PORTFOLIO_SESSION_SECRET`: a separate cryptographically random 32+ character value, never shared with guests.
 
 The middleware verifies the PIN on the server, signs a 12-hour HttpOnly cookie, and protects pages, JavaScript and artwork; the keypad's mascot sprite and favicon are intentionally public. `/lock` clears the browser session. If the PIN is configured incorrectly or the signing secret is missing the site fails closed. In-process throttling is best effort across serverless instances; configure a Vercel Firewall rate-limiting rule for POST /unlock or use a durable shared limiter for stronger brute-force protection. Old deployment URLs and a public GitHub repository remain separate access paths; restrict those if confidentiality is important. Removing the PIN and redeploying disables the lock after the middleware is enabled. Run `node scripts/test-access.mjs` to check the server-side access flow.
+
+### Free visitor analytics
+
+The Vercel build includes the first-party Web Analytics script on Home, About and Works. Open the project's Analytics tab, enable Web Analytics on the Hobby plan, and redeploy. Verify that a page view is received after visiting the production URL. The client sends page-view analytics only; it does not collect PINs, contact-form entries or keypad clicks. Custom button events are not part of the free Vercel Web Analytics plan.

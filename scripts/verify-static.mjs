@@ -10,14 +10,14 @@ const html = await readFile(resolve(root, "index.html"), "utf8");
 const localFiles = new Set(["index.html", "favicon.ico", "work/portrait-cut/01.webp", "work/portrait/t/02.webp"]);
 for (const match of html.matchAll(/(?:src|href)="(\/[^"#?\s]+)(?:\?[^"]*)?"/g)) {
   if (match[1].startsWith("//")) continue;
+  // This script is served by Vercel after Web Analytics is enabled.
+  if (directory === "dist" && match[1] === "/_vercel/insights/script.js") continue;
   localFiles.add(match[1].slice(1));
 }
 for (const rel of localFiles) {
-  let filePath = resolve(root, rel);
-  if (!filePath.startsWith(root + sep)) throw new Error("Invalid local resource: " + rel);
-  const info = await stat(filePath);
-  if (info.isDirectory()) filePath = resolve(filePath, "index.html");
-  if (!(await stat(filePath)).isFile()) throw new Error("Missing resource: " + rel);
-  if (filePath.endsWith(".js")) execFileSync(process.execPath, ["--check", filePath], { stdio: "inherit" });
+  const path = resolve(root, rel);
+  if (!path.startsWith(root + sep)) throw new Error("Invalid local resource: " + rel);
+  if (!(await stat(path)).isFile()) throw new Error("Missing resource: " + rel);
+  if (rel.endsWith(".js")) execFileSync(process.execPath, ["--check", path], { stdio: "inherit" });
 }
 console.log("Verified " + localFiles.size + " frontend resources in " + directory + ".");

@@ -67,6 +67,16 @@ for (const sub of ["about/index.html","works/index.html"]) {
   const html=await readFile(path,"utf8");
   await writeFile(path,html.replace(/(href|src)="(\/(?:features|about|works)\/[^"?]+\.(?:css|js)|\/enhancements\.(?:css|js))(?:\?[^"]*)?"/g,'$1="$2?v=studio-stability1"'));
 }
+// Vercel-hosted analytics is opt-in in the project's dashboard. No PIN,
+ // contact form data or button input is sent to analytics. Only page views.
+if (process.env.VERCEL === "1") {
+  const analyticsTags = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>';
+  for (const sub of ["index.html","about/index.html","works/index.html"]) {
+    const path=join(output,sub);
+    const html=await readFile(path,"utf8");
+    await writeFile(path,html.replace("</head>",analyticsTags+"</head>"));
+  }
+}
 if (!(await stat(join(output, "index.html"))).isFile()) throw new Error("Missing generated home page");
 for (const path of [join(output, "_next/static/immutable"), join(output, "_vercel/immutable")]) {
   if (await stat(path).then(() => true, () => false)) throw new Error(`Reserved deployment directory: ${path}`);

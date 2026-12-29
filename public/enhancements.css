@@ -1335,7 +1335,7 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
 @media(prefers-reduced-motion:reduce){.sp-branding-adapted .sp-brand-mini-ghost span{transition:none}}
 
 /* A small companion perched at the subject's right shoulder (viewer left). */
-#top .sp-shoulder-ghost{position:absolute;z-index:5;left:14%;top:24%;width:24%;aspect-ratio:1;display:block;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;transform:rotate(-8deg);pointer-events:auto}
+#top .sp-shoulder-ghost{position:absolute;z-index:5;left:18%;top:31.5%;width:24%;aspect-ratio:1;display:block;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;transform:rotate(-8deg);pointer-events:auto}
 #top .sp-shoulder-ghost > span{position:absolute;inset:0;display:block;background:url('/work/spikey-studio/sticker-lab-sprites.webp') 50% 0%/300% 200% no-repeat;filter:drop-shadow(0 3px 3px #0004);transition:transform .24s ease;pointer-events:none}
 #top .sp-shoulder-ghost[data-pose="1"] > span{background-position:100% 0%}
 #top .sp-shoulder-ghost[data-pose="2"] > span{background-position:0% 100%}

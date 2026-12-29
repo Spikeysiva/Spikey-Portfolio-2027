@@ -1443,3 +1443,11 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
 /* Diagonal ribbon follows the marked slope without covering the main title. */
 #journey .sp-journey-deck .sp-deck-ribbon{bottom:2%;left:-2%}
 @media(max-width:760px){#journey .sp-journey-deck .sp-deck-ribbon{bottom:9%;left:0}}
+
+/* The main title itself follows the marked diagonal, without a ribbon. */
+#journey .sp-journey-deck .sp-jheader{height:clamp(205px,27cqw,405px);padding:0;margin:0;position:relative;z-index:3}
+#journey .sp-journey-deck .sp-jheader h2{position:absolute;left:0;bottom:-24px;width:max-content;font-size:clamp(66px,12.4cqw,180px);line-height:.88;transform:rotate(-22deg);transform-origin:left bottom;white-space:nowrap}
+@media(max-width:760px){
+ #journey .sp-journey-deck .sp-jheader{height:clamp(130px,32cqw,230px)}
+ #journey .sp-journey-deck .sp-jheader h2{font-size:clamp(48px,15cqw,100px);left:1%;bottom:0;transform:rotate(-18deg)}
+}

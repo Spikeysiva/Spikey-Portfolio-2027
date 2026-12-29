@@ -1300,15 +1300,15 @@ html.spikey-dark #journey .sp-jcollage::before{opacity:.30}
 /* F — oversized die-cut farewell, using the same title palette and actual mascot. */
 #contact footer.sp-farewell-ready .sp-old-marquee{display:none!important}
 #contact footer .sp-farewell{width:100%;max-width:none;margin:0 auto;position:relative;padding:0 3vw}
-#contact footer .sp-farewell-art{min-height:clamp(240px,27vw,760px);display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;padding:clamp(16px,2vw,48px) 1% 25px}
-#contact footer .sp-farewell-title{position:relative;font-family:var(--font-display,Arial,sans-serif);font-weight:700;font-style:italic;font-size:clamp(42px,10.8vw,340px);line-height:.79;letter-spacing:-.045em;color:#d40201;margin:0;transform:rotate(-3deg);white-space:nowrap;z-index:1;filter:drop-shadow(0 5px 0 #1113);transition:transform .25s ease}
+#contact footer .sp-farewell-art{width:94%;margin:0 auto;min-height:clamp(210px,23vw,650px);display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;padding:clamp(16px,2vw,48px) 1% 25px}
+#contact footer .sp-farewell-title{position:relative;font-family:var(--font-display,Arial,sans-serif);font-weight:700;font-style:italic;font-size:clamp(42px,9.2vw,285px);line-height:.79;letter-spacing:-.045em;color:#d40201;margin:0;transform:rotate(-3deg);white-space:nowrap;z-index:1;filter:drop-shadow(0 5px 0 #1113);transition:transform .25s ease}
 #contact footer .sp-farewell-title > span{display:block;position:relative;z-index:0;isolation:isolate;padding:.065em 0}
 #contact footer .sp-farewell-title > span::before,#contact footer .sp-farewell-title > span::after{content:attr(data-text);position:absolute;inset:.065em 0;z-index:-1;pointer-events:none;color:#fff;-webkit-text-stroke:clamp(7px,1.2vw,17px) #fff}
 #contact footer .sp-farewell-title > span::after{z-index:-2;-webkit-text-stroke:clamp(10px,1.65vw,23px) #111}
 #contact footer .sp-farewell-art:hover .sp-farewell-title{transform:rotate(-1deg)}
 html.sp-heading-custom body #contact footer .sp-farewell-title{color:var(--sp-heading-color)!important;-webkit-text-fill-color:var(--sp-heading-color)}
 html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,html.sp-heading-custom body #contact footer .sp-farewell-title > span::after{-webkit-text-fill-color:white}
-#contact footer .sp-farewell-ghost{border:0;background:transparent;padding:0;flex:none;width:clamp(100px,24vw,760px);aspect-ratio:1;cursor:pointer;position:relative;z-index:2;margin-left:-1%;margin-right:0;touch-action:manipulation}
+#contact footer .sp-farewell-ghost{border:0;background:transparent;padding:0;flex:none;width:clamp(100px,20.5vw,650px);aspect-ratio:1;cursor:pointer;position:relative;z-index:2;margin-left:-1%;margin-right:0;touch-action:manipulation}
 #contact footer .sp-farewell-ghost > span{display:block;width:100%;height:100%;background:url('/work/spikey-studio/sticker-lab-sprites.webp') 50% 0%/300% 200% no-repeat;filter:drop-shadow(0 4px 4px #0003);transition:transform .25s cubic-bezier(.2,1.5,.5,1);pointer-events:none}
 #contact footer .sp-farewell-ghost:hover > span{transform:rotate(8deg) translateY(-12px)}
 #contact footer .sp-farewell-ghost[data-pose=wink] > span{background-position:0% 100%}
@@ -1319,12 +1319,12 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
 #contact footer .sp-farewell-links a:hover{color:var(--spikey-signal,#d40201);text-decoration:underline;text-underline-offset:4px}
 #contact footer.sp-farewell-ready .sp-footer-note,#contact footer.sp-farewell-ready > div:last-child{max-width:none;padding-left:4vw;padding-right:4vw}
 #contact footer.sp-farewell-ready > div:last-child > a[href="#top"]{display:none}
-@media(max-width:620px){#contact footer .sp-farewell-art{min-height:180px;padding:22px 2% 18px;gap:0}#contact footer .sp-farewell-title{font-size:clamp(28px,10.4vw,66px);letter-spacing:-.05em}#contact footer .sp-farewell-ghost{width:clamp(85px,29vw,150px);margin-left:-6%}#contact footer .sp-farewell-links{gap:12px}}
+@media(max-width:620px){#contact footer .sp-farewell-art{width:100%;min-height:180px;padding:22px 2% 18px;gap:0}#contact footer .sp-farewell-title{font-size:clamp(28px,10.4vw,66px);letter-spacing:-.05em}#contact footer .sp-farewell-ghost{width:clamp(85px,29vw,150px);margin-left:-6%}#contact footer .sp-farewell-links{gap:12px}}
 @media(prefers-reduced-motion:reduce){#contact footer .sp-farewell-ghost span,#contact footer .sp-farewell-title,#journey .sp-jphoto{animation:none!important;transition:none}}
 
 /* Keep the traveling mascot clear of the intro and the dock clear of the last line. */
 #journey .sp-jheader{margin-bottom:clamp(62px,6vw,90px)}
-#contact footer.sp-farewell-ready{padding-bottom:68px}
+#contact footer.sp-farewell-ready{margin-top:clamp(56px,6vw,100px);padding-bottom:68px}
 @media(max-width:760px){#journey .sp-jheader{margin-bottom:46px}#contact footer.sp-farewell-ready{padding-bottom:64px}}
 
 /* Replace the obsolete disconnected-WiFi monitor with a matching ghost sticker. */

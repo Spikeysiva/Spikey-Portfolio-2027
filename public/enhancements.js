@@ -550,7 +550,7 @@
     var field=document.createElement("label");field.className="sp-type-field";field.textContent="Edit type";
     var input=document.createElement("input");input.type="text";input.maxLength=16;input.value="DESIGNER";input.autocomplete="off";input.setAttribute("aria-label","Edit kinetic headline text");
     field.appendChild(input);tools.appendChild(field);
-    var palette=document.createElement("div");palette.className="sp-type-colors";palette.setAttribute("role","group");palette.setAttribute("aria-label","All section title colours");palette.title="Changes titles throughout the portfolio";
+    var palette=document.createElement("div");palette.className="sp-type-colors";palette.setAttribute("role","group");palette.setAttribute("aria-label","Designer, Journey and footer colours");palette.title="Changes Designer, Journey and the footer marquee";
     var currentColor="auto",storedColor="auto";
     try{storedColor=localStorage.getItem("spikey-title-color")||"auto";}catch(_){}
     if(storedColor!=="auto"&&!/^#[0-9a-f]{6}$/i.test(storedColor))storedColor="auto";
@@ -580,7 +580,7 @@
     var custom=document.createElement("label");custom.className="sp-type-custom";custom.title="Custom title colour";custom.textContent="+";
     var color=document.createElement("input");color.type="color";color.value="#d40201";color.setAttribute("aria-label","Choose custom title colour");custom.appendChild(color);
     color.addEventListener("input",function(){setColor(color.value);custom.style.setProperty("--picked",color.value);});
-    palette.appendChild(custom);var paletteLabel=document.createElement("span");paletteLabel.className="sp-type-palette-label";paletteLabel.textContent="Titles";paletteLabel.title="Applies to all section titles";tools.appendChild(paletteLabel);tools.appendChild(palette);
+    palette.appendChild(custom);var paletteLabel=document.createElement("span");paletteLabel.className="sp-type-palette-label";paletteLabel.textContent="Titles";paletteLabel.title="Applies to Designer, Journey and the footer marquee";tools.appendChild(paletteLabel);tools.appendChild(palette);
     var reset=document.createElement("button");reset.type="button";reset.className="sp-type-reset";reset.textContent="Reset";reset.title="Reset text, colour and letter positions";
     tools.appendChild(reset);
     var hint=document.createElement("span");hint.className="sp-type-hint";hint.textContent="Drag the letters";tools.appendChild(hint);

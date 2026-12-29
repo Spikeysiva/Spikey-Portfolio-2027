@@ -397,7 +397,7 @@
     thumb.innerHTML='<svg class="sp-rail-ruler-pointer" viewBox="0 0 36 20" aria-hidden="true"><path d="M1 10H32" stroke="currentColor" stroke-width="2.5"/><path d="M19 10 31 3 31 17Z" fill="currentColor" stroke="var(--spikey-paper,#fff)" stroke-width=".8"/></svg>';
     var number=document.createElement("span");number.className="sp-scroll-rail__percent";thumb.appendChild(number);
     rail.append(track,thumb);
-    var anchors=[["top","Home"],["journey","Journey"],["work","Work"],["play-store","Services"],["contact","Contact"]].map(function(item){
+    var anchors=[["top","Home"],["work","Work"],["play-store","Services"],["contact","Contact"]].map(function(item){
       var b=document.createElement("button");b.type="button";b.className="sp-rail-anchor";
       b.setAttribute("aria-label","Go to "+item[1]);b.innerHTML='<span class="sp-rail-anchor__label">'+item[1]+'</span>';
       var rec={element:b,id:item[0],name:item[1],ratio:0};
@@ -1490,6 +1490,16 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
   }
 
   function mountWorkMenu(){
+    var nav=document.querySelector("nav");
+    if(nav){
+      var journey=nav.querySelector('a[href="#journey"]');
+      if(journey){journey.href="/about/";journey.textContent="About";}
+      var list=nav.querySelector("ul");
+      if(list&&!list.querySelector(".sp-home-menu")){
+        var li=document.createElement("li");li.className="sp-home-menu";
+        var a=document.createElement("a");a.href="#top";a.className="sweep pb-0.5";a.textContent="Home";li.appendChild(a);list.insertBefore(li,list.firstChild);
+      }
+    }
     var heroWork=document.querySelector('#top a[aria-label="See selected work"]');
     if(heroWork){
       heroWork.href="/works/";
@@ -1500,6 +1510,20 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
         link.href="/works/";
       }
     });
+  }
+
+  function mountHeroAboutLink(){
+    var hero=document.getElementById("top");if(!hero)return;
+    function makeLink(extra){
+      var a=document.createElement("a");a.className="sp-hero-about-link "+extra;a.href="/about/";a.setAttribute("aria-label","About me — Explore my story");
+      a.innerHTML='<span class="sp-hero-about-ghost" aria-hidden="true"></span><span class="sp-hero-about-copy"><strong>ABOUT ME</strong><small>My story</small></span><span class="sp-hero-about-arrow" aria-hidden="true">↗</span>';
+      return a;
+    }
+    var mail=hero.querySelector('a[aria-label="Email spikey"]');
+    var capsule=mail&&mail.closest('div.rounded-full');
+    if(capsule&&!hero.querySelector(".sp-hero-about-link--desktop"))capsule.insertAdjacentElement("afterend",makeLink("sp-hero-about-link--desktop"));
+    var mobile=hero.querySelector(".sp-availability--mobile");
+    if(mobile&&!hero.querySelector(".sp-hero-about-link--mobile"))mobile.insertAdjacentElement("afterend",makeLink("sp-hero-about-link--mobile"));
   }
 
   function mountOptionAHeadings() {
@@ -1601,12 +1625,21 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
   }
 
   function init() {
+    if(document.body.classList.contains("sp-about-page")){
+      mountJourneyCards();
+      return;
+    }
+    if(document.getElementById("journey")){
+      document.documentElement.classList.add("sp-journey-moved");
+      if(location.hash==="#journey"){location.replace("/about/#journey");return;}
+    }
     function mountAll() {
       mountWorkMenu();
       mountKineticTitle();
       mountToolOrbit();
       mountShoulderGhost();
       mountAvailabilityBadge();
+      mountHeroAboutLink();
       mountFooterNote();
       mountFooterFarewell();
       mountSpikeyBranding();
@@ -1617,7 +1650,6 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();
-      mountJourneyCards();
     }
     // Mount after the original compiled React page has hydrated. If hydration
     // replaces a generated element, restore only the missing enhancement.

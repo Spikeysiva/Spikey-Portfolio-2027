@@ -1616,3 +1616,22 @@ html.spikey-dark #contact .sp-contact-desk-form button[aria-pressed="false"]:hov
 @media(min-width:768px){#contact .sp-contact-desk-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,3vw,48px)}}
 @media(max-width:767px){#contact .sp-contact-desk-title{font-size:clamp(35px,8.9vw,64px);margin-bottom:25px}.sp-contact-desk-aside{display:flex;flex-direction:column}.sp-contact-desk-stage{height:220px}.sp-contact-desk-ghost{width:140px}#contact .sp-contact-desk-note{width:86%;max-width:38ch}#contact .sp-contact-desk-aside>ul{margin-top:0!important}}
 @media(prefers-reduced-motion:reduce){.sp-contact-desk-ghost,.sp-contact-ghost-art,.sp-contact-desk-title em{animation:none!important;transition:none!important}}
+
+/* Journey has a dedicated About destination; the homepage keeps its original
+   React section in the source only, preventing hydration mismatches. */
+html.sp-journey-moved #journey{display:none!important}
+#top .sp-hero-about-link{pointer-events:auto;align-items:center;gap:8px;width:fit-content;max-width:100%;text-decoration:none;border-radius:999px;padding:4px 6px 4px 5px;color:var(--spikey-ink,#111);background:var(--spikey-paper,#fff);border:1px solid var(--spikey-line,#1113);box-shadow:0 8px 18px #0001;transition:transform .23s,border-color .2s;white-space:nowrap}
+#top .sp-hero-about-link--desktop{display:none;margin-top:8px}
+#top .sp-hero-about-link--mobile{display:inline-flex}
+.sp-hero-about-ghost{display:block;width:34px;aspect-ratio:1;flex:none;background:url('/work/spikey-studio/sticker-lab-sprites.webp') 50% 0%/300% 200% no-repeat;transition:transform .25s cubic-bezier(.2,.8,.2,1.3)}
+.sp-hero-about-copy{display:grid;gap:3px;padding-right:5px;text-align:left}
+.sp-hero-about-copy strong{font:700 10px/1 var(--font-display,Arial,sans-serif);color:var(--spikey-signal,#d40201);letter-spacing:.045em}
+.sp-hero-about-copy small{font:600 12px/1.1 var(--font-sans,Arial,sans-serif);color:inherit}
+.sp-hero-about-arrow{display:grid;place-items:center;border-radius:50%;width:27px;height:27px;background:#d40201;color:#fff;font:700 16px/1 Arial,sans-serif;transition:transform .2s}
+#top .sp-hero-about-link:hover,#top .sp-hero-about-link:focus-visible{transform:translateY(-2px);border-color:#d40201}
+#top .sp-hero-about-link:hover .sp-hero-about-ghost{transform:rotate(-12deg) translateY(-3px) scale(1.12)}
+#top .sp-hero-about-link:hover .sp-hero-about-arrow{transform:rotate(-12deg)}
+#top .sp-hero-about-link:focus-visible{outline:2px solid #d40201;outline-offset:3px}
+@media(min-width:1024px){#top .sp-hero-about-link--desktop{display:inline-flex}#top .sp-hero-about-link--mobile{display:none}}
+@media(max-width:480px){nav ul:has(.sp-home-menu){gap:10px!important;font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){#top .sp-hero-about-link,.sp-hero-about-ghost,.sp-hero-about-arrow{transition:none!important}}

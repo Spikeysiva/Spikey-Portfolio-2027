@@ -1344,3 +1344,69 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
 #top .sp-shoulder-ghost:focus-visible{outline:2px dashed var(--spikey-signal,#d40201);outline-offset:-5px;border-radius:25%}
 @keyframes sp-shoulder-hop{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-21%) rotate(-12deg)}70%{transform:translateY(-5%) rotate(10deg)}}
 @media(prefers-reduced-motion:reduce){#top .sp-shoulder-ghost > span{transition:none;animation:none!important}}
+
+/* Collectible career cards — selected Journey layout, with an orbiting red ring. */
+#journey.sp-journey-collectibles > :not(.sp-journey-deck){display:none!important}
+#journey .sp-journey-deck{max-width:1500px;margin:auto;padding:clamp(70px,8vw,125px) clamp(20px,5vw,85px) clamp(50px,7vw,105px);overflow:hidden;position:relative;container-type:inline-size}
+#journey .sp-journey-deck .sp-jheader{margin-bottom:clamp(22px,4vw,50px)}
+#journey .sp-journey-deck .sp-jheader h2{font-size:clamp(64px,15vw,215px);line-height:.86;letter-spacing:-.035em}
+#journey .sp-journey-deck .sp-deck-ribbon{display:inline-block;font:700 italic clamp(17px,3.1vw,43px)/1 var(--font-display,Arial,sans-serif);letter-spacing:.015em;color:#fff;background:#d40201;transform:rotate(-3deg);padding:.28em .58em .33em;margin:15px 0 0 2%}
+.sp-deck-stage{position:relative;display:flex;align-items:center;isolation:isolate;min-height:clamp(290px,46cqw,640px);margin:0 auto;max-width:1200px}
+.sp-deck-ring{position:absolute;z-index:-1;pointer-events:none;width:87%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-22deg) scaleY(.5)}
+.sp-deck-ring span{display:block;width:100%;height:100%;border-radius:50%;background:conic-gradient(from 0deg,#d40201 0deg,#d40201 265deg,#fa2320 300deg,#ff5951 321deg,#d40201 355deg,#d40201 360deg);mask:radial-gradient(farthest-side,transparent calc(100% - clamp(25px,5cqw,65px)),#000 calc(100% - clamp(25px,5cqw,65px) + 1px));animation:sp-deck-orbit 8s linear infinite;animation-play-state:paused;will-change:transform}
+.sp-deck-visible .sp-deck-ring span{animation-play-state:running}
+@keyframes sp-deck-orbit{to{transform:rotate(360deg)}}
+.sp-deck-cards{display:flex;align-items:center;justify-content:center;width:100%;padding:4% 3%;perspective:1000px;isolation:isolate}
+#journey .sp-deck-card{position:relative;isolation:isolate;flex:0 0 27%;height:clamp(210px,34cqw,420px);padding:0;border:0;background:transparent;border-radius:16px;perspective:1000px;cursor:pointer;margin:0 -1.8%;transform:translateY(var(--drop)) rotate(var(--angle));transition:transform .4s cubic-bezier(.18,.78,.2,1.2),filter .2s}
+.sp-deck-card:nth-child(1){--angle:-13deg;--drop:12px;z-index:1}
+.sp-deck-card:nth-child(2){--angle:-5deg;--drop:-4px;z-index:2}
+.sp-deck-card:nth-child(3){--angle:6deg;--drop:-2px;z-index:3}
+.sp-deck-card:nth-child(4){--angle:13deg;--drop:12px;z-index:2}
+#journey .sp-deck-card:hover{transform:translateY(calc(var(--drop) - 12px)) rotate(var(--angle));z-index:6}
+#journey .sp-deck-card[aria-pressed=true]{transform:translateY(-15px) rotate(0) scale(1.12);z-index:7;filter:drop-shadow(3px 8px 8px #0003)}
+.sp-deck-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.75,.2,1);border-radius:16px}
+.sp-deck-card[data-flipped=true] .sp-deck-inner{transform:rotateY(180deg)}
+.sp-deck-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;backface-visibility:hidden;background:#faf6ea;color:#111;border:2px solid #111;border-radius:15px;overflow:hidden;padding:clamp(8px,1.15cqw,16px);box-shadow:2px 5px 6px #0002}
+.sp-deck-card[aria-pressed=true] .sp-deck-face{border:3px solid #d40201}
+.sp-deck-date{font:700 clamp(12px,1.9cqw,25px)/1.05 var(--font-display,Arial,sans-serif);text-transform:uppercase;min-height:1.7em;display:grid;place-items:center;text-align:center}
+.sp-deck-front img{display:block;width:100%;height:55%;min-height:0;object-fit:contain;background:#fff;margin:8px 0;border:1px solid #1112;border-radius:4px}
+.sp-deck-title{font:700 clamp(14px,2.5cqw,32px)/1.06 var(--font-display,Arial,sans-serif);text-transform:uppercase;text-align:center;hyphens:auto;overflow-wrap:anywhere;margin:auto 0}
+.sp-deck-corner{position:absolute;bottom:7px;right:8px;width:10px;height:15px;background:#d40201;transform:skew(-15deg)}
+.sp-deck-back{transform:rotateY(180deg);background:#d40201;color:#fff;text-align:left;justify-content:flex-start;overflow-y:auto;scrollbar-width:thin;gap:clamp(5px,1cqw,12px)}
+.sp-deck-back .sp-deck-date{display:block;text-align:left;min-height:auto}
+.sp-deck-back-title{font:700 clamp(14px,2.4cqw,32px)/1.06 var(--font-display,Arial,sans-serif)}
+.sp-deck-copy{font:400 clamp(12px,1.55cqw,19px)/1.32 var(--font-sans,Arial,sans-serif)}
+.sp-deck-tags{font:500 clamp(10px,1.15cqw,14px)/1.25 var(--font-jetbrains,monospace)}
+.sp-deck-ghost{position:absolute;z-index:9;bottom:0;left:3%;width:clamp(75px,17cqw,190px);aspect-ratio:1;padding:0;border:0;background:transparent url('/work/spikey-studio/sticker-lab-sprites.webp') 50% 0%/300% 200% no-repeat;filter:drop-shadow(0 3px 2px #0002);cursor:pointer;transition:transform .25s}
+.sp-deck-ghost:hover{transform:translateY(-6px) rotate(-6deg)}
+.sp-deck-ghost[data-pose="1"]{background-position:100% 0%}
+.sp-deck-ghost[data-pose="2"]{background-position:50% 0%}
+.sp-deck-ghost[data-pose="0"]{background-position:0% 100%}
+.sp-deck-ghost.is-hopping{animation:sp-deck-hop .6s ease both}
+@keyframes sp-deck-hop{35%{transform:translateY(-22px) rotate(-9deg)}70%{transform:translateY(-5px) rotate(7deg)}}
+.sp-deck-picker{max-width:780px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:9px auto 15px}
+#journey .sp-deck-pick{border:1px solid var(--spikey-line,#1113);background:var(--spikey-paper,#fff);color:var(--spikey-ink,#111);border-radius:6px;font:650 clamp(11px,1.45cqw,17px)/1.1 var(--font-sans,Arial,sans-serif);padding:12px 4px;cursor:pointer}
+#journey .sp-deck-pick[aria-pressed=true]{background:#d40201;color:#fff;border-color:#d40201}
+.sp-deck-controls{display:flex;align-items:center;justify-content:center;gap:10px}
+#journey .sp-deck-controls button{padding:9px 19px;border:1px solid var(--spikey-ink,#111);border-radius:99px;background:var(--spikey-paper,#fff);color:var(--spikey-ink,#111);font:700 14px/1.15 var(--font-sans,Arial,sans-serif);cursor:pointer}
+#journey .sp-deck-controls .sp-deck-flip{background:var(--spikey-ink,#111);color:var(--spikey-paper,#fff)}
+#journey .sp-deck-controls button:hover,#journey .sp-deck-pick:hover{border-color:#d40201}
+#journey .sp-deck-card:focus-visible,#journey .sp-deck-controls button:focus-visible,#journey .sp-deck-pick:focus-visible,#journey .sp-deck-ghost:focus-visible{outline:3px solid #d40201;outline-offset:4px}
+.sp-deck-hint{margin:12px auto 0;text-align:center;color:var(--spikey-muted,#666);font:400 13px/1.4 var(--font-sans,Arial,sans-serif)}
+@media(max-width:760px){
+ #journey .sp-journey-deck{padding:64px 16px 50px}
+ #journey .sp-journey-deck .sp-jheader h2{font-size:clamp(56px,15vw,115px)}
+ .sp-deck-stage{min-height:clamp(315px,74cqw,520px)}
+ #journey .sp-deck-card{flex-basis:25%;height:clamp(185px,52cqw,330px);margin:0 -2%}
+ #journey .sp-deck-card[aria-pressed=true]{flex-basis:45%;height:clamp(238px,69cqw,380px);transform:translateY(-12px) rotate(0)}
+ .sp-deck-cards{padding:8% 0}
+ .sp-deck-ring{width:89%;transform:translate(-50%,-50%) rotate(-22deg) scaleY(.72)}
+ .sp-deck-face{padding:7px;border-radius:10px}
+ .sp-deck-date{font-size:clamp(9px,2.4cqw,15px)}
+ .sp-deck-title{font-size:clamp(9px,3cqw,19px)}
+ .sp-deck-back-title{font-size:clamp(14px,4.3cqw,24px)}
+ .sp-deck-copy{font-size:clamp(11px,3.4cqw,16px)}
+ .sp-deck-ghost{width:clamp(70px,20cqw,125px);bottom:-2%;left:1%}
+ .sp-deck-picker{gap:4px;margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){#journey .sp-deck-ring span,#journey .sp-deck-ghost{animation:none!important}#journey .sp-deck-card,#journey .sp-deck-inner{transition:none!important}}

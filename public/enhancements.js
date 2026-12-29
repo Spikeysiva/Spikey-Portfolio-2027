@@ -1401,69 +1401,56 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     }
   }
 
-  // A single responsive scrapbook path. Real portfolio artwork replaces generic boxes.
-  function mountJourneyScrapbook(){
+  // I — collectible career cards, selected by the portfolio owner.
+  function mountJourneyCards(){
     var section=document.getElementById("journey");
-    if(!section||section.querySelector(".sp-scrapbook"))return;
+    if(!section||section.querySelector(".sp-journey-deck"))return;
     var stages=[
       {date:"2021–2023",title:"Freelancing & Learning",tags:"Packaging · Amazon listings · Gaming thumbnails",description:"Packaging for Natural Purely, Amazon product design for Zapiq and thumbnails for gaming creators including 8Bit Mafia, 8Bit Luci, Yeah Noob Gamer and Nexolt.",photos:[["/work/natural-purely/01.webp","Natural Purely packaging artwork"],["/work/natural-purely/02.webp","Natural Purely packaging artwork"]]},
       {date:"2023–2024",title:"Nexolt Visuals",tags:"Social campaigns · Branding",description:"Part-time / remote. Created social media campaigns and branding materials for clients.",photos:[["/journey/nexolt.webp","Nexolt career milestone illustration"]],note:"PART TIME / REMOTE"},
       {date:"JAN–DEC 2025",title:"Mediagarh",tags:"Print · Ads · Brand manuals",description:"Handled client projects across print, social, ads and brand manuals. Recognised with a company-sponsored trip to Malaysia for outstanding performance.",photos:[["/work/izee-print/02.webp","IZee print campaign"],["/work/brand-manuals/01.webp","Brand manual portfolio artwork"]],stamp:true},
       {date:"DEC 2025–PRESENT",title:"Capsitech / GameWise",tags:"Play Store creatives · Game icons · UI visuals",description:"Designing game icons, Play Store creatives, UI visuals, branding and marketing materials for mobile games.",photos:[["/work/game-banners/01.webp","Arctic Waddle store artwork"],["/work/app-icons/05.webp","GameWise mobile game icon"]]}
     ];
-    var book=document.createElement("div");book.className="sp-scrapbook";
-    book.innerHTML='<header class="sp-jheader"><h2>JOURNEY</h2><p>MY CREATIVE JOURNEY<br>A PATH OF DESIGN, EXPLORATION AND GROWTH.</p></header><div class="sp-jtimeline"><svg class="sp-jpath" aria-hidden="true"><path class="sp-jguide" fill="none"/><path class="sp-jprogress" fill="none"/></svg><span class="sp-jghost" aria-hidden="true"></span><div class="sp-jnow"><span class="sp-jpin" aria-hidden="true">●</span><strong>NOW</strong></div></div>';
-    var timeline=book.querySelector(".sp-jtimeline"),now=book.querySelector(".sp-jnow");
+
+    var wrap=document.createElement("div");wrap.className="sp-journey-deck";
+    wrap.innerHTML='<header class="sp-jheader"><h2>JOURNEY</h2><p class="sp-deck-ribbon">COLLECTIBLE CARDS</p></header><div class="sp-deck-stage"><div class="sp-deck-ring" aria-hidden="true"><span></span></div><div class="sp-deck-cards" role="group" aria-label="Collectible career cards"></div><button type="button" class="sp-deck-ghost" aria-label="Wave to the SPIKEY ghost"></button></div><div class="sp-deck-picker" role="group" aria-label="Select a career card"></div><div class="sp-deck-controls"><button type="button" class="sp-deck-prev" aria-label="Previous card">←</button><button type="button" class="sp-deck-flip">↻ Flip card</button><button type="button" class="sp-deck-next" aria-label="Next card">→</button></div><p class="sp-deck-hint">Select a card, then flip to reveal the story.</p>';
+    var cards=wrap.querySelector(".sp-deck-cards"),picker=wrap.querySelector(".sp-deck-picker"),flip=wrap.querySelector(".sp-deck-flip");
+    var cardButtons=[],pickButtons=[],active=2,flipped=false;
+    var shortNames=["Freelancing","Nexolt","Mediagarh","GameWise"];
+    function el(tag,cls,txt){var x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x;}
+    function button(cls,txt){var x=el("button",cls,txt);x.type="button";return x;}
     stages.forEach(function(stage,i){
-      var row=document.createElement("article");row.className="sp-jrow "+(i%2?"sp-jleft":"sp-jright");
-      var content=document.createElement("div");content.className="sp-jcard";
-      var top=document.createElement("div");top.className="sp-jheading";
-      var point=document.createElement("span");point.className="sp-jpoint";point.setAttribute("aria-hidden","true");
-      var date=document.createElement("span");date.className="sp-jdate";date.textContent=stage.date;
-      var title=document.createElement("h3");title.textContent=stage.title;
-      var tags=document.createElement("p");tags.className="sp-jtags";tags.textContent=stage.tags;
-      top.append(point,date,title,tags);
-      var collage=document.createElement("div");collage.className="sp-jcollage";
-      stage.photos.forEach(function(photo){var figure=document.createElement("figure");figure.className="sp-jphoto";var img=document.createElement("img");img.src=photo[0];img.alt=photo[1];img.loading="lazy";img.decoding="async";figure.appendChild(img);collage.appendChild(figure);});
-      if(stage.note){var note=document.createElement("div");note.className="sp-jpaper-note";note.textContent=stage.note;collage.appendChild(note);}
-      if(stage.stamp){var stamp=document.createElement("div");stamp.className="sp-jstamp";stamp.innerHTML='<strong>MALAYSIA</strong><span>✈</span><small>PERFORMANCE<br>RECOGNITION · 2025</small>';collage.appendChild(stamp);}
-      var desc=document.createElement("p");desc.className="sp-jdesc";desc.textContent=stage.description;
-      content.append(top,collage,desc);row.appendChild(content);timeline.insertBefore(row,now);
+      var card=button("sp-deck-card"),inner=el("span","sp-deck-inner"),front=el("span","sp-deck-face sp-deck-front"),back=el("span","sp-deck-face sp-deck-back");
+      var photo=el("img");photo.src=stage.photos[0][0];photo.alt=stage.photos[0][1];photo.loading="lazy";photo.decoding="async";
+      front.append(el("span","sp-deck-date",stage.date),photo,el("strong","sp-deck-title",stage.title),el("span","sp-deck-corner"));
+      back.append(el("span","sp-deck-date",stage.date),el("strong","sp-deck-back-title",stage.title),el("span","sp-deck-copy",stage.description),el("small","sp-deck-tags",stage.tags));
+      inner.append(front,back);card.appendChild(inner);cards.appendChild(card);cardButtons.push(card);
+      card.addEventListener("click",function(){select(i,i===active?!flipped:false)});
+      var pick=button("sp-deck-pick",shortNames[i]);pick.addEventListener("click",function(){select(i,false)});picker.appendChild(pick);pickButtons.push(pick);
     });
-    section.appendChild(book);section.classList.add("sp-journey-scrapbook");
-    var svg=timeline.querySelector("svg"),base=svg.querySelector(".sp-jguide"),progress=svg.querySelector(".sp-jprogress"),ghost=timeline.querySelector(".sp-jghost");
-    var length=0,frame=0,reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-    function layout(){
-      if(!section.isConnected)return;
-      var b=timeline.getBoundingClientRect(),w=timeline.clientWidth,h=timeline.clientHeight;
-      if(!w||!h)return;
-      svg.setAttribute("viewBox","0 0 "+w+" "+h);
-      var mobile=w<700;
-      function center(el){var r=el.getBoundingClientRect();return {x:r.left+r.width/2-b.left,y:r.top+r.height/2-b.top};}
-      var points=[{x:mobile?20:w*.18,y:0}].concat(Array.from(timeline.querySelectorAll(".sp-jpoint")).map(center),[center(now.querySelector(".sp-jpin"))]);
-      var d="M"+points[0].x+" "+points[0].y;
-      for(var i=1;i<points.length;i++){
-        var a=points[i-1],z=points[i],dy=z.y-a.y;
-        var x1=mobile?Math.max(7,a.x-14):a.x+(i%2?-.12:.12)*w;
-        var x2=mobile?Math.max(7,z.x-14):z.x+(i%2?.09:-.12)*w;
-        d+=" C"+x1+" "+(a.y+dy*.45)+" "+x2+" "+(z.y-dy*.45)+" "+z.x+" "+z.y;
-      }
-      base.setAttribute("d",d);progress.setAttribute("d",d);length=progress.getTotalLength();
-      progress.style.strokeDasharray=String(length);update();
+    function select(i,showBack){
+      active=i;flipped=!!showBack;
+      cardButtons.forEach(function(card,n){
+        var selected=n===active,back=selected&&flipped;
+        card.setAttribute("aria-pressed",String(selected));card.dataset.flipped=String(back);
+        card.setAttribute("aria-label",stages[n].title+" career card"+(back?", details visible":""));
+        card.querySelector(".sp-deck-front").setAttribute("aria-hidden",String(back));
+        card.querySelector(".sp-deck-back").setAttribute("aria-hidden",String(!back));
+      });
+      pickButtons.forEach(function(pick,n){pick.setAttribute("aria-pressed",String(n===active))});
+      flip.textContent=flipped?"↻ Show artwork":"↻ Flip card";
     }
-    function update(){
-      frame=0;
-      if(!section.isConnected||!length)return;
-      var b=timeline.getBoundingClientRect(),p=reduced.matches?1:Math.max(0,Math.min(1,(window.innerHeight*.58-b.top)/Math.max(1,b.height-window.innerHeight*.12)));
-      progress.style.strokeDashoffset=String(length*(1-p));
-      var pos=progress.getPointAtLength(p*length);
-      ghost.style.left=pos.x+"px";ghost.style.top=pos.y+"px";
-    }
-    function queue(){if(!frame&&section.isConnected)frame=requestAnimationFrame(update);}
-    window.addEventListener("scroll",queue,{passive:true});window.addEventListener("resize",layout,{passive:true});
-    if("ResizeObserver" in window){var ro=new ResizeObserver(layout);ro.observe(timeline);}
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
-    requestAnimationFrame(layout);
+    flip.addEventListener("click",function(){select(active,!flipped)});
+    wrap.querySelector(".sp-deck-prev").addEventListener("click",function(){select((active+3)%4,false)});
+    wrap.querySelector(".sp-deck-next").addEventListener("click",function(){select((active+1)%4,false)});
+    var ghost=wrap.querySelector(".sp-deck-ghost"),pose=0;
+    ghost.addEventListener("click",function(){pose=(pose+1)%3;ghost.dataset.pose=String(pose);ghost.classList.remove("is-hopping");void ghost.offsetWidth;ghost.classList.add("is-hopping")});
+    section.appendChild(wrap);section.classList.remove("sp-journey-scrapbook");section.classList.add("sp-journey-collectibles");
+    select(2,false);
+    if("IntersectionObserver" in window){
+      var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){wrap.classList.toggle("sp-deck-visible",entry.isIntersecting)})},{threshold:0.04});
+      observer.observe(wrap.querySelector(".sp-deck-stage"));
+    }else wrap.classList.add("sp-deck-visible");
   }
 
   // F — a die-cut goodbye sticker, plus useful links and a responsive mascot.
@@ -1510,7 +1497,7 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
       mountSocialRail();
       mountScrollRail();
       mountServicesMarquee();
-      mountJourneyScrapbook();
+      mountJourneyCards();
     }
     // Mount after the original compiled React page has hydrated. If hydration
     // replaces a generated element, restore only the missing enhancement.

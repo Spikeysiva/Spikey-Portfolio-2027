@@ -14,6 +14,19 @@ const el = (tag, cls, text) => {
 };
 const root = document.documentElement;
 
+// Full document navigation from the static About/Works pages must not replay
+// the entry gate. The short-lived marker is one-use and carries no authority.
+if (/^\/(about|works)\/?$/.test(location.pathname)) {
+  document.addEventListener('click', event => {
+    const link=event.target instanceof Element?event.target.closest('a[href]'):null;
+    if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank')return;
+    const url=new URL(link.href,location.href);
+    if(url.origin===location.origin&&url.pathname==='/')writeSettingInternal(url);
+  },{capture:true});
+}
+function writeSettingInternal(url){try{sessionStorage.setItem('spikey-internal-nav',JSON.stringify({target:url.pathname+url.search+url.hash,at:Date.now()}));}catch{}}
+
+
 function mountControls() {
   const dock = el('div','spikey-controls');
   dock.setAttribute('aria-label','Portfolio settings');

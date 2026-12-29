@@ -1656,7 +1656,8 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     }
     // Mount after the original compiled React page has hydrated. If hydration
     // replaces a generated element, restore only the missing enhancement.
-    window.setTimeout(function () {
+    function afterHydration() {
+      if(document.querySelector(".intro") && performance.now()<8000){window.setTimeout(afterHydration,80);return;}
       mountAll();
       // The initial browser hash jump can happen before the React page and the
       // interactive Services board finish mounting. Re-align only on a return
@@ -1680,16 +1681,17 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
         else window.addEventListener("load",afterLoad,{once:true});
       }
       if ("MutationObserver" in window) {
-        var observer = new MutationObserver(mountAll);
+        var requested=false;
+        var observer = new MutationObserver(function(){if(requested)return;requested=true;requestAnimationFrame(function(){requested=false;mountAll();});});
         observer.observe(document.body, { childList: true });
         var main = document.querySelector("main");
         if (main) observer.observe(main, { childList: true });
         window.setTimeout(function retireObserver() {
-          if (document.querySelector(".intro")) window.setTimeout(retireObserver, 2000);
-          else observer.disconnect();
+          observer.disconnect();
         }, 12000);
       }
-    }, 180);
+    }
+    window.setTimeout(afterHydration,180);
   }
 
   if (document.readyState !== "loading") init();

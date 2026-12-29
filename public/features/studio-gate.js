@@ -12,6 +12,12 @@
     var isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
     internalReturn = !isReload && from.origin === location.origin && /^\/(about|works)\/?$/.test(from.pathname);
   } catch (_) {}
+  try {
+    var marker = JSON.parse(sessionStorage.getItem('spikey-internal-nav') || 'null');
+    sessionStorage.removeItem('spikey-internal-nav');
+    if (marker && Date.now() - marker.at < 15000 && marker.target === location.pathname + location.search + location.hash &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'reload') internalReturn = true;
+  } catch (_) {}
   if (internalReturn) {
     root.setAttribute('data-sp-entry', 'entered');
     root.setAttribute('data-sp-internal-return', '');

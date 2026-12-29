@@ -57,3 +57,13 @@ The winding Journey path is now a Bézier pen-tool illustration: a dashed guide,
 The full-screen Thank You section is hidden. Its original professional-work disclaimer is displayed as a compact, theme-aware note in the footer; the Contact section and Print gallery remain intact.
 
 The Capsitech showcase uses the final Interactive Filmstrip, placed directly on the page beside the original heading and description, without a comparison box or concept label. It displays the five existing project files with swipe/drag, arrow keys, compact navigation arrows, a progress scrubber, and a click-to-enlarge artwork viewer. The previous folder and alternate concepts are no longer shown. The design stacks on smaller screens and follows both themes.
+
+### Optional private studio access
+
+The portfolio remains public until you activate its server-side PIN lock. To preview the keypad without enabling access control, visit `/unlock`. No real access code is stored in this repository.
+
+To activate on Vercel, add **Secret** project environment variables in Production (and Preview if desired) and redeploy:
+- `PORTFOLIO_PIN`: a random 8–16 digit code; avoid dates or repeated digits.
+- `PORTFOLIO_SESSION_SECRET`: a separate cryptographically random 32+ character value, never shared with guests.
+
+The middleware verifies the PIN on the server, signs a 12-hour HttpOnly cookie, and protects pages, JavaScript and artwork; the keypad's mascot sprite and favicon are intentionally public. `/lock` clears the browser session. If the PIN is configured incorrectly or the signing secret is missing the site fails closed. In-process throttling is best effort across serverless instances; configure a Vercel Firewall rate-limiting rule for POST /unlock or use a durable shared limiter for stronger brute-force protection. Old deployment URLs and a public GitHub repository remain separate access paths; restrict those if confidentiality is important. Removing the PIN and redeploying disables the lock. Run `node scripts/test-access.mjs` to check the server-side access flow.

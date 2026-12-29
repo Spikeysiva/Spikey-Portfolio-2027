@@ -98,3 +98,5 @@ html.spikey-dark .journey-node{background:#181816;box-shadow:0 0 0 3px #181816}h
 @media(max-width:920px){.journey-track{min-width:820px;--card-gap:19px}.journey-polaroid{padding:10px 10px 15px}.journey-card-date{font-size:12px}.journey-card-name{font-size:20px}.journey-scroll{padding-top:20px;scroll-snap-type:x proximity}}
 @media(max-width:700px){.journey-track{min-width:800px}.journey-trail{height:75px}.journey-trail-line{top:55px}.journey-nodes{top:46px}.studio-sheet .journey-trail-ghost{bottom:24px;width:67px}.journey-scroll{margin-inline:-5px;padding-inline:5px}.polaroid-journey .film-header{margin-bottom:15px}}
 @media(prefers-reduced-motion:reduce){.journey-polaroid,.journey-trail-ghost{transition:none!important}.journey-trail-ghost span{animation:none!important}}
+
+@media(max-width:700px){.sp-about-page .nav-links a{min-height:37px;display:flex;align-items:center}.canvas-tool-hint{overflow-wrap:anywhere}.studio-sheet .journey-scroll{overscroll-behavior-x:contain}.studio-sheet .film-controls button{min-width:42px;min-height:42px}}

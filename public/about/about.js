@@ -113,25 +113,48 @@
   document.querySelectorAll('.canvas-ghost,.film-ghost').forEach(ghostInteraction);
   repaint();
 
-  const journey=document.querySelector('.film-journey'),strip=journey.querySelector('.film-strip');
-  const cards=Array.from(strip.querySelectorAll('.film-frame'));
+  const journey=document.querySelector('.film-journey'),strip=journey.querySelector('.journey-scroll');
+  const cards=Array.from(strip.querySelectorAll('.journey-polaroid'));
   const stages=[
     ['2021–2023','Freelancing & Learning','Packaging · Amazon listings · Gaming thumbnails','Packaging for Natural Purely, Amazon product design for Zapiq and thumbnails for gaming creators including 8Bit Mafia, 8Bit Luci, Yeah Noob Gamer and Nexolt.'],
     ['2023–2024','Nexolt Visuals','Social campaigns · Branding','Part-time / remote. Created social media campaigns and branding materials for clients.'],
     ['JAN–DEC 2025','Mediagarh','Print · Ads · Brand manuals','Handled client projects across print, social, ads and brand manuals. Recognised with a company-sponsored trip to Malaysia for outstanding performance.'],
     ['DEC 2025–PRESENT','Capsitech / GameWise','Play Store creatives · Game icons · UI visuals','Designing game icons, Play Store creatives, UI visuals, branding and marketing materials for mobile games.']
   ];
-  let active=0;
+  const nodes=Array.from(journey.querySelectorAll('.journey-node'));
+  const trail=journey.querySelector('.journey-trail');
+  let active=0,manualAt=null,scheduled=false;
+  function placeGhost(progress){
+    const r=trail.getBoundingClientRect(),first=nodes[0].getBoundingClientRect(),last=nodes[nodes.length-1].getBoundingClientRect();
+    if(!r.width)return;
+    const from=first.left+first.width/2-r.left,to=last.left+last.width/2-r.left;
+    trail.style.setProperty('--ghost-x',(from+(to-from)*Math.max(0,Math.min(1,progress)))+'px');
+  }
+  function scrollGhost(){
+    scheduled=false;
+    if(reduce.matches){placeGhost(active/(cards.length-1));return;}
+    if(manualAt!==null && Math.abs(window.scrollY-manualAt)<8)return;
+    manualAt=null;
+    const r=journey.getBoundingClientRect();
+    const progress=(window.innerHeight*.8-r.top)/Math.max(280,r.height*.83);
+    placeGhost(progress);
+  }
+  function onScroll(){if(!scheduled){scheduled=true;requestAnimationFrame(scrollGhost);}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',()=>{manualAt=null;onScroll();},{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(()=>{if(manualAt!==null)placeGhost(active/(cards.length-1));else onScroll();}).observe(trail);
   function select(index,scroll){
     active=(index+cards.length)%cards.length;
     const stage=stages[active];
     cards.forEach((card,n)=>card.setAttribute('aria-pressed',String(n===active)));
+    nodes.forEach((node,n)=>node.setAttribute('aria-pressed',String(n===active)));
     journey.querySelector('.film-date').textContent=stage[0];
     journey.querySelector('.film-detail h3').textContent=stage[1];
     journey.querySelector('.film-tags').textContent=stage[2];
     journey.querySelector('.film-description').textContent=stage[3];
     journey.querySelector('.film-count b').textContent=String(active+1).padStart(2,'0');
-    journey.querySelector('.film-progress span').style.width=(active+1)/cards.length*100+'%';
+    placeGhost(active/(cards.length-1));
+    if(scroll)manualAt=window.scrollY;
     if(scroll){
       const rect=cards[active].getBoundingClientRect(),viewport=strip.getBoundingClientRect();
       let delta=0;
@@ -141,6 +164,7 @@
     }
   }
   cards.forEach((card,i)=>card.addEventListener('click',()=>select(i,true)));
+  nodes.forEach((node,i)=>node.addEventListener('click',()=>select(i,true)));
   journey.querySelector('.film-prev').addEventListener('click',()=>select(active-1,true));
   journey.querySelector('.film-next').addEventListener('click',()=>select(active+1,true));
   strip.addEventListener('keydown',e=>{if(e.target!==strip)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1),true);cards[active].focus({preventScroll:true});}});
@@ -156,5 +180,5 @@
   function endDrag(){if(drag?.moved){suppressClick=true;setTimeout(()=>suppressClick=false,0);}drag=null;strip.classList.remove('dragging');}
   strip.addEventListener('pointerup',endDrag);strip.addEventListener('pointercancel',endDrag);strip.addEventListener('pointerleave',()=>{if(drag&&!drag.moved)endDrag();});
   strip.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();}},true);
-  select(0,false);
+  select(0,false);onScroll();
 })();

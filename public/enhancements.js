@@ -604,7 +604,10 @@
     var reset=document.createElement("button");reset.type="button";reset.className="sp-type-reset";reset.textContent="Reset";reset.title="Reset text, colour and letter positions";
     tools.appendChild(reset);
     var hint=document.createElement("span");hint.className="sp-type-hint";hint.textContent="Drag the letters";tools.appendChild(hint);
-    lab.append(tools,row);original.before(lab);original.classList.add("sp-original-title");original.setAttribute("aria-hidden","true");
+    var graphic=Array.from(hero.querySelectorAll("p")).find(function(node){return node.textContent.trim().toLowerCase()==="graphic";});
+    if(graphic){graphic.classList.add("sp-graphic-kicker");graphic.before(tools);lab.append(row);}
+    else lab.append(tools,row);
+    original.before(lab);original.classList.add("sp-original-title");original.setAttribute("aria-hidden","true");
     var reduced=window.matchMedia("(prefers-reduced-motion: reduce)"),letters=[];
     function fit(){
       var count=Math.max(1,Array.from(input.value||"DESIGNER").length);

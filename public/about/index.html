@@ -6,8 +6,8 @@
 <meta name="description" content="Get to know Spikey, a graphic designer based in Chennai, and explore his creative journey.">
 <link rel="icon" href="/favicon.ico">
 <script>try{if(localStorage.getItem('spikey-theme')==='dark')document.documentElement.classList.add('spikey-dark');var c=localStorage.getItem('spikey-title-color');if(/^#[0-9a-f]{6}$/i.test(c||'')){document.documentElement.classList.add('sp-heading-custom');document.documentElement.style.setProperty('--sp-heading-color',c)}}catch(e){}</script>
-<link rel="stylesheet" href="/features/portfolio.css"><link rel="stylesheet" href="/works/work.css"><link rel="stylesheet" href="/enhancements.css"><link rel="stylesheet" href="/about/about.css?v=canvas3">
-<script type="module" src="/features/portfolio.js"></script><script defer src="/about/about.js?v=canvas3"></script>
+<link rel="stylesheet" href="/features/portfolio.css"><link rel="stylesheet" href="/works/work.css"><link rel="stylesheet" href="/enhancements.css"><link rel="stylesheet" href="/about/about.css?v=polaroid1">
+<script type="module" src="/features/portfolio.js"></script><script defer src="/about/about.js?v=polaroid1"></script>
 </head>
 <body class="sp-about-page">
 <nav class="work-nav" aria-label="Main navigation"><div class="nav-inner"><a href="/" class="home-link" aria-label="Back to portfolio">spikey<span>.</span></a><div class="nav-links"><a href="/">Home</a><a href="/about/" aria-current="page">About</a><a href="/works/">Work</a><a href="/#play-store">Services</a><a href="/#contact">Contact</a></div><a class="back-link" href="/">← Home</a></div></nav>
@@ -70,17 +70,29 @@
   </div>
 </section>
 
-<section id="journey" class="film-journey" aria-labelledby="film-heading">
-  <header class="film-header"><div><p class="film-kicker">2021 — PRESENT</p><h2 id="film-heading">JOURNEY<span>.</span></h2></div><div class="film-annotation">A few frames from<br>my creative story. <span>↘</span></div><button class="film-ghost" type="button" aria-label="Wave to the journey ghost"><span></span></button></header>
-  <div class="film-outer">
-    <div class="film-strip" tabindex="0" role="group" aria-label="Career film strip, scroll to browse">
-      <button class="film-frame" type="button" data-frame="0" aria-pressed="true"><span class="film-frame-top">01 <b>2021–2023</b></span><img src="/work/natural-purely/01.webp" alt="Natural Purely packaging artwork" width="600" height="400" loading="lazy"><span class="film-frame-name">Freelancing &amp; Learning</span></button>
-      <button class="film-frame" type="button" data-frame="1" aria-pressed="false"><span class="film-frame-top">02 <b>2023–2024</b></span><img src="/journey/nexolt.webp" alt="Nexolt career milestone illustration" width="600" height="400" loading="lazy"><span class="film-frame-name">Nexolt Visuals</span></button>
-      <button class="film-frame" type="button" data-frame="2" aria-pressed="false"><span class="film-frame-top">03 <b>JAN–DEC 2025</b></span><img src="/work/izee-print/02.webp" alt="IZee print campaign" width="600" height="400" loading="lazy"><span class="film-frame-name">Mediagarh</span></button>
-      <button class="film-frame" type="button" data-frame="3" aria-pressed="false"><span class="film-frame-top">04 <b>DEC 2025–PRESENT</b></span><img src="/work/game-banners/01.webp" alt="Arctic Waddle game artwork" width="600" height="400" loading="lazy"><span class="film-frame-name">Capsitech / GameWise</span></button>
+<section id="journey" class="film-journey polaroid-journey" aria-labelledby="film-heading">
+  <header class="film-header"><div><p class="film-kicker">2021 — PRESENT</p><h2 id="film-heading">JOURNEY<span>.</span></h2></div><div class="film-annotation">A few frames from<br>my creative story. <span>↘</span></div></header>
+  <div class="journey-scroll" tabindex="0" role="group" aria-label="Career Polaroids, scroll to browse">
+    <div class="journey-track">
+      <div class="journey-polaroids">
+        <button class="journey-polaroid" type="button" data-frame="0" aria-pressed="true"><img src="/work/natural-purely/01.webp" alt="Natural Purely packaging artwork" width="1600" height="1280" loading="lazy"><span class="journey-card-date">2021–2023</span><span class="journey-card-name">Freelancing &amp;<br> Learning</span></button>
+        <button class="journey-polaroid" type="button" data-frame="1" aria-pressed="false"><img src="/journey/nexolt.webp" alt="Nexolt career milestone illustration" width="164" height="94" loading="lazy"><span class="journey-card-date">2023–2024</span><span class="journey-card-name">Nexolt<br> Visuals</span></button>
+        <button class="journey-polaroid" type="button" data-frame="2" aria-pressed="false"><img src="/work/izee-print/02.webp" alt="IZee print campaign" width="1080" height="1350" loading="lazy"><span class="journey-card-date">JAN–DEC 2025</span><span class="journey-card-name">Mediagarh</span></button>
+        <button class="journey-polaroid" type="button" data-frame="3" aria-pressed="false"><img src="/work/game-banners/01.webp" alt="Arctic Waddle game artwork" width="1024" height="500" loading="lazy"><span class="journey-card-date">DEC 2025–PRESENT</span><span class="journey-card-name">Capsitech /<br> GameWise</span></button>
+      </div>
+      <div class="journey-trail">
+        <div class="journey-trail-line" aria-hidden="true"></div>
+        <div class="journey-nodes" role="group" aria-label="Career timeline milestones">
+          <button type="button" class="journey-node" data-node="0" aria-label="Freelancing and Learning" aria-pressed="true"></button>
+          <button type="button" class="journey-node" data-node="1" aria-label="Nexolt Visuals" aria-pressed="false"></button>
+          <button type="button" class="journey-node" data-node="2" aria-label="Mediagarh" aria-pressed="false"></button>
+          <button type="button" class="journey-node" data-node="3" aria-label="Capsitech and GameWise" aria-pressed="false"></button>
+        </div>
+        <button class="film-ghost journey-trail-ghost" type="button" aria-label="Wave to the timeline ghost"><span></span></button>
+      </div>
     </div>
   </div>
-  <div class="film-controls"><span class="film-count"><b>01</b> / 04</span><div class="film-progress" aria-hidden="true"><span></span></div><div class="film-arrows"><button class="film-prev" type="button" aria-label="Previous career milestone">←</button><button class="film-next" type="button" aria-label="Next career milestone">→</button></div></div>
+  <div class="film-controls journey-controls"><span class="film-count"><b>01</b> / 04</span><div class="film-arrows"><button class="film-prev" type="button" aria-label="Previous career milestone">←</button><button class="film-next" type="button" aria-label="Next career milestone">→</button></div></div>
   <article class="film-detail" aria-live="polite"><div><p class="film-date">2021–2023</p><h3>Freelancing &amp; Learning</h3><p class="film-tags">Packaging · Amazon listings · Gaming thumbnails</p></div><p class="film-description">Packaging for Natural Purely, Amazon product design for Zapiq and thumbnails for gaming creators including 8Bit Mafia, 8Bit Luci, Yeah Noob Gamer and Nexolt.</p></article>
 </section>
   <div class="canvas-footer"><span>SPIKEY / CREATIVE WORKSPACE</span><span>DRAG · DRAW · EXPLORE</span></div>

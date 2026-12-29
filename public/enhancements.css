@@ -1635,3 +1635,9 @@ html.sp-journey-moved #journey{display:none!important}
 @media(min-width:1024px){#top .sp-hero-about-link--desktop{display:inline-flex}#top .sp-hero-about-link--mobile{display:none}}
 @media(max-width:480px){nav ul:has(.sp-home-menu){gap:10px!important;font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){#top .sp-hero-about-link,.sp-hero-about-ghost,.sp-hero-about-arrow{transition:none!important}}
+
+/* Keep the graphic title together: title controls sit above the headline pair. */
+#top .sp-graphic-kicker{font-weight:550!important;color:var(--spikey-ink,#0e0e0d)!important}
+#top .sp-type-tools{margin:0 auto 13px;padding:5px 8px;width:fit-content;max-width:100%;background:color-mix(in srgb,var(--spikey-paper,#fff) 88%,transparent);border:1px solid var(--spikey-line,#0e0e0d24);border-radius:999px;gap:6px 9px}
+#top .sp-type-lab{margin-top:clamp(10px,1.1vw,19px)}
+@media(max-width:600px){#top .sp-type-tools{border-radius:18px;margin:0 auto 10px;padding:6px;gap:5px 7px}#top .sp-type-lab{margin-top:10px}}

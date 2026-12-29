@@ -1483,6 +1483,11 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
   }
 
   function mountWorkMenu(){
+    var heroWork=document.querySelector('#top a[aria-label="See selected work"]');
+    if(heroWork){
+      heroWork.href="/works/";
+      var arrow=heroWork.querySelector("span > span");if(arrow)arrow.textContent="↗";
+    }
     document.querySelectorAll('nav a[href="#work"]').forEach(function(link){
       if(link.textContent.trim().toLowerCase()==="work"||link.textContent.trim().toLowerCase()==="works"){
         link.href="/works/";

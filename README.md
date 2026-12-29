@@ -62,7 +62,7 @@ The Capsitech showcase uses the final Interactive Filmstrip, placed directly on 
 
 The portfolio remains public until you activate its server-side PIN lock. To preview the keypad without enabling access control, visit `/unlock`. No real access code is stored in this repository.
 
-The middleware adapter is staged in `server/vercel-middleware.js` and is not enabled on Production. The public keypad is only a design preview. Before activating, validate the routing adapter in a separate protected Vercel preview deployment, then add **Secret** project environment variables in that deployment:
+The routing proxy (`proxy.ts`) has been tested in an isolated Vercel preview deployment. The live site remains public until production secrets are configured and the production deployment is rebuilt. In the Vercel project Environment Variables, add the following as **Secret** variables with the Production scope only when you are ready to lock the live site:
 - `PORTFOLIO_PIN`: a random 8–16 digit code; avoid dates or repeated digits.
 - `PORTFOLIO_SESSION_SECRET`: a separate cryptographically random 32+ character value, never shared with guests.
 

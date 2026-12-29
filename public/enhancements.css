@@ -1410,3 +1410,8 @@ html.sp-heading-custom body #contact footer .sp-farewell-title > span::before,ht
  .sp-deck-picker{gap:4px;margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){#journey .sp-deck-ring span,#journey .sp-deck-ghost{animation:none!important}#journey .sp-deck-card,#journey .sp-deck-inner{transition:none!important}}
+/* Keep the rotating orbit and mascot away from the selector controls. */
+.sp-deck-ring{width:82%;top:46%}
+.sp-deck-picker,.sp-deck-controls,.sp-deck-hint{position:relative;z-index:2}
+.sp-deck-ghost{left:0;bottom:-1%;width:clamp(70px,13cqw,150px)}
+@media(max-width:760px){.sp-deck-ring{width:86%;top:46%}.sp-deck-ghost{width:clamp(65px,17cqw,100px);bottom:-1%;left:0}}

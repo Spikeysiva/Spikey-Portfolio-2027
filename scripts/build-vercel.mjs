@@ -59,9 +59,9 @@ await writeFile(introChunk,introCode,"utf8");
 const gateCss=await readFile(join(output,"features/studio-gate.css"),"utf8");
 const gateJs=await readFile(join(output,"features/studio-gate.js"),"utf8");
 const gateTags='<style>'+gateCss+'</style><script>'+gateJs+'</script>';
-const featureTags = '<link rel="preload" as="image" href="/work/portrait-cut/01.webp" fetchpriority="high"><link rel="preload" as="image" href="/work/spikey-studio/sticker-lab-sprites.webp"><script>try{if(localStorage.getItem("spikey-theme")==="dark")document.documentElement.classList.add("spikey-dark")}catch(e){}</script><link rel="stylesheet" href="/features/portfolio.css"><script type="module" src="/features/portfolio.js?v=selectedtitles1"></script>';
+const featureTags = '<link rel="preload" as="image" href="/work/portrait-cut/01.webp" fetchpriority="high"><link rel="preload" as="image" href="/work/spikey-studio/sticker-lab-sprites.webp"><script>try{if(localStorage.getItem("spikey-theme")==="dark")document.documentElement.classList.add("spikey-dark")}catch(e){}</script><link rel="stylesheet" href="/features/portfolio.css"><script type="module" src="/features/portfolio.js?v=remove-capsitech1"></script>';
 if (!entryHtml.includes("</head>")) throw new Error("Missing HTML head");
-await writeFile(entry, entryHtml.replace('<meta charSet="utf-8"/>','<meta charSet="utf-8"/>'+gateTags).replace('href="/enhancements.css"','href="/enhancements.css?v=selectedtitles1"').replace('src="/enhancements.js"','src="/enhancements.js?v=selectedtitles1"').replace("</head>", featureTags + "</head>"), "utf8");
+await writeFile(entry, entryHtml.replace('<meta charSet="utf-8"/>','<meta charSet="utf-8"/>'+gateTags).replace('href="/enhancements.css"','href="/enhancements.css?v=remove-capsitech1"').replace('src="/enhancements.js"','src="/enhancements.js?v=remove-capsitech1"').replace("</head>", featureTags + "</head>"), "utf8");
 if (!(await stat(join(output, "index.html"))).isFile()) throw new Error("Missing generated home page");
 for (const path of [join(output, "_next/static/immutable"), join(output, "_vercel/immutable")]) {
   if (await stat(path).then(() => true, () => false)) throw new Error(`Reserved deployment directory: ${path}`);

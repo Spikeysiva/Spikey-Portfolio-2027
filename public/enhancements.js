@@ -1377,7 +1377,6 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
       mountToolOrbit();
       mountAvailabilityBadge();
       mountFooterNote();
-      mountCapsitechFilmstrip();
       mountSpikeyBranding();
       mountStickerLab();
       mountServicesSection();
@@ -1385,18 +1384,6 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
       mountScrollRail();
       mountServicesMarquee();
       mountJourneyPen();
-    }
-    if(window.location.hash==="#capsitech"){
-      var started=Date.now();
-      function openComparison(){
-        var cap=document.getElementById("capsitech"),introOverlay=document.querySelector(".intro");
-        if(!cap)return;
-        if(introOverlay&&getComputedStyle(introOverlay).display!=="none"&&Date.now()-started<4500){
-          window.setTimeout(openComparison,180);return;
-        }
-        if(window.location.hash==="#capsitech"&&window.scrollY<30)cap.scrollIntoView({block:"start",behavior:"instant"});
-      }
-      window.setTimeout(openComparison,1100);
     }
     // Mount after the original compiled React page has hydrated. If hydration
     // replaces a generated element, restore only the missing enhancement.

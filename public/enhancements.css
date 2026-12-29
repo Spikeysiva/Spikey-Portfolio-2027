@@ -1256,3 +1256,6 @@ html.sp-heading-custom body #contact footer .font-display > span > span.text-tra
   -webkit-text-stroke-color:var(--sp-heading-color)!important;
 }
 @media(max-width:425px){.sp-type-palette-label{display:none}}
+
+/* Hide the standalone Capsitech showcase without affecting Journey or other GameWise projects. */
+#work > #capsitech{display:none!important}

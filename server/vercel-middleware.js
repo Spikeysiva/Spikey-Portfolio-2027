@@ -1,5 +1,5 @@
 import { next } from '@vercel/functions';
-import { handleAccess, noStore } from './server/access.mjs';
+import { handleAccess, noStore } from './access.mjs';
 
 export default async function middleware(request) {
   const response = await handleAccess(request);

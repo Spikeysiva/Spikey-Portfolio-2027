@@ -1512,3 +1512,31 @@ html.sp-heading-custom #journey .sp-journey-lettering{filter:url(#sp-journey-rec
 .sp-pin-anchor{z-index:7}
 .sp-pushpin--master{left:94%;top:86%}
 @media(min-width:960px){.sp-pin-anchor{z-index:7}}
+
+/* Option A: crisp, horizontal display typography and small SPIKEY red rays.
+   The titles are real text, not images, and follow the active light/dark theme. */
+#journey .sp-journey-deck .sp-jheader{width:fit-content;max-width:100%;padding:0 clamp(55px,11cqw,130px) 0 0;margin:0 auto clamp(8px,1.4cqw,20px);justify-content:center;box-sizing:border-box}
+#journey .sp-journey-deck .sp-jheader h2{font-family:var(--font-display,Arial,sans-serif);font-size:clamp(42px,11cqw,147px);font-weight:700;line-height:.86;letter-spacing:-.047em;width:max-content;margin:0;white-space:nowrap;color:var(--spikey-ink,#111)}
+.sp-journey-title-ghost{width:clamp(62px,12cqw,148px);right:0;top:48%}
+#journey .sp-deck-stage{margin-top:clamp(-15px,-1cqw,-5px)}
+.sp-option-a-social,.sp-option-a-contact,.sp-pin-sticker-title{font-family:var(--font-display,Arial,sans-serif);font-weight:700;letter-spacing:-.043em;text-transform:uppercase;color:var(--spikey-ink,#111)}
+.sp-option-a-social{font-size:clamp(34px,5.1vw,76px)!important;display:inline-block!important;overflow:visible!important;line-height:.96!important;max-width:100%;position:relative}
+.sp-option-a-social>span:first-child{display:inline!important;white-space:normal}
+.sp-option-a-social>span[aria-hidden="true"]{display:none}
+.sp-option-a-social>span:first-child::after,.sp-pin-sticker-title::after,.sp-option-a-contact>span:last-child::after{content:"";display:inline-block;width:.39em;height:.43em;margin-left:.08em;vertical-align:top;background:#d40201;clip-path:polygon(0 38%,15% 0,30% 4%,24% 40%,47% 12%,60% 20%,39% 51%,83% 35%,90% 51%,47% 70%,33% 74%,27% 59%,10% 58%);transform:translateY(-.13em);pointer-events:none}
+.sp-pin-sticker-title{font-size:clamp(30px,3.35vw,48px);line-height:.9;white-space:nowrap;width:max-content;max-width:100%;margin:0}
+.sp-pin-anchor{transform:none}
+.sp-option-a-contact{font-size:clamp(30px,3.35vw,51px)!important;line-height:.96!important;letter-spacing:-.035em!important}
+.sp-option-a-contact>span{overflow:visible}
+.sp-option-a-contact>span:last-child{display:inline-flex;align-items:flex-start;color:#d40201;margin:0}
+.sp-option-a-contact>span:last-child>span{padding:0}
+.sp-option-a-contact>span:last-child>svg{display:none}
+@media(max-width:760px){
+ #journey .sp-journey-deck .sp-jheader{padding-right:clamp(45px,13cqw,82px);margin:0 auto 12px}
+ #journey .sp-journey-deck .sp-jheader h2{font-size:clamp(36px,10.8cqw,87px)}
+ .sp-journey-title-ghost{width:clamp(55px,15cqw,90px)}
+ #journey .sp-deck-stage{margin-top:0}
+ .sp-option-a-contact{font-size:clamp(29px,7vw,46px)!important}
+ .sp-option-a-social{font-size:clamp(30px,7.5vw,52px)!important}
+ .sp-pin-sticker-title{font-size:clamp(32px,6.8vw,48px)}
+}

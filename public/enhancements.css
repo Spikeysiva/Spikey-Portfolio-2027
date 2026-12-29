@@ -1324,3 +1324,8 @@ html.spikey-dark #contact footer .sp-farewell-bar{border-color:#f5f4f04d}
 #contact footer.sp-farewell-ready > div:last-child > a[href="#top"]{display:none}
 @media(max-width:620px){#contact footer .sp-farewell-art{min-height:180px;padding:22px 2% 18px;gap:0}#contact footer .sp-farewell-title{font-size:clamp(35px,10.4vw,66px);letter-spacing:-.05em}#contact footer .sp-farewell-ghost{width:clamp(85px,29vw,150px);margin-left:-6%}#contact footer .sp-farewell-bar{padding:12px;gap:10px}#contact footer .sp-farewell-links{gap:12px}}
 @media(prefers-reduced-motion:reduce){#contact footer .sp-farewell-ghost span,#contact footer .sp-farewell-title,#journey .sp-jphoto{animation:none!important;transition:none}}
+
+/* Keep the traveling mascot clear of the intro and the dock clear of the last line. */
+#journey .sp-jheader{margin-bottom:clamp(62px,6vw,90px)}
+#contact footer.sp-farewell-ready{padding-bottom:68px}
+@media(max-width:760px){#journey .sp-jheader{margin-bottom:46px}#contact footer.sp-farewell-ready{padding-bottom:64px}}

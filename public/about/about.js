@@ -3,6 +3,28 @@
   const studio = document.querySelector('.studio-canvas');
   if (!studio) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const sheet = studio.closest('.studio-sheet');
+  const verticalRuler = sheet?.querySelector('.canvas-ruler-side');
+  const horizontalRuler = sheet?.querySelector('.canvas-ruler-top');
+  function updateRulers(){
+    if(!verticalRuler||!horizontalRuler)return;
+    const taller=verticalRuler.clientHeight;
+    const labels=document.createDocumentFragment();
+    for(let y=0;y<taller-24;y+=200){
+      const tick=document.createElement('span');tick.textContent=String(y);
+      tick.style.setProperty('--ruler-y',(y+14)+'px');labels.append(tick);
+    }
+    verticalRuler.replaceChildren(labels);
+    const width=horizontalRuler.clientWidth, horizontal=document.createDocumentFragment(), step=width<600?100:200;
+    for(let x=0;x<=width-65;x+=step){
+      const tick=document.createElement('span');tick.textContent=String(x);tick.style.position='absolute';tick.style.left=(38+x)+'px';horizontal.append(tick);
+    }
+    horizontalRuler.replaceChildren(horizontal);
+  }
+  if(sheet&&'ResizeObserver' in window)new ResizeObserver(updateRulers).observe(sheet);
+  else window.addEventListener('resize',updateRulers);
+  updateRulers();
+
   let color = '#d40201', mode = 'select';
   const states = {ghost:true,notes:true,guides:true};
   const hint = studio.querySelector('.canvas-tool-hint');

@@ -1655,6 +1655,27 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     // replaces a generated element, restore only the missing enhancement.
     window.setTimeout(function () {
       mountAll();
+      // The initial browser hash jump can happen before the React page and the
+      // interactive Services board finish mounting. Re-align only on a return
+      // from an internal portfolio page, and never override manual scrolling.
+      if (document.documentElement.hasAttribute("data-sp-internal-return") && location.hash) {
+        var requestedHash = location.hash;
+        var cancelled = false;
+        function cancelJump(){cancelled=true;}
+        ["wheel","touchstart","pointerdown","keydown"].forEach(function(event){
+          window.addEventListener(event,cancelJump,{once:true,passive:true});
+        });
+        function jumpToRequestedSection(){
+          if(cancelled || requestedHash!==location.hash)return;
+          var target;
+          try{target=document.getElementById(decodeURIComponent(requestedHash.slice(1)));}catch(_){}
+          if(target)target.scrollIntoView({block:"start",behavior:"instant"});
+        }
+        requestAnimationFrame(jumpToRequestedSection);
+        var afterLoad=function(){window.setTimeout(jumpToRequestedSection,500);};
+        if(document.readyState==="complete") afterLoad();
+        else window.addEventListener("load",afterLoad,{once:true});
+      }
       if ("MutationObserver" in window) {
         var observer = new MutationObserver(mountAll);
         observer.observe(document.body, { childList: true });

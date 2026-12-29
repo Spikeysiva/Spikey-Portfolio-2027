@@ -1,9 +1,22 @@
-/* This script alone controls entry. No session flag, timeout or route can admit
- * a visitor. The timer only enables the button when the presentation is ready. */
+/* Fresh portfolio visits require explicit entry. Internal navigation from the
+ * About or Works page returns to the portfolio without replaying the welcome. */
 (function () {
   'use strict';
   var root = document.documentElement;
   var admitted = false, gate = null, observer = null, progressReady = false;
+  // A deliberate link from a portfolio subpage is already an entry action.
+  // Do not use a persistent admission flag: fresh arrivals still see the gate.
+  var internalReturn = false;
+  try {
+    var from = new URL(document.referrer);
+    var isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    internalReturn = !isReload && from.origin === location.origin && /^\/(about|works)\/?$/.test(from.pathname);
+  } catch (_) {}
+  if (internalReturn) {
+    root.setAttribute('data-sp-entry', 'entered');
+    root.setAttribute('data-sp-internal-return', '');
+    return;
+  }
   root.setAttribute('data-sp-entry', 'locked');
   var start = Date.now();
   function lock() {
@@ -90,7 +103,6 @@
     requestAnimationFrame(tick);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
-  window.addEventListener('pageshow',function(e){
-    if(e.persisted&&admitted){admitted=false;gate=null;progressReady=false;start=Date.now();mount()}
-  });
+  // A history restoration is still the same admitted visit. The browser
+  // restores scroll position instead of replaying the welcome screen.
 })();

@@ -1442,7 +1442,7 @@ window.addEventListener('resize',()=>stickers.forEach(s=>s.reset()));
     var old=footer.firstElementChild;
     if(!old)return;old.classList.add("sp-old-marquee");
     var wrap=document.createElement("div");wrap.className="sp-farewell";
-    wrap.innerHTML='<div class="sp-farewell-art"><h2 class="sp-farewell-title" aria-label="Until next time."><span data-text="UNTIL">UNTIL</span><span data-text="NEXT TIME.">NEXT TIME.</span></h2><button type="button" class="sp-farewell-ghost" aria-label="Wave goodbye to the SPIKEY ghost" title="Wave goodbye!"><span aria-hidden="true"></span></button></div><div class="sp-farewell-bar"><a class="sp-farewell-logo" href="#top">spikey<span>.</span></a><div class="sp-farewell-links"><a href="/works/">Work</a><a href="#contact">Contact</a><a href="#top">Top ↑</a></div></div>';
+    wrap.innerHTML='<div class="sp-farewell-art"><h2 class="sp-farewell-title" aria-label="Until next time."><span data-text="UNTIL">UNTIL</span><span data-text="NEXT TIME.">NEXT TIME.</span></h2><button type="button" class="sp-farewell-ghost" aria-label="Wave goodbye to the SPIKEY ghost" title="Wave goodbye!"><span aria-hidden="true"></span></button></div><div class="sp-farewell-links"><a href="/works/">Work</a><a href="#contact">Contact</a><a href="#top">Top ↑</a></div>';
     footer.insertBefore(wrap,old);footer.classList.add("sp-farewell-ready");
     var ghost=wrap.querySelector(".sp-farewell-ghost"),delay;
     ghost.addEventListener("click",function(){

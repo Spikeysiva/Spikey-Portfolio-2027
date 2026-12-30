@@ -4,7 +4,7 @@ import { handleAccess, noStore } from './server/access.mjs';
 // Vercel's built-in TypeScript build does not install Node's type definitions.
 declare const process: { env: Record<string, string | undefined> };
 
-// Temporary public holding page. Change to false when the portfolio is ready;
+// Temporary public holding page on the short domain ONLY. Change to false when the portfolio is ready;
 // the existing server-side PIN protection then resumes without changing secrets.
 const UNDER_CONSTRUCTION = true;
 const HOLDING_ASSETS = new Set(['/favicon.ico', '/work/spikey-studio/sticker-lab-sprites.webp']);
@@ -29,7 +29,7 @@ h1{font-size:clamp(42px,9vw,112px);letter-spacing:-.075em;line-height:.9;font-we
 }
 
 export default async function proxy(request: Request) {
-  if (UNDER_CONSTRUCTION) return holdingPage(request);
+  if (UNDER_CONSTRUCTION && new URL(request.url).hostname === 'spikeyfolio.vercel.app') return holdingPage(request);
   const response = await handleAccess(request);
   if (response) return response;
   return process.env.PORTFOLIO_PIN ? next({ headers: noStore }) : next();
